@@ -96,8 +96,8 @@ Prima lo si converte qui, poi si inserisce il .docx con Inserisci › Oggetto �
 
 ### È la stessa cosa di Pandoc per passare da Markdown a Word?
 
-No. Pandoc è un programma da installare, che riprende gli stili da un .docx di riferimento. Qui non c’è un modello, ma titoli, testo, elenchi, citazioni, tabelle e note portano i nomi di stile predefiniti di Word, quindi applicare in Word il modello aziendale ne cambia l’aspetto in un colpo solo. [Da Markdown a Word](/blog/markdown-to-word) mette a confronto Pandoc con il documento di riferimento e le altre strade.
+No. Pandoc è un programma da installare, che riprende gli stili da un .docx di riferimento. Qui non c’è un modello, ma titoli, testo, elenchi, citazioni, tabelle e note portano i nomi di stile predefiniti di Word, quindi applicare in Word il modello aziendale ne cambia l’aspetto in un colpo solo.
 
 ### La fonte deve essere Markdown o .docx?
 
-Conviene tenere il Markdown come originale se vive in un repository o cambia spesso, e mandare il .docx a chi lavora in Word. Le loro modifiche tornano solo convertendo di nuovo il .docx. [Markdown o Word per la documentazione](/blog/markdown-vs-docx-for-documentation) ripercorre la scelta.
+Conviene tenere il Markdown come originale se vive in un repository o cambia spesso, e mandare il .docx a chi lavora in Word. Le loro modifiche tornano solo convertendo di nuovo il .docx.

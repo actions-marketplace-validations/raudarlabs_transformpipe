@@ -84,7 +84,7 @@ Un lien vers une note devient ses mots : le texte après la barre verticale s’
 
 ### Mes images sont-elles conservées ?
 
-Oui, si le fichier est dans le .zip, tient dans le quota et, s’il est intégré, n’a pas d’espace dans son nom. Une intégration est retrouvée par son nom, une image Markdown par son chemin, puis par son nom. [Convertir un coffre Obsidian](/blog/convert-obsidian-vault-to-markdown) traite le reste de la syntaxe d’Obsidian.
+Oui, si le fichier est dans le .zip, tient dans le quota et, s’il est intégré, n’a pas d’espace dans son nom. Une intégration est retrouvée par son nom, une image Markdown par son chemin, puis par son nom.
 
 ### Les propriétés et les tags sont-ils conservés ?
 

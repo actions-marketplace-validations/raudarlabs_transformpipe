@@ -17,12 +17,12 @@ Das Wiki-Markup von Jira sieht aus wie Markdown, wird aber anders gelesen: Ein e
 
 Verschachtelte Listen wiederholen das Zeichen, ein Aufzählungspunkt unter einem nummerierten Eintrag wird also zu `#*`. Zeilen, die innerhalb eines Absatzes umbrochen sind, werden zusammengeführt, damit Jira sie nicht dort trennt, wo Ihr Editor umgebrochen hat. Ein Link auf eine Überschrift im Dokument springt weiterhin, und zwar zu einem `{anchor}`, der an den Anfang der Überschrift gesetzt wird; Fußnoten werden zu hochgestellten Zahlen.
 
-Eckige und geschweifte Klammern sowie Pipes werden immer mit einem Backslash maskiert, weil jedes dieser Zeichen in Jira einen Link, ein Makro oder eine Zelle öffnet. Ein Zeichen wie `*` oder `-` wird nur am Wortrand maskiert, wo Jira es tatsächlich auswerten würde: `e-mail` bleibt, wie es ist, aus `-flag` wird `\-flag`. Emoticons wie `(i)` werden maskiert, damit sie Text bleiben, und Fettdruck mitten im Wort verwendet die Form mit geschweiften Klammern, `{*}un{*}believable`. Die Regeln von Markdown selbst stehen in [der Referenz zur Maskierung](/blog/markdown-escaping).
+Eckige und geschweifte Klammern sowie Pipes werden immer mit einem Backslash maskiert, weil jedes dieser Zeichen in Jira einen Link, ein Makro oder eine Zelle öffnet. Ein Zeichen wie `*` oder `-` wird nur am Wortrand maskiert, wo Jira es tatsächlich auswerten würde: `e-mail` bleibt, wie es ist, aus `-flag` wird `\-flag`. Emoticons wie `(i)` werden maskiert, damit sie Text bleiben, und Fettdruck mitten im Wort verwendet die Form mit geschweiften Klammern, `{*}un{*}believable`.
 
 ## Was zurückbleibt
 
 - **Frontmatter** am Anfang einer Notiz wird entfernt, und **Wikilinks** behalten nur ihre Worte.
-- **Bilder ohne Webadresse**, also mit relativem Pfad oder in die Datei eingebettet, werden zu ihrer Beschreibung in Kursivschrift, `_\[diagram\]_`, oder entfallen, wenn sie keine haben, denn Jira kann sie nicht laden; mehr dazu unter [Bilder und Links, die noch funktionieren](/blog/images-and-links-that-still-work).
+- **Bilder ohne Webadresse**, also mit relativem Pfad oder in die Datei eingebettet, werden zu ihrer Beschreibung in Kursivschrift, `_\[diagram\]_`, oder entfallen, wenn sie keine haben, denn Jira kann sie nicht laden.
 - **Rohes HTML** behält seinen Text und verliert Tags und Kommentare.
 - **Ein Zitat im Zitat** geht im äußeren auf, weil sich `{quote}` nicht verschachteln lässt.
 - **Die Spaltenausrichtung** von Tabellen.

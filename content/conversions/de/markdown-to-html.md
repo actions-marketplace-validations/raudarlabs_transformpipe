@@ -110,7 +110,7 @@ Ja: Tabellen, Aufgabenlisten, `~~Durchgestrichenes~~`, eingezäunte Codeblöcke 
 
 ### Wird mein Markdown hochgeladen?
 
-Nein. Es wird in Ihrem Browser umgewandelt und im Speicher dieses Browsers aufbewahrt; einen Server erreicht es nur, wenn Sie sich anmelden und auf Speichern klicken. [Markdown online in HTML umwandeln, ohne etwas zu installieren](/blog/convert-markdown-to-html-online) zeigt, wie Sie das bei jedem Konverter prüfen.
+Nein. Es wird in Ihrem Browser umgewandelt und im Speicher dieses Browsers aufbewahrt; einen Server erreicht es nur, wenn Sie sich anmelden und auf Speichern klicken.
 
 ### Kann ich eigenes CSS verwenden?
 

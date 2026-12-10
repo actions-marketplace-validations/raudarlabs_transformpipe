@@ -88,7 +88,7 @@ Mit diesem Konverter nicht. Jede Notiz wird zu einem Abschnitt eines einzigen Do
 
 ### Was geschieht mit Bildern und Anhängen?
 
-Bilder werden als Data-URIs eingebettet; das Dokument braucht also keinen Ordner daneben. Jeder andere Anhang schrumpft auf seinen Namen in Kursivschrift. [Wohin die Bilder gehen, wenn Sie ein Dokument exportieren](/blog/pictures-in-a-document-export) erklärt, was das Einbetten kostet.
+Bilder werden als Data-URIs eingebettet; das Dokument braucht also keinen Ordner daneben. Jeder andere Anhang schrumpft auf seinen Namen in Kursivschrift.
 
 ### Was passiert mit verschlüsseltem Text?
 

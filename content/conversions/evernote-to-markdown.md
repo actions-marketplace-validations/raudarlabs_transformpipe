@@ -88,7 +88,7 @@ Not from this converter. Every note becomes a section of one document under its 
 
 ### What happens to pictures and attachments?
 
-Pictures are embedded as data URIs, so the document needs no folder beside it. Any other attachment is reduced to its name in italics. [Where the pictures go when you export a document](/blog/pictures-in-a-document-export) explains what embedding costs.
+Pictures are embedded as data URIs, so the document needs no folder beside it. Any other attachment is reduced to its name in italics.
 
 ### What about encrypted text?
 

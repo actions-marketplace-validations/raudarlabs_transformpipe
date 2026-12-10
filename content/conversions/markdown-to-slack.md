@@ -29,7 +29,7 @@ A table is padded to its widest cell in each column, with a rule of `─` under 
 - **Links to the document's own headings** keep their words and lose the address, since a message has no headings to jump to.
 - **The language of a code block**, which Slack's code blocks have no place for.
 - **Subscript and superscript**: `H~2~O` arrives as H2O.
-- **Pictures without a web address** become `_[description]_`, or `_[picture]_` when there is none; see [images and links that still work](/blog/images-and-links-that-still-work).
+- **Pictures without a web address** become `_[description]_`, or `_[picture]_` when there is none.
 - **Front matter** is removed, **wikilinks** keep their words, and **raw HTML** keeps only its text.
 - **Diagrams and formulas** arrive as their source, set as code.
 

@@ -71,7 +71,7 @@ Legen Sie die `.odt` hier ab, prüfen Sie die Vorschau und klicken Sie auf „.m
 
 ### Bleiben die Fußnoten erhalten?
 
-Ja, als Markdown-Fußnoten, die die Vorschau hier als nummerierte Anmerkungen darstellt. Nicht jedes Markdown-Werkzeug zeigt sie an: [Markdown-Fußnoten](/blog/markdown-footnotes-support) sagt, welche es tun.
+Ja, als Markdown-Fußnoten, die die Vorschau hier als nummerierte Anmerkungen darstellt. Nicht jedes Markdown-Werkzeug zeigt sie an: [Markdown-Fußnoten](/blog/commonmark-gfm-and-the-flavours) sagt, welche es tun.
 
 ### Warum steht mein Dateiname oben als Überschrift?
 

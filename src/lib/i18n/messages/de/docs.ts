@@ -30,7 +30,7 @@ export const docs: Content['docs'] = {
   history: {
     title: 'Verlauf',
     summary:
-      'Ordner als Baum neben der Liste, mit Ziehen und Ablegen und einem Kontextmenü; Suche, sortierbare Spalten und ein Chip je Umwandlung. Zeilen lassen sich zusammenfügen, verschieben, in jedem Format herunterladen oder in einem Zug löschen.',
+      'Ordner als Baum neben der Liste, mit Ziehen und Ablegen und einem Kontextmenü; Suche, sortierbare Spalten und ein Menü der Umwandlungen. Zeilen lassen sich zusammenfügen, verschieben, in jedem Format herunterladen oder in einem Zug löschen.',
   },
   folders: {
     title: 'Ordner',
@@ -40,17 +40,17 @@ export const docs: Content['docs'] = {
   sharing: {
     title: 'Teilen',
     summary:
-      'Ein Link, den jeder öffnen kann, oder benannte Adressen, die sich anmelden müssen – für ein Dokument oder einen ganzen Ordner, den der Empfänger ins eigene Konto speichern kann. Widerrufen verwirft das Token, ein bereits verschickter Link funktioniert dann nicht mehr. Ein Link kann an einem Datum enden oder ein Passwort verlangen, und der Tab „Aufrufe“ listet jedes Öffnen.',
+      'Ein Link, den jeder öffnen kann, oder benannte Adressen, die sich anmelden müssen – für ein Dokument oder einen ganzen Ordner, den der Empfänger ins eigene Konto speichern kann. Widerrufen verwirft das Token, ein bereits verschickter Link funktioniert dann nicht mehr. Ein Link kann an einem Datum enden oder ein Passwort verlangen, und der Tab „Aufrufe“ listet die letzten Aufrufe.',
   },
   account: {
     title: 'Konto',
     summary:
-      'Anmeldung mit Google, das Design und API-Schlüssel — einmal gezeigt, als Hash gespeichert und außerstande, das Konto oder die Schlüssel selbst zu erreichen.',
+      'Anmeldung mit Google oder einer E-Mail-Adresse, das Design und API-Schlüssel — einmal gezeigt, als Hash gespeichert und außerstande, das Konto oder die Schlüssel selbst zu erreichen.',
   },
   api: {
     title: 'API',
     summary:
-      'Jeder Endpunkt unter /api/v1, was jeder zurückgibt und was die Fehlerstatus bedeuten.',
+      'Die Endpunkte unter /api/v1, was jeder zurückgibt und was die Fehlerstatus bedeuten.',
   },
   webhooks: {
     title: 'Webhooks',
@@ -65,7 +65,7 @@ export const docs: Content['docs'] = {
   action: {
     title: 'GitHub Action',
     summary:
-      'Veröffentlicht das von einem Pull Request geänderte Markdown und kommentiert die Links darunter. Jede Eingabe und die zwei Berechtigungen, die sie braucht.',
+      'Veröffentlicht das von einem Pull Request geänderte Markdown und kommentiert die Links darunter. Ihre Eingaben und die zwei Berechtigungen, die sie braucht.',
   },
   assistant: {
     title: 'MCP',

@@ -110,7 +110,7 @@ Sì: tabelle, elenchi di attività, `~~barrato~~`, blocchi di codice delimitati 
 
 ### Il mio Markdown viene caricato su un server?
 
-No. Viene convertito nel browser e conservato nella memoria di quel browser; raggiunge un server solo se si accede e si preme Salva. [Come convertire Markdown in HTML online, senza installare niente](/blog/convert-markdown-to-html-online) spiega come verificarlo con qualsiasi convertitore.
+No. Viene convertito nel browser e conservato nella memoria di quel browser; raggiunge un server solo se si accede e si preme Salva.
 
 ### Posso usare un mio CSS?
 

@@ -35,6 +35,246 @@
       "source": "/:locale(de|fr|es|it)/obsidian",
       "destination": "/:locale/agents/obsidian",
       "permanent": true
+    },
+    {
+      "source": "/blog/:slug(convert-markdown-to-html-online|markdown-to-html-converter)",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(converting-documents-from-an-assistant|what-a-document-costs-an-assistant)",
+      "destination": "/agents",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/markdown-footnotes-support",
+      "destination": "/blog/commonmark-gfm-and-the-flavours",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(free-confluence-to-markdown-converter|markdown-from-notion-obsidian-and-confluence)",
+      "destination": "/blog/convert-confluence-page-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ten-markdown-converters-compared",
+      "destination": "/blog/markitdown-alternatives",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(best-markdown-to-html-converters|choosing-a-markdown-to-html-converter|markdown-to-html-from-the-command-line)",
+      "destination": "/blog/pandoc-alternatives-for-markdown-to-html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-html-to-markdown-converters",
+      "destination": "/blog/turndown-and-html-to-markdown-libraries",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/batch-convert-markdown-files",
+      "destination": "/cli",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(best-csv-to-markdown-converters|convert-csv-to-markdown-table)",
+      "destination": "/csv-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/convert-epub-to-markdown",
+      "destination": "/epub-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/convert-excel-to-markdown-table",
+      "destination": "/excel-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/save-a-web-page-as-markdown",
+      "destination": "/extension",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/publish-markdown-from-github-actions",
+      "destination": "/github-action",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-open-md-file",
+      "destination": "/how-to/open-md",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/convert-html-to-markdown",
+      "destination": "/html-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(best-json-to-markdown-converters|convert-json-to-markdown-table)",
+      "destination": "/json-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/converting-documents-with-an-api",
+      "destination": "/markdown-api",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/markdown-to-word",
+      "destination": "/markdown-to-word",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(convert-notion-export-to-markdown|free-notion-to-markdown-converter)",
+      "destination": "/notion-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(convert-obsidian-vault-to-markdown|free-obsidian-to-markdown-converter)",
+      "destination": "/obsidian-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/convert-powerpoint-to-markdown",
+      "destination": "/powerpoint-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(ai-output-to-a-shareable-page|share-a-markdown-document-as-a-link)",
+      "destination": "/share-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug(best-word-to-markdown-converters|convert-docx-to-markdown|what-not-to-keep-from-a-docx)",
+      "destination": "/word-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(code-blocks-in-markdown|commonmark-gfm-and-the-flavours|convert-confluence-page-to-markdown|convert-google-docs-to-markdown|front-matter-and-what-converters-do-with-it|mammoth-js-and-docx-parsers|markdown-line-breaks-and-lists|markdown-to-html-in-vs-code|markdown-to-plain-text|markitdown-alternatives|pandoc-alternatives-for-markdown-to-html|self-contained-html-explained|turndown-and-html-to-markdown-libraries|what-is-pandoc)",
+      "destination": "/blog/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/markdown-footnotes-support",
+      "destination": "/blog/commonmark-gfm-and-the-flavours",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(free-confluence-to-markdown-converter|markdown-from-notion-obsidian-and-confluence)",
+      "destination": "/blog/convert-confluence-page-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/ten-markdown-converters-compared",
+      "destination": "/blog/markitdown-alternatives",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(best-markdown-to-html-converters|choosing-a-markdown-to-html-converter|markdown-to-html-from-the-command-line)",
+      "destination": "/blog/pandoc-alternatives-for-markdown-to-html",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/best-html-to-markdown-converters",
+      "destination": "/blog/turndown-and-html-to-markdown-libraries",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(convert-markdown-to-html-online|markdown-to-html-converter)",
+      "destination": "/:locale",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(converting-documents-from-an-assistant|what-a-document-costs-an-assistant)",
+      "destination": "/:locale/agents",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/batch-convert-markdown-files",
+      "destination": "/:locale/cli",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(best-csv-to-markdown-converters|convert-csv-to-markdown-table)",
+      "destination": "/:locale/csv-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/convert-epub-to-markdown",
+      "destination": "/:locale/epub-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/convert-excel-to-markdown-table",
+      "destination": "/:locale/excel-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/save-a-web-page-as-markdown",
+      "destination": "/:locale/extension",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/publish-markdown-from-github-actions",
+      "destination": "/:locale/github-action",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/how-to-open-md-file",
+      "destination": "/:locale/how-to/open-md",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/convert-html-to-markdown",
+      "destination": "/:locale/html-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(best-json-to-markdown-converters|convert-json-to-markdown-table)",
+      "destination": "/:locale/json-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/converting-documents-with-an-api",
+      "destination": "/:locale/markdown-api",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/markdown-to-word",
+      "destination": "/:locale/markdown-to-word",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(convert-notion-export-to-markdown|free-notion-to-markdown-converter)",
+      "destination": "/:locale/notion-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(convert-obsidian-vault-to-markdown|free-obsidian-to-markdown-converter)",
+      "destination": "/:locale/obsidian-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/convert-powerpoint-to-markdown",
+      "destination": "/:locale/powerpoint-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(ai-output-to-a-shareable-page|share-a-markdown-document-as-a-link)",
+      "destination": "/:locale/share-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog/:slug(best-word-to-markdown-converters|convert-docx-to-markdown|what-not-to-keep-from-a-docx)",
+      "destination": "/:locale/word-to-markdown",
+      "statusCode": 301
+    },
+    {
+      "source": "/:locale(de|fr|es|it)/blog",
+      "destination": "/blog",
+      "statusCode": 301
     }
   ],
   "rewrites": [

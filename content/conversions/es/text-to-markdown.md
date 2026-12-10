@@ -82,7 +82,7 @@ No. No puede distinguir un título de una frase corta, ni una viñeta de un sign
 
 ### ¿Por qué hay barras invertidas por todas partes?
 
-Son caracteres de escape, y al mostrarse quedan ocultos: `\*` aparece como un asterisco, y una barra invertida al final de una línea como un salto de línea. [Caracteres de escape en Markdown](/blog/markdown-escaping) explica qué protege cada uno; [Saltos de línea y listas en Markdown](/blog/markdown-line-breaks-and-lists) explica el salto.
+Son caracteres de escape, y al mostrarse quedan ocultos: `\*` aparece como un asterisco, y una barra invertida al final de una línea como un salto de línea. [Saltos de línea y listas en Markdown](/blog/markdown-line-breaks-and-lists) explica el salto.
 
 ### ¿Puedo convertir texto a Markdown desde un script?
 

@@ -58,7 +58,7 @@ export const conversions: Content['conversions'] = {
     short: 'CSV → MD',
     title: 'CSV to a Markdown table',
     blurb:
-      'Upload a CSV or a TSV and get a Markdown table, with the first row as its header and the columns aligned.',
+      'Upload a CSV or a TSV and get a Markdown table, with the first row as its header.',
     hint: 'Upload a .csv or .tsv. Quoted fields, commas inside them and line breaks inside cells are all handled.',
     seo: {
       title: 'CSV to Markdown table converter — TransformPipe',
@@ -85,11 +85,11 @@ export const conversions: Content['conversions'] = {
     title: 'Notion export to Markdown',
     blurb:
       'Upload the .zip from Notion’s "Export as Markdown & CSV" and get every page as a document of its own, in folders laid out the way Notion nested them — databases as tables. Or all of it as one document.',
-    hint: 'Upload the .zip Notion exports. Every page becomes a section, in order, with its own heading; a database becomes a table.',
+    hint: 'Upload the .zip Notion exports. Every page becomes a document of its own, in the export’s folders, or a section of one document; a database becomes a table.',
     seo: {
       title: 'Notion export to Markdown converter — TransformPipe',
       description:
-        'Turn a Notion "Export as Markdown & CSV" .zip into one Markdown document, pages in order with a table of contents. Converts in your browser; nothing is uploaded.',
+        'Turn a Notion "Export as Markdown & CSV" .zip into Markdown: a document per page, in folders, or one document. Converts in your browser; nothing is uploaded.',
     },
   },
   'confluence-to-markdown': {
@@ -98,11 +98,11 @@ export const conversions: Content['conversions'] = {
     title: 'Confluence export to Markdown',
     blurb:
       'Upload the .zip from a Confluence space’s "Export → HTML" and get every page as Markdown of its own, in folders that follow the space’s page tree, with links between pages still working. Or all of it as one document.',
-    hint: 'Upload the .zip a Confluence space export produces. Every page becomes a section, in order, with its own heading.',
+    hint: 'Upload the .zip a Confluence space export produces. Every page becomes a document of its own, in folders, or a section of one document.',
     seo: {
       title: 'Confluence export to Markdown converter — TransformPipe',
       description:
-        'Turn a Confluence space HTML export .zip into one Markdown document, pages in order with a table of contents. Converts in your browser; nothing is uploaded.',
+        'Turn a Confluence space HTML export .zip into Markdown: a document per page, in folders, or one document. Converts in your browser; nothing is uploaded.',
     },
   },
   'obsidian-to-markdown': {
@@ -111,11 +111,11 @@ export const conversions: Content['conversions'] = {
     title: 'Obsidian vault to Markdown',
     blurb:
       'Upload a zipped Obsidian vault and get every note as a document of its own, in the vault’s own folders, wikilinks kept as words. Or all of it as one document.',
-    hint: 'Upload the .zip of an Obsidian vault folder. Every note becomes a section, in order, with its own heading.',
+    hint: 'Upload the .zip of an Obsidian vault folder. Every note becomes a document of its own, in the vault’s folders, or a section of one document.',
     seo: {
       title: 'Obsidian vault to Markdown converter — TransformPipe',
       description:
-        'Turn a zipped Obsidian vault into one Markdown document, notes in order with a table of contents, wikilinks preserved as text. Converts in your browser; nothing is uploaded.',
+        'Turn a zipped Obsidian vault into Markdown: a document per note or one document, wikilinks kept as text. Converts in your browser; nothing is uploaded.',
     },
   },
   'text-to-markdown': {
@@ -137,7 +137,7 @@ export const conversions: Content['conversions'] = {
     title: 'PowerPoint to Markdown',
     blurb:
       'Upload a .pptx and get one section per slide, in the order the deck plays — with the speaker notes, which are the half of a deck nobody outside the room ever reads.',
-    hint: 'Upload a .pptx. Every slide becomes a section under its own title, bullets stay bullets and tables stay tables, and the notes pane comes with each one.',
+    hint: 'Upload a .pptx. Every slide becomes a section under its own title, bullets set on the slide stay bullets and tables stay tables, and the notes pane comes with each one.',
     seo: {
       title: 'PowerPoint to Markdown converter — TransformPipe',
       description:
@@ -163,7 +163,7 @@ export const conversions: Content['conversions'] = {
     title: 'An OpenDocument file to Markdown',
     blurb:
       'Upload an .odt — what LibreOffice, OpenOffice and a Google Docs download are — and get Markdown with the headings, lists, tables, footnotes and pictures it had.',
-    hint: 'Upload an .odt. This format states its own heading levels, so nothing is guessed: lists keep their nesting, tables stay tables and footnotes stay footnotes.',
+    hint: 'Upload an .odt. This format states its own heading levels, so nothing is guessed: bulleted lists keep their nesting, tables stay tables and footnotes stay footnotes.',
     seo: {
       title: 'ODT to Markdown converter — TransformPipe',
       description:

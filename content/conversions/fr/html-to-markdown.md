@@ -79,7 +79,7 @@ Le menu, le pied de page, la feuille de style et le titre ont disparu, et la lig
 - Des fichiers `.html`, `.htm` ou `.xhtml`, ou du code HTML collé, jusqu’à 10 Mo à la fois. Plusieurs fichiers comptent ensemble et forment un seul document, séparés par un `---`.
 - Le fichier est converti dans votre navigateur, sans être envoyé. Il n’arrive dans votre compte que si vous êtes connecté et cliquez sur Enregistrer, et un document enregistré ne peut pas dépasser 4 Mo.
 - Le fichier est lu en UTF-8, quoi qu’indique son `<meta charset>` : une page enregistrée en Windows-1252 affiche des caractères de remplacement au lieu de ses lettres accentuées.
-- Il n’y a pas de détection de l’article : bandeaux de cookies et barres latérales passent aussi. [Convertir du HTML en Markdown](/blog/convert-html-to-markdown) montre comment les retirer avant la conversion.
+- Il n’y a pas de détection de l’article : bandeaux de cookies et barres latérales passent aussi.
 - Un bloc de code exige un `<code>` seul dans son `<pre>`, sans aucun blanc autour, et son langage ne vient que d’une classe `language-…`. Un `<pre>` sans `<code>` devient du texte où rien n’est échappé et dont les sauts de ligne disparaissent à l’affichage.
 - Les cellules fusionnées ne sont pas réparties : une cellule en `colspan` ou `rowspan` occupe une seule place et le reste de la ligne se décale vers la gauche. Les tableaux imbriqués sont aplatis, et un `<br>` dans une cellule colle ses mots les uns aux autres.
 - Une liste placée dans un élément numéroté est décalée de deux espaces, moins que ce qu’exige CommonMark, et n’est donc plus imbriquée.

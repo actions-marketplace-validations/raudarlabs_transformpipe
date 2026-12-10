@@ -701,7 +701,7 @@ node cli/tp.mjs share-folder "Team/Notes" --link      # prints the folder's link
 
         <Section id="action" title={titles.action.title}>
           <p>{t('docs.action.intro')}</p>
-          <CodeBlock>{`- uses: raudarlabs/transformpipe@v1
+          <CodeBlock>{`- uses: raudarlabs/transformpipe@main
   with:
     api-key: \${{ secrets.TP_API_KEY }}`}</CodeBlock>
           <p>

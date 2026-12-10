@@ -81,7 +81,7 @@ Non. La seule sortie pour Confluence est le format de stockage, le XHTML qu’ac
 
 ### Comment les tableaux Markdown arrivent-ils dans Confluence ?
 
-Sous forme de tableaux Confluence : la première ligne en cellules d’en-tête, et l’alignement fixé par les deux-points de la ligne de séparation conservé sur chaque cellule. Le Markdown n’a pas de cellules fusionnées, il n’en crée donc aucune ; [des tableaux Markdown qui survivent à la conversion](/blog/markdown-tables-that-survive-conversion) montre comment écrire un tableau pour qu’il soit reconnu.
+Sous forme de tableaux Confluence : la première ligne en cellules d’en-tête, et l’alignement fixé par les deux-points de la ligne de séparation conservé sur chaque cellule. Le Markdown n’a pas de cellules fusionnées, il n’en crée donc aucune.
 
 ### Y a-t-il ici un convertisseur HTML vers Confluence ?
 

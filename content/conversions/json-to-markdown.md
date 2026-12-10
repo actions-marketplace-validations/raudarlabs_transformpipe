@@ -14,11 +14,14 @@ JSON has no headings or paragraphs, so the converter decides by shape. The file'
 
 Columns are collected from every record in the order they first appear, so a field only the tenth record has still gets one, and the others get an empty cell. Keys become words: underscores and hyphens turn into spaces, camelCase is split and the first letter capitalised, so `first_name` reads "First name" and `lastLogin` "Last Login".
 
+The rules are fixed, and each has a reason. A table has one row per record and one value per cell, so it is drawn only where every value is plain: a nested value would have to go into a cell as JSON, be spread over extra columns, or be dropped. Sections are longer and hide nothing. Headings stop three levels below the title because Markdown has six heading levels and JSON nests as deep as it likes; past that point an object or a mixed list is printed as JSON rather than lost.
+
 ## What is left behind
 
 - **The keys as written.** Outside a fenced block, only the reworded form appears.
 - **Number formatting.** Numbers are read as numbers, so `42.50` comes out as `42.5`, `1e3` as `1000`, and an integer longer than about 15 digits can lose its last ones. Values in quotes are untouched: `"007"` stays `007`.
 - **The table, if one record is nested.** One record holding a list, even an empty one, turns the whole array into numbered sections. Nothing is flattened into dotted column names.
+- **The difference between missing and empty.** `null` is written and `false` stays `false`, but a key a record does not have and a key holding `""` both leave an empty cell.
 - **Escaping.** Strings are written as they are, so asterisks or underscores in a value are read as Markdown. Inside a table, a pipe is escaped and a line break becomes `<br>`.
 
 ## An example
@@ -43,6 +46,42 @@ It becomes a `# users` heading and this table:
 | 3 | Chloé | true |  | Docs \| Web |
 ```
 
+## Getting a table from other shapes
+
+A file that is nearly a list of flat records can be reshaped before it is converted, while it is still JSON.
+
+| The file | Converted as it is | For one table |
+| --- | --- | --- |
+| Records with a nested object: `[{"id":1,"user":{"name":"Ada"}}]` | A numbered section per record, with `### User` inside each | Move the nested fields to the top level |
+| Records with a list field: `[{"id":1,"tags":["urgent","billing"]}]` | A numbered section per record, the tags as bullets under `### Tags` | Join the list into one string |
+| A list inside an envelope: `{"meta":{"page":1},"data":[{"id":1}]}` | `## Meta` with its labels, then `## Data` with the table | Nothing, unless you want the table alone |
+| Records keyed by id: `{"u1":{"name":"Ada"},"u2":{"name":"Ben"}}` | A heading per key, `## U1` and `## U2`, with labels under each | Turn each key into a field |
+| Rows as arrays: `[["sku","price"],["SKU-11",12.5]]` | A numbered section per row, each a bullet list | Write the rows as CSV, with `jq -r` and `@csv`, and use [CSV to Markdown](/csv-to-markdown), where the first row becomes the header |
+
+Three of these, and the row order, are one line of `jq` each:
+
+```bash
+# join a list field into one string
+jq '[.[] | .tags = (.tags | join("; "))]' data.json
+
+# keep only the list inside an envelope
+jq '.data' response.json
+
+# records keyed by id: the key becomes an id field
+jq '[to_entries[] | { id: .key } + .value]' users.json
+
+# rows stay in the file's order, so sort them here
+jq 'sort_by(.total) | reverse' data.json
+```
+
+To see every key the table will have a column for, before converting:
+
+```bash
+jq -r '[.[] | keys[]] | unique | join(",")' data.json
+```
+
+It prints each key once, sorted by name, whichever record it appears in.
+
 ## Limits
 
 - A file can be up to 10 MB, and the page takes `.json` only, so a `.jsonl` or `.ndjson` file has to be renamed first. You can also paste the text.
@@ -53,7 +92,7 @@ It becomes a `# users` heading and this table:
 
 ### How do I convert JSON to a Markdown table?
 
-An array of objects whose values are all strings, numbers, booleans or `null` becomes one table. Flatten nested records first, with `jq` for instance, or accept sections instead. [JSON to a Markdown table](/blog/convert-json-to-markdown-table) covers what converts cleanly and what does not.
+An array of objects whose values are all strings, numbers, booleans or `null` becomes one table. Flatten nested records first, with `jq` for instance, or accept sections instead.
 
 ### What happens to nested JSON?
 

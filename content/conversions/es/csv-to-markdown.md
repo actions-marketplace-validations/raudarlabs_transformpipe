@@ -56,11 +56,11 @@ Guardada como `orders.csv`, se convierte en un título `# orders` y esta tabla:
 
 ### ¿Cómo se convierte un CSV a una tabla Markdown?
 
-Suba el archivo o pegue su texto: las celdas copiadas de una hoja de cálculo llegan separadas por tabulaciones, y esas tabulaciones se detectan. El botón principal descarga un archivo `.md`, y el menú que tiene al lado ofrece HTML, Word y texto sin formato. [Cómo convertir un CSV en una tabla Markdown sin romper los datos](/blog/convert-csv-to-markdown-table) repasa los archivos que suelen dar problemas.
+Suba el archivo o pegue su texto: las celdas copiadas de una hoja de cálculo llegan separadas por tabulaciones, y esas tabulaciones se detectan. El botón principal descarga un archivo `.md`, y el menú que tiene al lado ofrece HTML, Word y texto sin formato.
 
 ### ¿Cómo se escribe una tabla Markdown?
 
-Una fila de encabezado, una fila separadora de guiones y después una línea por registro, con barras verticales entre las celdas. Las tablas vienen de GitHub Flavored Markdown, no del núcleo de CommonMark, así que un renderizador que siga CommonMark al pie de la letra muestra las barras como texto. [Tablas Markdown que sobreviven la conversión](/blog/markdown-tables-that-survive-conversion) recoge todas las formas en que se rompen.
+Una fila de encabezado, una fila separadora de guiones y después una línea por registro, con barras verticales entre las celdas. Las tablas vienen de GitHub Flavored Markdown, no del núcleo de CommonMark, así que un renderizador que siga CommonMark al pie de la letra muestra las barras como texto.
 
 ### ¿Funciona con punto y coma, tabulaciones y comas entre comillas?
 

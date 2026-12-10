@@ -29,7 +29,7 @@ Eine Tabelle wird in jeder Spalte auf die breiteste Zelle aufgefüllt, mit einer
 - **Links auf Überschriften im Dokument** behalten ihre Worte und verlieren die Adresse, denn eine Nachricht hat keine Überschriften, zu denen man springen könnte.
 - **Die Sprache eines Codeblocks**, für die Slacks Codeblöcke keinen Platz haben.
 - **Tief- und Hochgestelltes**: `H~2~O` kommt als H2O an.
-- **Bilder ohne Webadresse** werden zu `_[description]_` oder, ohne Beschreibung, zu `_[picture]_`; mehr dazu unter [Bilder und Links, die noch funktionieren](/blog/images-and-links-that-still-work).
+- **Bilder ohne Webadresse** werden zu `_[description]_` oder, ohne Beschreibung, zu `_[picture]_`.
 - **Frontmatter** wird entfernt, **Wikilinks** behalten ihre Worte, und **rohes HTML** behält nur seinen Text.
 - **Diagramme und Formeln** kommen als Quelltext an, als Code gesetzt.
 

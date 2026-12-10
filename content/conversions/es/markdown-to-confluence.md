@@ -81,7 +81,7 @@ No. La única salida para Confluence es el formato de almacenamiento, el XHTML q
 
 ### ¿Cómo llegan las tablas Markdown a Confluence?
 
-Como tablas de Confluence: la primera fila como celdas de encabezado, y la alineación que marcan los dos puntos de la fila separadora se mantiene en cada celda. Markdown no tiene celdas combinadas, así que no se crea ninguna; [tablas Markdown que sobreviven a la conversión](/blog/markdown-tables-that-survive-conversion) muestra cómo escribir una tabla para que se reconozca.
+Como tablas de Confluence: la primera fila como celdas de encabezado, y la alineación que marcan los dos puntos de la fila separadora se mantiene en cada celda. Markdown no tiene celdas combinadas, así que no se crea ninguna.
 
 ### ¿Hay aquí un conversor de HTML a Confluence?
 

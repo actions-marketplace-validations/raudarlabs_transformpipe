@@ -96,7 +96,7 @@ Sí, si quiere las páginas que cuelgan de la que exporta: solo se convierte lo 
 
 ### ¿Siguen funcionando los enlaces entre páginas?
 
-No: sus palabras se quedan y sus direcciones se pierden. Para obtener archivos separados que sigan enlazándose entre sí, [Convertir una exportación de Notion](/blog/convert-notion-export-to-markdown) explica la reescritura que hace falta.
+No: sus palabras se quedan y sus direcciones se pierden.
 
 ### ¿Es lo mismo que notion-to-md?
 

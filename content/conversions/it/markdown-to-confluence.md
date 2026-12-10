@@ -81,7 +81,7 @@ No. L’unico output per Confluence è il formato di archiviazione, l’XHTML ch
 
 ### Come arrivano le tabelle Markdown in Confluence?
 
-Come tabelle di Confluence: la prima riga come celle di intestazione, e l’allineamento fissato dai due punti della riga di separazione resta su ogni cella. Markdown non ha celle unite, quindi non ne crea; [tabelle Markdown che sopravvivono alla conversione](/blog/markdown-tables-that-survive-conversion) mostra come va scritta una tabella perché venga riconosciuta.
+Come tabelle di Confluence: la prima riga come celle di intestazione, e l’allineamento fissato dai due punti della riga di separazione resta su ogni cella. Markdown non ha celle unite, quindi non ne crea.
 
 ### C’è qui un convertitore da HTML a Confluence?
 

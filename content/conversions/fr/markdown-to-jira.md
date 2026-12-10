@@ -17,12 +17,12 @@ Le balisage wiki de Jira ressemble à du Markdown, mais il se lit autrement : un
 
 Les listes imbriquées répètent le marqueur : une puce sous un élément numéroté devient `#*`. Les lignes coupées à l’intérieur d’un paragraphe sont rejointes, pour que Jira ne les sépare pas là où votre éditeur les avait renvoyées à la ligne. Un lien vers un titre du document fonctionne toujours, grâce à un `{anchor}` placé au début de ce titre, et les notes de bas de page deviennent des numéros en exposant.
 
-Les crochets, les accolades et les barres verticales sont toujours échappés par une barre oblique inverse, car chacun ouvre un lien, une macro ou une cellule. Un signe comme `*` ou `-` n’est échappé qu’en bord de mot, là où Jira l’interpréterait : `e-mail` reste tel quel, `-flag` devient `\-flag`. Les émoticônes comme `(i)` sont échappées pour rester du texte, et le gras au milieu d’un mot prend la forme entre accolades, `{*}un{*}believable`. Les règles propres au Markdown sont dans [la référence sur l’échappement](/blog/markdown-escaping).
+Les crochets, les accolades et les barres verticales sont toujours échappés par une barre oblique inverse, car chacun ouvre un lien, une macro ou une cellule. Un signe comme `*` ou `-` n’est échappé qu’en bord de mot, là où Jira l’interpréterait : `e-mail` reste tel quel, `-flag` devient `\-flag`. Les émoticônes comme `(i)` sont échappées pour rester du texte, et le gras au milieu d’un mot prend la forme entre accolades, `{*}un{*}believable`.
 
 ## Ce qui se perd
 
 - **Le front matter** en tête d’une note est supprimé, et les **wikiliens** ne gardent que leurs mots.
-- **Les images sans adresse web**, avec un chemin relatif ou intégrées au fichier, deviennent leur description en italique, `_\[diagram\]_`, ou disparaissent si elles n’en ont pas, car Jira ne peut pas les charger ; voir [des images et des liens qui fonctionnent encore](/blog/images-and-links-that-still-work).
+- **Les images sans adresse web**, avec un chemin relatif ou intégrées au fichier, deviennent leur description en italique, `_\[diagram\]_`, ou disparaissent si elles n’en ont pas, car Jira ne peut pas les charger.
 - **Le HTML brut** garde son texte et perd ses balises et ses commentaires.
 - **Une citation dans une citation** se fond dans la première, car `{quote}` ne s’imbrique pas.
 - **L’alignement des colonnes** des tableaux.

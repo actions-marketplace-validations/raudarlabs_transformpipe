@@ -56,6 +56,7 @@ import { CHATGPT_PLUGINS, CLAUDE_DIRECTORY } from '../src/lib/mcp-facts.js';
 import { OBSIDIAN_DIRECTORY, OBSIDIAN_SOURCE } from '../src/lib/obsidian-facts.js';
 import { articleCover, COVER_SIZE, pageCover } from '../src/lib/covers.js';
 import { hasTranslation } from '../src/lib/route.js';
+import { searchFacing } from '../src/lib/search-locales.js';
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -1441,6 +1442,17 @@ for (const entry of CHANGELOG_PAGES) {
       )}${localiseLinks(markdownToHtml(piece.body), locale)}</article>`,
     });
   }
+}
+
+/*
+ * The language rule, applied to every page in one place: see src/lib/search-locales.ts. A page in
+ * a language that is not offered to search is written all the same, with `noindex, follow`, and
+ * stays out of the sitemap and of every `hreflang` set.
+ */
+for (const [index, page] of pages.entries()) {
+  const rest = splitLocale(page.path).rest;
+
+  pages[index] = searchFacing(page, hasTranslation(rest) ? LOCALES : [page.locale ?? DEFAULT_LOCALE]);
 }
 
 for (const page of pages) {

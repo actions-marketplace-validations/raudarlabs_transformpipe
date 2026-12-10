@@ -82,7 +82,7 @@ No. It cannot tell a heading from a short sentence, or a bullet from a minus sig
 
 ### Why are there backslashes everywhere?
 
-They are escapes, which a renderer hides: `\*` is drawn as an asterisk, and a backslash ending a line as a line break. [Markdown escape characters](/blog/markdown-escaping) lists what each protects; [line breaks and lists](/blog/markdown-line-breaks-and-lists) explains the break.
+They are escapes, which a renderer hides: `\*` is drawn as an asterisk, and a backslash ending a line as a line break. [Line breaks and lists](/blog/markdown-line-breaks-and-lists) explains the break.
 
 ### Can I convert text to Markdown from a script?
 

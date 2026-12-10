@@ -1,24 +1,20 @@
 ---
 title: "mammoth.js in the browser: convertToHtml with an arrayBuffer"
 description: "Read a .docx in the browser or in Node: the arrayBuffer call, style maps naming your own HTML, images as base64, and the messages array nobody reads."
-date: 2026-08-20
+date: 2026-09-09
 tag: Code
 keywords: docx to html javascript, mammoth js, mammoth docx to html, read docx in node, docx parser javascript, docx4js, docxtemplater, docx to html browser, python-docx
 ---
 
 You have a `.docx` and code that needs HTML. On npm there are perhaps a dozen packages whose names contain "docx", and three of the most popular do a completely different job from the one you want. One generates Word files from scratch. One fills placeholders in a template. One renders a document to look like a printed page. Only some of them read an existing file and give you markup.
 
-The search term is "docx to html javascript" and the honest answer is short: in JavaScript, that job is mammoth's. What takes longer to explain is why mammoth's output is so much cleaner than you expect, why it silently omits things you were sure were in the document, and why those two facts are the same fact.
+The search term is "docx to html javascript" and the answer is short: in JavaScript, that job is mammoth's. What takes longer to explain is why mammoth's output is so much cleaner than you expect, why it silently omits things you were sure were in the document, and why those two facts are the same fact.
 
 The friction is not installing a library. It is that a `.docx` stores meaning by reference across a dozen XML files, and every parser has to decide which of those references it will follow and which it will ignore. A parser that follows all of them produces HTML full of inline spans that reproduces the page and tells you nothing. A parser that follows a few produces clean semantic HTML and quietly drops the rest. There is no third option, and knowing which one you have chosen is most of the work.
 
-### TL;DR
-
-For reading a `.docx` and getting HTML in JavaScript, use **mammoth** — BSD-2-Clause, runs in Node and in the browser via the `mammoth.browser.js` build, and driven by a **style map** that translates Word's named styles into HTML elements rather than trying to reproduce formatting. Read the `messages` array on every result: it is the only machine-readable list of what the converter could not map. Decide about images explicitly, because the default is inline base64 data URIs and `convertImage` is how you change that. And if the lists come out as paragraphs, the cause is almost always `numbering.xml` — the file that defines them either is not in the archive or does not resolve.
-
 ## What a .docx is to a program that has to read one
 
-A `.docx` is a zip archive of XML parts in the Office Open XML format. [How to get inside one and what each part holds](/blog/convert-docx-to-markdown) is worth reading if you have never unzipped one, and the rest of this article assumes you have. What matters here is the shape of the data once you are past the zip, because that shape is what every library on this page is reacting to.
+A `.docx` is a zip archive of XML parts in the Office Open XML format: rename one to `.zip` and the text, the styles and the images are there as separate files, as [how to open a .docx file](/how-to/open-docx) describes. What matters here is the shape of the data once you are past the zip, because that shape is what every library on this page is reacting to.
 
 The document body is a sequence of `w:p` paragraph elements. Each paragraph contains `w:r` run elements. Each run contains a `w:t` text element. So the sentence "the quarterly report is late" is not stored as a string. It is stored as some number of runs, and how many depends on facts about the document you cannot predict.
 
@@ -43,7 +39,7 @@ And there is a layer above all of that. Content controls — `w:sdt` elements �
 
 So writing your own parser is not a weekend. Unzipping with fflate and walking XML is the easy quarter of the job. The other three quarters are the reference resolution, and that is what you are choosing a library for.
 
-## Quick comparison: the cheat sheet
+## Which package reads and which one writes
 
 | Library | Language | Reads or writes | Output | Licence |
 | --- | --- | --- | --- | --- |
@@ -103,7 +99,7 @@ Six things in that snippet are worth spelling out.
 
 **`includeDefaultStyleMap` decides whether you are extending or replacing.** It defaults to true, so your rules are added to mammoth's built-in map rather than replacing it, and yours take priority. Set it to false only when you want total control and are prepared to map Heading 1 yourself.
 
-There is a further option, `includeEmbeddedStyleMap`, and a corresponding `mammoth.embedStyleMap(input, styleMap)` function that writes a style map **into** a copy of the `.docx`. When mammoth later reads that file, it uses the embedded map. For a team that hands you documents built on house styles, that is a genuinely good idea: the mapping travels with the template rather than living in your code, and the person who renames a style is the person holding the file that describes it.
+There is a further option, `includeEmbeddedStyleMap`, and a corresponding `mammoth.embedStyleMap(input, styleMap)` function that writes a style map **into** a copy of the `.docx`. When mammoth later reads that file, it uses the embedded map. For a team that hands you documents built on house styles, that is a good idea: the mapping travels with the template rather than living in your code, and the person who renames a style is the person holding the file that describes it.
 
 ### The browser build
 
@@ -124,26 +120,25 @@ mammoth ships a standalone browser build, `mammoth.browser.js`, with its depende
 </script>
 ```
 
-That is the entire mechanism behind every in-browser Word converter you have used, including the one on this site. The file is read by the page, converted on the machine, and never posted anywhere — which is a property you can verify with the network tab open rather than a promise you have to accept.
+That is the mechanism behind the Word converter on this site, which makes the same `convertToHtml` call with an `arrayBuffer`. The file is read by the page and converted on the machine; it is not uploaded.
 
-One caveat on that snippet, and it is not a small one: `innerHTML` with markup derived from a file somebody sent you is a decision, not a default. mammoth's output is generated from the document's structure, so it is far narrower than arbitrary HTML, but a `.docx` can carry a hyperlink whose target is a `javascript:` URL, and a converter that faithfully reproduces the link will faithfully reproduce that. If the file did not come from you, [sanitise before it reaches the DOM](/blog/sanitising-markdown-safely).
+One caveat on that snippet, and it is not a small one: `innerHTML` with markup derived from a file somebody sent you is a decision, not a default. mammoth's output is generated from the document's structure, so it is far narrower than arbitrary HTML, but a `.docx` can carry a hyperlink whose target is a `javascript:` URL, and a converter that faithfully reproduces the link will faithfully reproduce that. If the file did not come from you, sanitise the HTML before it reaches the DOM.
 
 Related, and worth knowing before you deploy: mammoth documents an `externalFileAccess` option, and access to external files is **disabled by default**, to be enabled only for documents you trust. A `.docx` can reference content outside itself. The library's default is the safe one; leave it there unless you have a specific reason.
 
-### mammoth in one table
+### What mammoth gives you and what it drops
 
-| Pros | Cons |
-| --- | --- |
-| Output is semantic HTML you would have written by hand | Discards direct formatting on purpose, including colour, size and alignment |
-| Style maps handle house styles that no other tool knows about | You have to write those maps; nothing infers them |
-| Runs unchanged in Node and in the browser | JavaScript only |
-| Reports unmapped styles in a `messages` array | Its own Markdown writer is deprecated by its author |
-| Images are configurable, not fixed | No page geometry, because HTML has no pages |
-| A CLI is included for one-off jobs | Text boxes, fields and layout constructs land unevenly |
+- The output is semantic HTML you would have written by hand, and direct formatting is discarded on purpose, including colour, size and alignment.
+- Style maps handle house styles that no other tool knows about, but you have to write those maps; nothing infers them.
+- It runs unchanged in Node and in the browser, and only in JavaScript.
+- It reports unmapped styles in a `messages` array.
+- Images are configurable, not fixed.
+- A CLI is included for one-off jobs.
+- Its own Markdown writer is deprecated by its author.
+- There is no page geometry, because HTML has no pages.
+- Fields and layout constructs land unevenly. The words in a text box are kept, as a separate paragraph after the one the box was anchored to.
 
-**Price:** free, BSD-2-Clause licensed.
-
-**Who it is for.** Anyone whose next step is HTML on a page or in an editor, and anyone converting documents produced from a known template. It is the right default in the browser because there is no serious competition there for semantic output.
+mammoth is free, under the BSD-2-Clause licence. It suits anyone whose next step is HTML on a page or in an editor, and anyone converting documents produced from a known template. It is the right default in the browser because there is no serious competition there for semantic output.
 
 ## Images and messages: the two parts of the result you must handle
 
@@ -192,7 +187,7 @@ Two details bite people. The first is that `image.contentType` is not a file ext
 
 The second property on the result is `messages`, an array of objects with `type` — "warning" or "error" — a `message` string, and an optional `error` holding the thrown exception when there was one.
 
-This is the most under-used API in the entire category. No other converter in common use tells you what it could not handle. Pandoc does not enumerate what it silently normalised. A copy-and-paste conversion tells you nothing by definition. mammoth hands you a list.
+A copy-and-paste conversion tells you nothing about what it dropped, by definition. mammoth hands you a list.
 
 ```js
 const { value, messages } = await mammoth.convertToHtml({ path: file });
@@ -207,11 +202,11 @@ if (unmapped.length) {
 
 An unrecognised-style warning is an instruction, not a complaint. It is naming a style that exists in the document and has no rule in your map, which means those paragraphs came out as plain `p` elements. Add a line to the style map and the warning disappears along with the defect. Run it across a corpus of real documents and the warnings become a to-do list ordered by frequency.
 
-The operational advice is blunt: surface them. Log them in a build, show them in a UI, fail a CI job when a new one appears. A conversion pipeline that throws away `messages` is a pipeline that cannot tell a clean conversion from a broken one, and neither can you.
+The operational advice is blunt: surface them. Log them in a build, show them in a UI, fail a CI job when a new one appears. A conversion pipeline that throws away `messages` is a pipeline that cannot tell a clean conversion from a broken one, and neither can you. The converter on this site reads them for the worst case: when a `.docx` converts to nothing, the error it shows is made of the first two messages.
 
 ## numbering.xml decides whether the lists survive at all
 
-The most reported failure in this category is a numbered list arriving as a run of plain paragraphs, and the diagnosis is nearly always the same.
+A common failure is a numbered list arriving as a run of plain paragraphs, and the diagnosis is nearly always the same.
 
 A list item in `document.xml` looks like this — a paragraph with numbering properties and no other clue about its nature:
 
@@ -240,11 +235,11 @@ Every link in the chain is a place it can break:
 | Level restarts and `lvlOverride` | Word can restart numbering mid-document | Correct list markup, wrong visible numbers |
 | Custom `lvlText` | Formats like "Article 1.2 —" | An `ol` that renumbers from 1 in the browser |
 
-The last two are the honest limit rather than a bug. HTML's `ol` has a `start` attribute and nothing else. It cannot express "restart at 1 for each level-two group but continue the level-one sequence", and it has no equivalent of a custom level format string. A converter that gets the structure right will still lose the visible numbers when the document used Word's numbering as a legal-citation system. If your document does that, the numbers are content and you should consider putting them in the text.
+The last two are limits of HTML rather than bugs. HTML's `ol` has a `start` attribute and nothing else. It cannot express "restart at 1 for each level-two group but continue the level-one sequence", and it has no equivalent of a custom level format string. A converter that gets the structure right will still lose the visible numbers when the document used Word's numbering as a legal-citation system. If your document does that, the numbers are content and you should consider putting them in the text.
 
 Note also what the style map does and does not reach. mammoth's documented matchers cover paragraphs and their styles, runs and their properties, tables and comment references. List handling is built into the converter rather than something you configure with a rule, so the fix for a broken list is a fix to the document — apply a real list style — not a line in your map. That distinction saves an afternoon.
 
-The same chain explains why [tables and lists behave so differently on the way out](/blog/markdown-tables-that-survive-conversion): a table's structure is right there in `document.xml` as nested elements, while a list's structure is a foreign key.
+The same chain explains why tables and lists behave so differently on the way out: a table's structure is right there in `document.xml` as nested elements, while a list's structure is a foreign key.
 
 ## The other libraries, and the different jobs they do
 
@@ -254,16 +249,9 @@ docx-preview, from the docxjs repository, is the opposite bet to mammoth. Its ai
 
 Its options are the tell: `breakPages`, `ignoreWidth`, `ignoreHeight`, `renderHeaders`, `renderFooters`, `renderComments`, `useBase64URL`, `debug`. Those are the concerns of something drawing a page — headers, footers, page breaks, physical dimensions — none of which mammoth has an opinion about, because a heading has no height.
 
-| Pros | Cons |
-| --- | --- |
-| The output resembles the document, headers and page breaks included | The markup is presentational; it is not content you would store |
-| Renders comments, headers and footers | Browser-oriented; not a Node conversion step |
-| Options to ignore page geometry when you want it to reflow | The library warns its internals may change; only `renderAsync` is treated as stable |
-| No server round trip for a preview | Not a route to Markdown or to clean HTML |
+It renders comments, headers and footers along with the body, has options to ignore page geometry when you want the document to reflow, and needs no server round trip for a preview. It is browser-oriented rather than a Node conversion step, and the library warns that its internals may change; only `renderAsync` is treated as stable. It is free, under the Apache-2.0 licence.
 
-**Price:** free, Apache-2.0 licensed.
-
-**Who it is for.** A viewer. If the user needs to *see* the Word file in your app before deciding something, this is the library. If you need to *store* what the file says, it is the wrong one — the markup is a rendering, not a document.
+docx-preview is a viewer. If the user needs to *see* the Word file in your app before deciding something, this is the library. If you need to *store* what the file says, it is the wrong one — the markup is a rendering, not a document, and it is not a route to Markdown or to clean HTML.
 
 ### docx4js — a parser you drive yourself
 
@@ -271,16 +259,9 @@ docx4js parses Office files — `.docx` primarily, `.pptx` since version 3.1.30,
 
 Its identified models cover a wide surface: sections, headers, footers, paragraphs, tables, shapes, images, hyperlinks, content controls including checkboxes and dropdowns, fields, equations, bookmarks and charts.
 
-| Pros | Cons |
-| --- | --- |
-| Recognises constructs mammoth ignores — fields, equations, charts, form controls | You write the output layer; there is no HTML converter included |
-| Streaming-style visitors rather than a full parsed tree | Steeper start than a one-line `convertToHtml` |
-| Also reads `.pptx` | Documentation is thin next to mammoth's |
-| MIT licensed | The 2.x and 3.x lines carry breaking changes |
+Several of those are constructs mammoth ignores: fields, equations, charts and form controls. In exchange you write the output layer, because no HTML converter is included, and the start is steeper than a one-line `convertToHtml`. The documentation is thin next to mammoth's, and the 2.x and 3.x lines carry breaking changes. It is free, under the MIT licence.
 
-**Price:** free, MIT licensed.
-
-**Who it is for.** Anyone whose requirement is not HTML. Extracting every content control's value, pulling the charts out of a hundred reports, building a custom renderer for a specific template — these are docx4js jobs, and using mammoth for them means fighting a library designed to throw that material away.
+It suits anyone whose requirement is not HTML. Extracting every content control's value, pulling the charts out of a hundred reports, building a custom renderer for a specific template — these are docx4js jobs, and using mammoth for them means fighting a library designed to throw that material away.
 
 ### docxtemplater — a different job entirely
 
@@ -288,37 +269,25 @@ docxtemplater comes up in every search for docx libraries and it does not read d
 
 Its own documentation is explicit that both docxtemplater and PizZip come from the same team, and that additional capability arrives through paid modules — an image module for `{%image}`, an HTML module for inserting formatted text into a `.docx`, plus chart, XLSX, styling, footnotes, table, QR code and error-location modules among others.
 
-| Pros | Cons |
-| --- | --- |
-| The right tool for producing Word files from data and a designed template | Does not convert an existing document to anything |
-| Preserves the template's styling exactly, because the template *is* a `.docx` | Core is free; several capabilities live behind paid modules |
-| Dual-licensed MIT or GPL-3.0 | The template has to be authored for it |
-| Long-maintained, with the author describing it as his main work | Placeholders inside Word can be split across runs, which is its own class of bug |
+It preserves the template's styling exactly, because the template *is* a `.docx`, and the template has to be authored for it. It does not convert an existing document to anything. It has been maintained for a long time, and its author describes it as his main work. The core is free, dual-licensed under MIT or GPL version 3; paid modules are priced separately by the vendor, so check their own page for current figures.
 
-**Price:** free, dual-licensed under MIT or GPL version 3. Paid modules are priced separately by the vendor; check their own page for current figures.
+It is for contracts, invoices, certificates, offer letters — anything where a human designed the layout in Word and a program supplies the values. Nobody converting a document to HTML needs it, and a surprising number of people install it before realising that.
 
-**Who it is for.** Contracts, invoices, certificates, offer letters — anything where a human designed the layout in Word and a program supplies the values. Nobody converting a document to HTML needs it, and a surprising number of people install it before realising that.
-
-That run-splitting footnote is not a dig. It is the same fact from the first section, seen from the writing side: `{first_name}` can be stored as `{first_` + `name}` across two runs because of an edit made months ago, and every docx template engine has to deal with it.
+One class of bug comes with the job: a placeholder typed in Word can be split across runs. It is the same fact from the first section, seen from the writing side: `{first_name}` can be stored as `{first_` + `name}` across two runs because of an edit made months ago, and every docx template engine has to deal with it.
 
 ### docx by dolanmiu — generation, declaratively
 
 The npm package literally named `docx` generates and modifies `.docx` files from a declarative TypeScript API — `Document`, `Paragraph`, `TextRun`, `Table`, headers, footers, images — and runs in Node and in the browser. It is MIT licensed.
 
-**Who it is for.** Code that needs to hand a user a Word file. It sits on the other side of the conversion from mammoth, and the two are frequently used in the same application: mammoth in, `docx` out.
+It is for code that needs to hand a user a Word file. It sits on the other side of the conversion from mammoth, and the two are frequently used in the same application: mammoth in, `docx` out.
 
 ### python-docx — the reference object model
 
-If your pipeline is Python, python-docx is the equivalent starting point, and it is a genuinely different kind of tool: rather than converting, it gives you an object model to traverse and edit. `Document`, `Paragraph`, `Run`, `Table` with `Row`, `Column` and `Cell`, `Section`, `Font` and `ParagraphFormat`, plus styles, comments and shapes. Its documentation carries dedicated sections for headers and footers and for comments (checked on python-docx.readthedocs.io, 8 September 2026), and it is MIT licensed.
+If your pipeline is Python, python-docx is the equivalent starting point, and it is a different kind of tool: rather than converting, it gives you an object model to traverse and edit. `Document`, `Paragraph`, `Run`, `Table` with `Row`, `Column` and `Cell`, `Section`, `Font` and `ParagraphFormat`, plus styles, comments and shapes. Its documentation carries dedicated sections for headers and footers and for comments (checked on python-docx.readthedocs.io, 8 September 2026), and it is MIT licensed.
 
-| Pros | Cons |
-| --- | --- |
-| Reads and writes with one object model | No HTML output; you write the serialiser |
-| Documented API for styles, sections, headers, footers and comments | Tracked changes are not part of the documented API |
-| Natural in a Python build or a data pipeline | Python only |
-| MIT licensed | More code than a converter for a conversion job |
+It reads and writes with one object model, and it has no HTML output: you write the serialiser. Tracked changes are not part of the documented API.
 
-**Who it is for.** Extraction and transformation rather than conversion — pulling every table out of a set of reports into a dataframe, rewriting a clause across two hundred contracts, auditing which documents use a deprecated style. When the requirement is "docx to HTML" and the language is Python, shelling out to Pandoc is usually less code than building a serialiser on top of this.
+It is for extraction and transformation rather than conversion — pulling every table out of a set of reports into a dataframe, rewriting a clause across two hundred contracts, auditing which documents use a deprecated style. When the requirement is "docx to HTML" and the language is Python, shelling out to Pandoc is usually less code than building a serialiser on top of this. When the requirement is Markdown, the Python library people reach for is MarkItDown, whose Word reader is mammoth; [the alternatives to MarkItDown](/blog/markitdown-alternatives) are sorted by the reason you would look for one.
 
 ### Pandoc as a subprocess — the pragmatic cheat
 
@@ -340,16 +309,11 @@ const { stdout } = await run("pandoc", [
 ]);
 ```
 
-Pandoc's `.docx` reader handles footnotes, tables, tracked changes and much else that a JavaScript library will not, and `--extract-media` writes the images out for you. `--track-changes` is the flag whose absence causes the most confusion: a reviewed document has insertions and deletions in it, and you should choose deliberately whether you want them accepted, rejected or annotated rather than taking whatever the default is. `--sandbox` restricts filesystem access when the document is not yours.
+Pandoc's `.docx` reader lets you choose what happens to tracked changes, and `--extract-media` writes the images out for you. `--track-changes` is the flag whose absence causes the most confusion: a reviewed document has insertions and deletions in it, and you should choose deliberately whether you want them accepted, rejected or annotated rather than taking whatever the default is. `--sandbox` restricts filesystem access when the document is not yours.
 
-| Pros | Cons |
-| --- | --- |
-| Handles footnotes, tracked changes and constructs no JS library reaches | An external binary on every machine that runs your code |
-| One command, no parser to maintain | Impossible in the browser, and awkward in most serverless runtimes |
-| Converts onward to dozens of other formats from the same call | No `messages` equivalent: it does not tell you what it normalised |
-| GPL licensed and long-lived | HTML is Pandoc-flavoured; you will still post-process |
+It is one command with no parser to maintain, and the same call converts onward to dozens of other formats. The costs are an external binary on every machine that runs your code, HTML that is Pandoc-flavoured and that you will still post-process, and no route into the browser; most serverless runtimes are awkward too. It is free and GPL licensed.
 
-**Who it is for.** Server-side batch work where you control the environment. It is the right answer far more often than library loyalty suggests, and the wrong answer the moment the code has to run in a browser or a container you did not build.
+It is for server-side batch work where you control the environment. It is the right answer far more often than library loyalty suggests, and the wrong answer the moment the code has to run in a browser or a container you did not build.
 
 LibreOffice headless deserves the same footnote: `soffice --headless --convert-to html` will read files nothing else will, including old binary `.doc`, and is also useful purely as a preprocessor — convert the odd file to a clean `.docx` first, then hand that to mammoth.
 
@@ -361,55 +325,21 @@ The recommendation at the top of this article has real limits, and they are wort
 
 **Layout does not exist in the output.** No page size, no margins, no columns, no headers, no footers, no page breaks. If the requirement involves the word "print", mammoth is not the tool; docx-preview or a PDF route is.
 
-**Text boxes, shapes and SmartArt land unevenly.** Content in a floating text box is not in the document's flow, and any HTML converter has to decide where to put it. Check a document that uses them before you promise anything.
+**Shapes and SmartArt land unevenly, and text boxes move.** Content in a floating text box is not in the document's flow, and any HTML converter has to decide where to put it. mammoth keeps the words and puts them in a separate paragraph after the one the box was anchored to; they are lost only when the box has no VML fallback in the file. Check a document that uses them before you promise anything.
 
 **Fields are values, not formulas.** A page number field, a cross-reference, a table of contents field, a calculated field — all of these are instructions in the file, plus a cached last-known result. HTML has no fields. What you get is at best the cached text, and a table of contents converts to a list of links only if the document was built well enough for the anchors to exist.
 
-**The Markdown writer is deprecated.** mammoth has a `convertToMarkdown` and its documentation says plainly that "Markdown support is deprecated", recommending HTML plus a separate HTML-to-Markdown library instead as likely to produce better results. Take the advice. Convert to HTML, then run a dedicated converter — the choice among [the HTML to Markdown libraries](/blog/best-html-to-markdown-converters) matters more than it sounds, because that is where you decide what happens to markup Markdown cannot express.
+**The Markdown writer is deprecated.** mammoth has a `convertToMarkdown` and its documentation says plainly that "Markdown support is deprecated", recommending HTML plus a separate HTML-to-Markdown library instead as likely to produce better results. Take the advice. Convert to HTML, then run a dedicated converter — the choice among [the HTML to Markdown libraries](/blog/turndown-and-html-to-markdown-libraries) matters more than it sounds, because that is where you decide what happens to markup Markdown cannot express. The Word converter on this site is built that way: mammoth to HTML, then node-html-markdown.
 
-**Very large files are a memory question, especially in the browser.** The whole archive is read, images and all. A 30 MB document with high-resolution screenshots inflates further as base64 in the output, and a tab has less headroom than a server. This is why hosted converters cap upload size; TransformPipe caps a conversion at 10 MB and a stored document at 4 MB, the latter because a Vercel Function refuses a request or response body over 4.5 MB. Whatever you build will need a limit too, and picking it deliberately is better than discovering it.
+**Very large files are a memory question, especially in the browser.** The whole archive is read, images and all. A 30 MB document with high-resolution screenshots inflates further as base64 in the output, and a tab has less headroom than a server. This is why converters set limits. TransformPipe, this site's own tool, accepts a `.docx` up to 50 MB, carries at most 2 MB of its pictures into the Markdown, counted once they are encoded, and saves a document of at most 4 MB to an account, the last because a Vercel Function refuses a request or response body over 4.5 MB. Whatever you build will need a limit too, and picking it deliberately is better than discovering it.
 
-**One document is not a library problem.** If somebody needs a single `.docx` turned into HTML or Markdown today, installing a parser and writing a style map is the expensive route. [The converters that already exist](/blog/best-word-to-markdown-converters) do it in a browser tab. Reach for a library when the conversion is a feature, not an errand.
+**One document is not a library problem.** If somebody needs a single `.docx` turned into Markdown today, installing a parser and writing a style map is the expensive route. This site's own [Word to Markdown converter](/word-to-markdown) does it in a browser tab. A Google Doc goes the same way once it is downloaded as a `.docx`, and [converting Google Docs to Markdown](/blog/convert-google-docs-to-markdown) sets that route beside Google's own Markdown export. Reach for a library when the conversion is a feature, not an errand.
 
-## How to choose a docx library
+## What to settle before you install one
 
-1. **Decide whether you want the meaning or the appearance, before you compare anything.** Wanting both is the single most expensive mistake here, because it sends you to a fidelity renderer for content storage, and the presentational markup you get back will be in your database for years.
+1. **Decide whether you want the meaning or the appearance, before you compare anything.** Wanting both is the expensive mistake here, because it sends you to a fidelity renderer for content storage, and the presentational markup you get back will be in your database for years.
 2. **Check where the code runs.** A browser rules out every subprocess and leaves you with mammoth or docx-preview; a controlled server makes Pandoc a serious contender that costs you almost no code.
 3. **Look at ten real documents before you write the style map, and count the styles.** If the authors used real named styles, mammoth will produce good HTML on the first run; if they formatted by hand, no library will, and knowing that early turns a code problem into a template problem.
 4. **Confirm the library reads rather than writes.** docxtemplater and `docx` are both excellent and neither will convert your file, so reading the first paragraph of a README saves an afternoon of confusion.
 5. **Wire up the warnings on day one.** With mammoth that is the `messages` array; with anything else it is your own checks on the output, because silence from a converter is not evidence that anything worked.
 6. **Test one document with a numbered list, one with images, and one that has been through review.** Those three cover the three chains that break — `numbering.xml`, the relationships part, and revision marks — and if all three come out right, the ordinary documents will too.
-
-## Conclusion
-
-In JavaScript, reading a `.docx` and getting usable HTML means mammoth, and using it well means accepting its bargain: you get clean semantic markup because it maps named styles and discards presentation, so the quality of your output is set by the quality of the document's styles and by the style map you write against them. Read `messages` and the library will tell you exactly where that map is short. Choose `convertImage` deliberately rather than shipping a page full of base64. If the job is to view a document rather than to store what it says, use docx-preview; if it is to extract fields or charts, use docx4js; if it is to produce a Word file, use `docx` or docxtemplater; and if the code runs on a server you control, Pandoc as a subprocess is less work than any of them. For a single file, no library is required at all — [dropping it into a browser converter](/word-to-markdown) takes about ten seconds and uploads nothing.
-
-## FAQ
-
-### How do I convert a .docx to HTML in JavaScript?
-
-Use mammoth: `mammoth.convertToHtml({path: "file.docx"})` in Node, or `mammoth.convertToHtml({arrayBuffer: buffer})` in the browser with the `mammoth.browser.js` build. The result has a `value` property holding the HTML and a `messages` array listing what could not be mapped. Add a `styleMap` for any custom Word styles your documents use.
-
-### Why is mammoth's output missing my formatting?
-
-Because it is designed to be. mammoth maps semantic information — named styles — to HTML elements and discards direct formatting such as colour, font size and alignment. If the document's authors applied bold and 18pt by hand rather than using a Heading style, there is nothing for mammoth to map, and the fix is to style the document properly or write style-map rules against run properties instead.
-
-### Why did my numbered lists convert to plain paragraphs?
-
-Nearly always because the list was never a real list. Word stores list membership as a `w:numId` that resolves through `numbering.xml`, so if that part is missing, the id does not resolve, or the author typed "1." and "2." by hand, the converter sees ordinary paragraphs. Apply a genuine list style in Word and convert again.
-
-### Can I read a .docx in the browser without uploading it?
-
-Yes. `mammoth.browser.js` reads a `File` object's `arrayBuffer()` and converts entirely in the page, so nothing is sent to a server. That is how browser-based Word converters work, and you can confirm it on any of them by watching the network tab while a file converts.
-
-### Should I use mammoth's convertToMarkdown?
-
-No. Its own documentation marks Markdown support as deprecated and recommends generating HTML and passing that to a dedicated HTML-to-Markdown library instead. HTML has an element for most things a `.docx` contains and Markdown does not, so the two-step route gives the second library more to work with.
-
-### What is the difference between mammoth and docx-preview?
-
-They optimise for opposite things. mammoth produces clean semantic HTML from named styles and ignores appearance; docx-preview renders the document to resemble the printed page, with options for page breaks, headers and footers. Use mammoth when you want content to keep, and docx-preview when a user needs to look at the file.
-
-### Can I just unzip the .docx and parse the XML myself?
-
-You can, and the unzipping is easy. The hard part is that meaning is stored by reference: styles in `styles.xml`, lists in `numbering.xml`, images and links in the relationships part, and text split arbitrarily across runs so a single word can be three elements. That reference resolution is most of what a library is, and reimplementing it is a project rather than a task.

@@ -1,24 +1,20 @@
 ---
 title: "Markdown to HTML in VS Code: Preview, Export and Convert on Save"
 description: The VS Code preview runs markdown-it, but the preview stylesheet is never the exported stylesheet. What each export route puts around the fragment.
-date: 2026-08-25
+date: 2026-09-09
 tag: Converting
 keywords: markdown to html vs code, vscode markdown preview, export markdown to html vscode, markdown.styles, vscode markdown export extension, convert markdown on save, markdown all in one print to html
 ---
 
-The file is already open. You press Ctrl+Shift+V, the preview appears, and it looks like the page you wanted — headings sized sensibly, code in a monospace block with a tinted background, tables with borders. So you go looking for the export command, and there is not one. VS Code renders Markdown; it does not hand you a `.html` file.
+The file is already open. You press Ctrl+Shift+V, the preview appears, and it looks like the page you wanted — headings sized sensibly, code in a monospace block with a tinted background, tables with borders. So you go looking for the export command, and there is not one. VS Code renders Markdown; it does not hand you a `.html` file. For that you install an extension, or run a converter from the integrated terminal and wire it to a task.
 
 That gap is where most of the trouble in this article lives. The preview is a webview with its own stylesheet, built for reading a file inside the editor. Every route that produces an actual HTML file — an extension, a terminal command, a task — makes its own decisions about what goes around the rendered fragment, and none of them inherits the preview's appearance by default.
-
-### TL;DR
-
-VS Code has no built-in Markdown to HTML export. The preview runs **markdown-it**, so what you see is CommonMark plus what VS Code adds on top, and its appearance comes from the editor's own preview stylesheet — which is **not** what any exporter puts in your file. For a `.html` file, either install an extension (Markdown All in One prints to HTML; Markdown PDF writes HTML, PDF, PNG or JPEG; Markdown Preview Enhanced offers an offline HTML export that inlines its assets) or run a converter from the integrated terminal and wire it to a task. If the file is going to a person rather than into a repository, a converter that produces a complete, self-contained document is a shorter path than making the editor behave.
 
 ## What the built-in preview actually is
 
 VS Code's Markdown preview is a webview that runs markdown-it, the same CommonMark-compliant parser several other tools use. That single fact explains most of what the preview does and does not render.
 
-CommonMark gives you headings, emphasis, lists, blockquotes, fenced code blocks, links and images. markdown-it's default configuration adds tables and strikethrough, so those render too. VS Code adds task-list checkboxes on top, which is why `- [x] done` shows a ticked box in the preview and not a literal pair of brackets. Footnotes are in neither CommonMark nor markdown-it's defaults, so `[^1]` renders as literal text until you install an extension that contributes a plugin for it. Mermaid diagrams, PlantUML and maths are the same story, except that maths has a switch of its own: `markdown.math.enabled`.
+CommonMark gives you headings, emphasis, lists, blockquotes, fenced code blocks, links and images. markdown-it's default configuration adds tables and strikethrough, so those render too, and bare URLs become links because `markdown.preview.linkify` defaults to on. That looks like GitHub Flavored Markdown without being a guarantee of GitHub's exact output, and [what CommonMark and GFM each cover](/blog/commonmark-gfm-and-the-flavours) is worth knowing before you assume a file renders the same in both places. Footnotes are in neither CommonMark nor markdown-it's defaults, so `[^1]` renders as literal text until you install an extension that contributes a plugin for it. Mermaid diagrams, PlantUML and maths are the same story, except that maths has a switch of its own: `markdown.math.enabled`.
 
 The behaviour you can change without an extension is a short list, and it is worth knowing because two of these settings change the HTML rather than the appearance:
 
@@ -39,7 +35,7 @@ Two more settings belong in this list even though they change nothing about the 
 
 The commands are `Markdown: Open Preview` (Ctrl+Shift+V, Cmd+Shift+V on macOS) and `Markdown: Open Preview to the Side` (Ctrl+K V). There is a third command worth remembering: `Markdown: Change preview security settings`, which controls whether the preview loads remote images and whether it executes scripts. The preview is a webview with a content security policy, so a `.md` file containing a `<script>` tag does not get to run it by default. That is a property of the webview. It is not a property of anything you export, and confusing the two is how people end up publishing a page they never inspected.
 
-## Quick comparison: the cheat sheet
+## What each route produces, in one table
 
 | Route | What it produces | Styles in the output | Where it runs | Licence |
 | --- | --- | --- | --- | --- |
@@ -51,7 +47,7 @@ The commands are `Markdown: Open Preview` (Ctrl+Shift+V, Cmd+Shift+V on macOS) a
 | Pandoc in the integrated terminal | Whatever you ask for | Template's, or none | Terminal, needs an install | Free, GPL |
 | A converter behind `tasks.json` | Whatever the converter produces | The converter's | Task runner | Depends on the converter |
 | Run on Save extension | Triggers any of the above | Not its concern | On every matching save | Free, Apache 2.0 |
-| A browser-side converter | One self-contained `.html` | Inline, in the file | A browser tab | Free |
+| This site's converter (TransformPipe) | One `.html`; pictures stay linked by address | One stylesheet, inside the file | A browser tab | Free to use, no account |
 
 Read that table by the third column. The route you pick is mostly a decision about what CSS ends up in the file, and it is the column nobody checks until the file is already in somebody's inbox. Every licence named in this article, in that column and below it, is a free, open-source one read from the project's own manifest (checked on each project's repository, 8 September 2026).
 
@@ -69,81 +65,52 @@ The practical rule that follows: **the preview is a reading tool, and the export
 
 ## The extensions that actually export
 
-Three extensions cover almost all of this, and they differ in exactly the way the cheat sheet's third column suggests — in what they put around the fragment.
+Three extensions cover almost all of this, and they differ in exactly the way the table's third column suggests — in what they put around the fragment.
 
 ### Copying out of the preview — the route people try first
 
-Before installing anything, most people select everything in the preview, copy, and paste it into whatever needs the content. This works, in the narrow sense that the clipboard carries rich text and the destination renders it. It is worth knowing precisely what happens, because the result is neither the preview nor an HTML file.
+Before installing anything, the obvious move is to select everything in the preview, copy, and paste it into whatever needs the content. This works, in the narrow sense that the clipboard carries rich text and the destination renders it. It is worth knowing precisely what happens, because the result is neither the preview nor an HTML file.
 
 The clipboard receives an HTML flavour of the selection, and the receiving application then applies its own rules to it. An email client keeps the bold and the lists and substitutes its own font. A word processor maps the headings onto its own heading styles, which is often exactly what you wanted. A content management system strips most of it and keeps the structure. In every case the styling is the destination's, not VS Code's, and images referenced by relative path usually do not come along at all.
 
-| Pros | Cons |
-| --- | --- |
-| No install, no configuration, no file to manage | You get rich text, not a file you can send or serve |
-| Headings and lists survive into most destinations | Relative images generally do not survive |
-| Good enough for pasting a section into an email | Code blocks lose their highlighting and sometimes their monospace |
-
-**Who is it for?** Anybody moving a few paragraphs into another application. It is not a conversion, and treating it as one is how a table arrives at the other end as five lines of pipes.
+Nothing is installed or configured and there is no file to manage, and for pasting a section into an email that is enough: headings and lists survive into most destinations. Code blocks lose their highlighting and sometimes their monospace. What arrives is rich text in another application, not a file you can send or serve, so this is a route for moving a few paragraphs. It is not a conversion, and treating it as one is how a table arrives at the other end as five lines of pipes.
 
 ### Markdown All in One — the shortest path to a `.html` file
 
 Markdown All in One is a general Markdown extension: keyboard shortcuts, list continuation, a table of contents, and an HTML export. The export command is `Markdown: Print current document to HTML`, with `Markdown: Print documents to HTML` for a batch. It writes the file next to the source.
 
-| Pros | Cons |
-| --- | --- |
-| One command, no browser, no install beyond the extension | The output leans on VS Code's own preview stylesheets |
-| Can reproduce the editor's preview appearance on purpose | Images are linked, not embedded, unless you turn that on |
-| Batch command for a folder of files | Not a converter you can call from a build |
-| Export on save is a single setting | The HTML is styled for a webview, not for print or email |
-
-**Price:** free, MIT licensed.
+It is one command with no browser behind it, and the extension is free under the MIT licence. It is an editor command, though, not a converter a build can call, and the HTML it writes is styled for a webview, not for print or email.
 
 The settings are the interesting part, because they are the decisions the exporter is making for you:
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| `markdown.extension.print.includeVscodeStylesheets` | `true` | Whether VS Code's own preview CSS goes into the file |
+| `markdown.extension.print.includeVscodeStylesheets` | `true` | Whether the export uses VS Code's own preview CSS |
 | `markdown.extension.print.imgToBase64` | `false` | Whether images are inlined as data URIs |
 | `markdown.extension.print.absoluteImgPath` | `true` | Whether relative image paths are rewritten to absolute ones |
 | `markdown.extension.print.theme` | `light` | Colour scheme of the exported HTML |
 | `markdown.extension.print.onFileSave` | `false` | Re-export every time you save the `.md` |
 | `markdown.extension.print.validateUrls` | `true` | Check links during export |
 
-Two of those decide whether the file travels. `absoluteImgPath` at its default rewrites your relative image references to absolute paths on your machine, which is correct while the file stays where it was written and broken the moment you send it to somebody — their computer has no `C:\Users\you\docs\diagram.png`. Setting `imgToBase64` to `true` inlines the images instead, which makes the file bigger and makes it work anywhere. Which of those you want depends on where the file is going, and the default assumes it is not going anywhere.
+`includeVscodeStylesheets` at its default is why this export can look like the preview: the extension applies VS Code's own preview stylesheets to the exported page on purpose.
 
-**Who is it for?** Somebody who wants the file they are looking at, as HTML, now, and does not much care what the CSS is as long as it is not nothing.
+Two of the others decide whether the file travels. `absoluteImgPath` at its default rewrites your relative image references to absolute paths on your machine, which is correct while the file stays where it was written and broken the moment you send it to somebody — their computer has no `C:\Users\you\docs\diagram.png`. Setting `imgToBase64` to `true` inlines the images instead, which makes the file bigger and makes it work anywhere. Which of those you want depends on where the file is going, and the default assumes it is not going anywhere.
+
+This route suits somebody who wants the file they are looking at, as HTML, now, and does not much care what the CSS is as long as it is not nothing.
 
 ### Markdown PDF — one extension, four output formats
 
-Markdown PDF converts the open document to PDF, HTML, PNG or JPEG. It does this by driving a Chromium-based browser through Puppeteer, using either a browser you point it at, one already installed, or one it downloads and manages.
+Markdown PDF converts the open document to PDF, HTML, PNG or JPEG. It does this by driving a Chromium-based browser through Puppeteer, using either a browser you point it at, one already installed, or one it downloads and manages. It is free under the MIT licence.
 
-| Pros | Cons |
-| --- | --- |
-| HTML and PDF from one configuration | Needs a Chromium browser, downloaded if not found |
-| `markdown-pdf.styles` takes your own stylesheets | The browser dependency is heavy for an HTML-only job |
-| Convert on save is built in | Slower than a parser, because it renders a page |
-| Multiple formats in one run via `markdown-pdf.type` | Output styling is the extension's until you replace it |
+The settings worth knowing: `markdown-pdf.type` takes the output format or a list of them; `markdown-pdf.convertOnSave` re-runs the conversion whenever the file is saved; `markdown-pdf.styles` takes a list of local stylesheet paths to apply. Because a real browser is doing the rendering, the PDF path is the strongest thing here — page size, margins and headers are things a browser knows how to do and a Markdown parser does not.
 
-**Price:** free, MIT licensed.
-
-The settings worth knowing: `markdown-pdf.type` takes the output format or a list of them; `markdown-pdf.convertOnSave` re-runs the conversion whenever the file is saved; `markdown-pdf.styles` takes a list of local stylesheet paths to apply. Because a real browser is doing the rendering, the PDF path is the strongest thing here — page size, margins and headers are things a browser knows how to do and a Markdown parser does not. If PDF is the actual goal rather than a side effect, the trade-offs are their own subject.
-
-**Who is it for?** Anybody who needs PDF as well as HTML from the same source, and who does not mind a browser being downloaded to do it.
+The browser is also the cost. Rendering a page is slower than running a parser, the dependency is heavy if HTML is all you wanted, and the output's styling is the extension's until you replace it through `markdown-pdf.styles`. It suits anybody who needs PDF as well as HTML from the same source, and who does not mind a browser being downloaded to do it.
 
 ### Markdown Preview Enhanced — the one with an offline export
 
-Markdown Preview Enhanced replaces the built-in preview with its own, which renders maths, mermaid and PlantUML, and exports to several formats. Its HTML export is the only one of the three that names the distinction this article keeps returning to: you choose between **HTML (offline)** and **HTML (cdn hosted)**.
+Markdown Preview Enhanced replaces the built-in preview with its own, which renders maths, mermaid and PlantUML without extra plugins, and exports to several formats. Its HTML export is the only one of the three that names the distinction this article keeps returning to: you choose between **HTML (offline)**, which inlines its assets, and **HTML (cdn hosted)**, which links them from a CDN. The extension is free, under the University of Illinois/NCSA Open Source Licence.
 
-| Pros | Cons |
-| --- | --- |
-| Offline export inlines assets instead of linking a CDN | It is a second preview, with its own behaviour and its own theme |
-| Diagrams and maths render without extra plugins | What you see is no longer what the built-in preview shows |
-| Front matter controls the export per document | Script execution has to be enabled for some features |
-| Export on save is set in the document, not the settings | The largest extension of the three, by scope |
-
-**Price:** free, under the University of Illinois/NCSA Open Source Licence.
-
-The export is configured in the document's own front matter rather than in settings, which is a genuinely good idea — the document carries its own instructions. The keys include `offline`, `embed_local_images`, `embed_svg`, `print_background` and `toc`, and export on save is declared as:
+The export is configured in the document's own front matter rather than in settings, which is a good idea — the document carries its own instructions. The keys include `offline`, `embed_local_images`, `embed_svg`, `print_background` and `toc`, and export on save is declared as:
 
 ```yaml
 ---
@@ -154,7 +121,7 @@ export_on_save:
 
 `embed_local_images` converts local images to base64, which is the same decision `imgToBase64` makes in Markdown All in One, and it matters for the same reason. Note that the table of contents feature requires `enableScriptExecution` to be turned on in the extension's settings, because it needs to run a script in the preview.
 
-**Who is it for?** People writing documents with diagrams and equations, who want the export to be described in the file rather than in a machine's settings.
+The cost is that it is a second preview, with its own behaviour and its own theme: what you see is no longer what the built-in preview shows, and it is the largest of the three extensions by scope. It suits people writing documents with diagrams and equations, who want the export to be described in the file rather than in a machine's settings.
 
 ### Pandoc from the integrated terminal — not an extension at all
 
@@ -164,9 +131,9 @@ The integrated terminal is part of the editor, so running a converter in it is s
 pandoc README.md --standalone --embed-resources --output README.html
 ```
 
-`--standalone` wraps the fragment in a real document with a doctype and a head. `--embed-resources` pulls images and stylesheets into the file so it opens with the network off. Without those two flags Pandoc hands you a fragment, which is the correct behaviour for a library and the wrong file to email. There is more to say about what this costs per run and where it belongs in a pipeline, and [the command-line story is its own article](/blog/markdown-to-html-from-the-command-line).
+`--standalone` wraps the fragment in a real document with a doctype and a head. `--embed-resources` pulls images and stylesheets into the file so it opens with the network off. Without those two flags Pandoc hands you a fragment, which is the correct behaviour for a library and the wrong file to email.
 
-**Who is it for?** Anybody who already has Pandoc, or who wants the conversion to be a command that a build, a colleague or a CI runner can also execute.
+This is the route for anybody who already has Pandoc, or who wants the conversion to be a command that a build, a colleague or a CI runner can also execute. If Pandoc is more than the job needs, [the alternatives for Markdown to HTML](/blog/pandoc-alternatives-for-markdown-to-html) are sorted by the reason you are looking for one.
 
 ## Custom CSS: markdown.styles, and what it reaches
 
@@ -182,7 +149,7 @@ pandoc README.md --standalone --embed-resources --output README.html
 
 Two constraints trip people up. First, the paths are resolved relative to the workspace folder; absolute filesystem paths are not supported, and `file://` URIs are not the workaround — there are open requests in the VS Code repository asking for absolute paths precisely because they do not work. Second, this is a workspace setting for a reason: a stylesheet that lives in the repository travels with the repository, so everybody's preview looks the same. Setting it in your user settings styles every Markdown file you ever open, including other people's, which is rarely what you meant.
 
-Then the important part. `markdown.styles` reaches the preview and nothing else. It does not reach `Markdown: Print current document to HTML`, it does not reach `markdown-pdf.styles`, and it does not reach Markdown Preview Enhanced's export. Each of those has its own stylesheet setting, and if you want one appearance across the preview and the export, you have to point both settings at the same file:
+Then the important part. `markdown.styles` is a setting of the built-in preview. It does not reach `markdown-pdf.styles`, and it does not reach Markdown Preview Enhanced's export. Each of those has its own stylesheet setting, and if you want one appearance across the preview and the export, you have to point both settings at the same file:
 
 ```json
 {
@@ -226,7 +193,7 @@ Marking it as the default build task, as the `group` property above does, means 
 
 `${file}` is the file in the active editor, `${fileDirname}` its folder and `${fileBasenameNoExtension}` its name without the extension, so the task converts whatever you are looking at and writes the result beside it. `"problemMatcher": []` tells VS Code not to scan the output for compiler errors, which otherwise produces a prompt every time you run it.
 
-Now the honest bit, because this is where the tutorials stop and the users start searching. **`tasks.json` cannot run a task when you save a file.** The `runOptions.runOn` property accepts two values: `default`, meaning the task runs when you invoke it, and `folderOpen`, meaning it runs when the containing folder is opened. There is no `onSave`. Three workarounds exist, and they are genuinely different in cost.
+This is where the tutorials stop and the users start searching. **`tasks.json` cannot run a task when you save a file.** The `runOptions.runOn` property accepts two values: `default`, meaning the task runs when you invoke it, and `folderOpen`, meaning it runs when the containing folder is opened. There is no `onSave`. Three workarounds exist, and they differ in cost.
 
 **Bind the task to a key.** The cheapest option, and it keeps the trigger explicit. In `keybindings.json`:
 
@@ -277,7 +244,7 @@ Markdown All in One has a batch print command; the rest are built around the act
 
 ### Nothing in this pipeline sanitises
 
-Markdown permits raw HTML, so a `.md` file can contain `<script>`, `onerror=` and `javascript:` URLs. The built-in preview renders raw HTML and relies on the webview's content security policy to stop scripts running, which protects you while reading. An exported HTML file has no webview and no such policy: whatever raw HTML was in the source is now in a file that a browser will execute. For your own notes this is irrelevant. For a README you pulled from a repository, or a document a client sent, [it is the whole question](/blog/sanitising-markdown-safely), and none of these extensions advertises sanitising as a step.
+Markdown permits raw HTML, so a `.md` file can contain `<script>`, `onerror=` and `javascript:` URLs. The built-in preview renders raw HTML and relies on the webview's content security policy to stop scripts running, which protects you while reading. An exported HTML file has no webview and no such policy: whatever raw HTML was in the source is now in a file that a browser will execute. For your own notes this is irrelevant. For a README you pulled from a repository, or a document a client sent, it is the whole question, and none of these extensions advertises sanitising as a step.
 
 ### The Chromium dependency is real
 
@@ -287,46 +254,6 @@ Markdown PDF's browser download is a one-off inconvenience on a laptop and a gen
 
 The costs above are all tolerable when the output goes into a repository, a build or a preview pane. They stop being tolerable when the output goes to a person, because then the file has to survive leaving your machine — it has to carry its styles, resolve its images, and open correctly on a computer that has none of your settings and no idea what a webview is.
 
-That is a specific technical property: a complete, self-contained HTML file, styles inline, no external requests. Some exporters can be configured into producing one; most produce something between a fragment and a document, and you find out which by emailing it to yourself. A converter built for that outcome starts there instead. TransformPipe converts Markdown to a single self-contained HTML file in the browser, with nothing uploaded when you are signed out, which means the check that matters — open it elsewhere, with the network off — passes by construction rather than by configuration. [What a document you hand somebody has to do](/blog/share-a-markdown-document-as-a-link) is a shorter list than what a repository's build has to do, and the editor is optimised for the second.
+That is a specific technical property: a complete, self-contained HTML file, styles inline, no external requests. Some exporters can be configured into producing one; most produce something between a fragment and a document, and you find out which by emailing it to yourself. What a document you hand somebody has to do is a shorter list than what a repository's build has to do, and the editor is optimised for the second.
 
-## How to choose, in five questions
-
-1. **Is the output for a reader or for a repository?** A reader needs one self-contained file, so the styles and images have to be inside it; a repository needs a reproducible command, so it has to live in version control rather than in somebody's extension settings.
-2. **Does the exporter carry styles into the file?** If it does not, you get browser defaults, and a document at the browser's default width with no table borders reads as broken even though the HTML is correct.
-3. **Are there images?** Relative paths break when the file moves and absolute paths break the moment it leaves your machine, so unless the images are inlined as data URIs, the file only works where it was written.
-4. **Does anything need to run this without you?** If the answer is yes, the conversion belongs in a command a task, a script or a CI job can call, because an editor command is a person pressing a key and a person is not available at 3am.
-5. **Did you write everything in the file?** If not, something has to sanitise the raw HTML before the output reaches a browser, because no part of the in-editor route does it for you.
-
-## Conclusion
-
-Converting Markdown to HTML in VS Code works well for exactly the case it was built for: a file you are already editing, an export you are about to look at yourself, on a machine you have configured. Beyond that, the two things people expect the editor to do — reproduce the preview's appearance in the exported file, and run the conversion automatically on save — are both things it does not do, and both fixable only by picking an extension and reading its settings carefully. If what you need is one HTML file that opens correctly on somebody else's computer, converting [Markdown to HTML with a browser-side converter](/) is fewer decisions than making three extensions agree, and [the wider comparison of converters](/blog/best-markdown-to-html-converters) covers the libraries and command-line tools worth wiring into a build instead.
-
-## FAQ
-
-### Does VS Code have a built-in Markdown to HTML export?
-
-No. VS Code ships a Markdown preview and no export command, so producing a `.html` file needs either an extension or a converter run from the integrated terminal. The preview's purpose is reading the file in the editor, not producing a deliverable.
-
-### Why does my exported HTML look nothing like the preview?
-
-Because the preview's appearance comes from VS Code's own webview stylesheets, which are not part of your document and are not written into any export. Unless the exporter deliberately copies them — Markdown All in One has a setting for exactly that — the exported file renders at the browser's defaults.
-
-### How do I use my own CSS in the VS Code Markdown preview?
-
-Add the stylesheet to `markdown.styles` in `.vscode/settings.json`, with a path relative to the workspace folder. Absolute filesystem paths are not supported, and the setting affects only the preview — for the export you also have to set the exporting extension's own styles option.
-
-### Can VS Code convert Markdown to HTML every time I save?
-
-Not through `tasks.json`, whose `runOptions.runOn` accepts only `default` and `folderOpen`. Use an exporter's own on-save setting, such as `markdown.extension.print.onFileSave` or `markdown-pdf.convertOnSave`, or a file-watcher extension that runs a command on matching saves.
-
-### Why do my footnotes render in the preview but not in the export?
-
-Because markdown-it plugins contributed by extensions apply to the preview only and have no effect on how the document is exported. The exporter has its own parser and its own plugin set, so a syntax the preview understands can come out as literal text in the file.
-
-### Does the preview render GitHub Flavored Markdown?
-
-Mostly, in practice: markdown-it handles tables and strikethrough, VS Code adds task-list checkboxes, and bare URLs become links because `markdown.preview.linkify` defaults to on. It is not a guarantee of GitHub's exact output, and [the differences between flavours are worth knowing](/blog/commonmark-gfm-and-the-flavours) before you assume a file renders the same in both places.
-
-### Which route gives me a single file with no external requests?
-
-Markdown Preview Enhanced's `HTML (offline)` export and Pandoc's `--standalone --embed-resources` both aim at this, as does any converter whose stated output is a self-contained document. Test it the only way that proves anything: open the file on a different machine with the network disabled.
+This site's own converter, TransformPipe, is built around the first list. It [converts Markdown to one HTML file](/) in the browser, and signed out the file is not uploaded. The stylesheet is inside the file, and there is no script and no web font to fetch. Raw HTML is held to an allow-list: `<script>`, `<style>` and `<iframe>` go with their contents, and `style` and `onclick` attributes are dropped. Two limits belong next to that. A picture stays an `<img>` pointing at its address, so a relative image path works only if the folder travels with the file; and there is one stylesheet, with no setting for your own CSS.

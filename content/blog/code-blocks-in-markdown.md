@@ -2,7 +2,7 @@
 title: "Markdown code blocks: the fence rules and the HTML they emit"
 description: "Closing fences at least as long as the opening, tilde fences, code inside a list, backticks in a sentence: every rule with the case that breaks it."
 updated: 2026-09-09
-date: 2026-08-18
+date: 2026-09-08
 tag: Syntax
 keywords: markdown code block, fenced code block, markdown syntax highlighting, markdown code block language, markdown inline code, triple backticks, markdown escape backtick, markdown syntax highlighting html, markdown code fence info string, highlight.js vs prism, markdown code block line numbers
 ---
@@ -12,14 +12,10 @@ the piece of Markdown that most often comes out of a converter looking nothing l
 a language hint that produced no colour, a backtick you cannot print, a block that lost its fence
 markers inside a list. Each has a cause you can see.
 
-### TL;DR
-
-A Markdown converter does exactly one thing with your fence: it emits `<pre><code class="language-x">`
-with the contents escaped as literal text. It does not colour anything. Colour is a second program —
-Shiki, Pygments, Chroma or Rouge while the HTML is built, highlight.js or Prism in the reader's
-browser after it loads — and if you never arranged one, a perfectly correct language hint still
-renders grey. Everything else you can write on the fence line, line numbers and filenames and
-highlighted ranges, is one tool's invention and inert text in every other.
+What the specification describes for a fence is `<pre><code class="language-x">` with the contents
+escaped as literal text. Colour is a separate step, a highlighter that runs while the HTML is built
+or in the reader's browser, and where no highlighter runs, a correct language hint still renders
+grey.
 
 The failures all look the same in the source, which is why people blame the converter. A block that
 came out plain, a block that came out as a paragraph full of backticks, and a block that came out
@@ -142,9 +138,11 @@ npm install
 ~~~
 
 Three spaces for `1. `, two for `- `, and the block belongs to the item. Watch the second list in the
-broken version: because the code block ended the first list, the `2.` starts a fresh one, and most
-renderers restart the numbering at one. The same arithmetic governs nested lists and hard line
-breaks, which is [its own small subject](/blog/markdown-line-breaks-and-lists).
+broken version: because the code block ended the first list, the `2.` starts a fresh one. The number
+survives, because CommonMark and GFM open that second list with `<ol start="2">`, so the page still
+reads 1, 2. What changes is the structure: two lists with a code block between them, outside both,
+instead of one list with the block inside its first item. The same arithmetic governs nested lists
+and hard line breaks, which is [its own small subject](/blog/markdown-line-breaks-and-lists).
 
 Ordered lists longer than nine items add a column at ten, because `10. ` is one character wider than
 `9. `. A block indented to match the earlier items sits one space short from item ten onwards. The
@@ -172,8 +170,8 @@ wrong often enough that it is worth reading the output rather than trusting the 
 
 ## What the language hint actually does
 
-The word after the opening fence is the info string. A converter does exactly one thing with it: it
-puts it on the `<code>` tag as a class.
+The word after the opening fence is the info string. The specification describes one thing to do
+with it: put it on the `<code>` tag as a class.
 
 ```html
 <pre><code class="language-js">const total = items.reduce(...)
@@ -183,11 +181,12 @@ puts it on the `<code>` tag as a class.
 That is the whole feature, and it is a convention rather than a requirement: "The first word of the
 info string is typically used to specify the language of the code block. In HTML output, the
 language is normally indicated by adding a class to the `code` element consisting of `language-`
-followed by the language name" (checked on spec.commonmark.org, 9 September 2026). Nothing parses
-your JavaScript, and nothing checks that the word is a real language — write `jvascript` and you get
-`class="language-jvascript"`, which no highlighter recognises, so the block renders plain.
+followed by the language name" (checked on spec.commonmark.org, 9 September 2026). At this step
+nothing parses your JavaScript, and nothing checks that the word is a real language — write
+`jvascript` and you get `class="language-jvascript"`, which no highlighter recognises, so the block
+renders plain.
 
-| What you write | What the converter emits |
+| What you write | What a plain converter emits |
 | --- | --- |
 | A bare fence | `<pre><code>` |
 | A fence marked `json` | `<pre><code class="language-json">` |
@@ -252,9 +251,8 @@ and `"` as `&quot;`, which is unnecessary in text content and harmless. Without 
 displaying a `<script>` tag would stop displaying a script and start being one.
 
 So the fence is a boundary on purpose, and only because the converter does that work. Raw HTML
-written *outside* a fence is an entirely different matter, and
-[whether your converter sanitises it](/blog/sanitising-markdown-safely) is worth settling before you
-convert a file you did not write.
+written *outside* a fence is an entirely different matter, and whether your converter sanitises it
+is worth settling before you convert a file you did not write.
 
 Which brings us to the symptom people actually search for: a block that reads `&lt;div&gt;` in
 visible text instead of showing the tag. That is double escaping. Something turned `<` into `&lt;`,
@@ -274,10 +272,10 @@ exactly once, at the point where it becomes HTML.
 
 ## Where the highlighting actually happens
 
-This is the part almost nothing explains. The converter emits `<pre><code class="language-x">` and
-stops. Something else reads that class, splits the code into tokens, wraps each token in a `<span>`
-and gives it a colour. That second program is not part of Markdown, it is not part of your
-converter, and you have to choose it.
+A plain converter emits `<pre><code class="language-x">` and stops. Something else reads that class,
+splits the code into tokens, wraps each token in a `<span>` and gives it a colour. That second
+program is not part of Markdown. A few converters bundle one, Pandoc among them; with the rest it is
+not part of your converter, and you have to choose it.
 
 There are only two places it can run. **At build time**, while the HTML is being generated: the
 colours are baked into the file and the reader downloads no extra code. **In the browser**, after
@@ -290,7 +288,7 @@ block on the page. Everything else is a detail of which engine you pick.
 | Pygments | Python | Build time, or any Python process | A stylesheet, unless the styles are inlined | One `<span class>` per token, plus the stylesheet | BSD 2-clause |
 | Chroma | Go | Build time; Hugo runs it for you | A stylesheet, or nothing if styles are inlined | The same shape as Pygments | MIT |
 | Rouge | Ruby | Build time; Jekyll's default | A Pygments-compatible stylesheet | Spans plus the stylesheet | MIT |
-| highlight.js | JavaScript | The reader's browser, after load | The script, a theme stylesheet, and a call | A script download and a pass over every block | BSD 3-clause |
+| highlight.js | JavaScript | The reader's browser, after load; also Node | The script, a theme stylesheet, and a call | A script download and a pass over every block | BSD 3-clause |
 | Prism | JavaScript | The reader's browser, after load | Core, each language, a theme, any plugins | Core 2KB minified and gzipped, 0.3-0.5KB per language, around 1KB per theme | MIT |
 | Nothing at all | — | Nowhere | Nothing | Nothing | — |
 
@@ -316,11 +314,9 @@ file open in VS Code, which is a real advantage in documentation about code.
 - Languages and themes must be loaded explicitly, which is what the throw described earlier
   enforces: a fence nobody configured is a build failure, not a grey block.
 
-**Price:** free, MIT licensed.
-
-**Who should use it?** Anyone building a site with a JavaScript toolchain who wants exact colours
-and no client-side cost. The trade is HTML size, because the colour of every token is written into
-the file.
+Shiki is free under the MIT licence. It suits anyone building a site with a JavaScript toolchain who
+wants exact colours and no client-side cost. The trade is HTML size, because the colour of every
+token is written into the file.
 
 ### Pygments — the one everything else copied
 
@@ -339,10 +335,8 @@ turn that off in favour of a browser highlighter (checked on squidfunk.github.io
 - `linenos` renders line numbers, either inside the `<pre>` or as a two-cell table.
 - `hl_lines` takes a list of lines to emphasise, numbered from the start of the input.
 
-**Price:** free, BSD 2-clause licensed.
-
-**Who should use it?** Python build pipelines, MkDocs sites, and anybody who needs an output format
-other than HTML out of the same highlighter.
+Pygments is free under the BSD 2-clause licence. It suits Python build pipelines, MkDocs sites, and
+anybody who needs an output format other than HTML out of the same highlighter.
 
 ### Chroma — Pygments, in Go, inside Hugo
 
@@ -359,10 +353,8 @@ stylesheets mostly work unchanged.
 - Hugo highlights fenced blocks with it at build time, in its default configuration (checked on
   gohugo.io, 9 September 2026).
 
-**Price:** free, MIT licensed.
-
-**Who should use it?** Go programmes, and every Hugo site, whether or not the author knows it is
-there.
+Chroma is free under the MIT licence. It is the choice for Go programmes, and it is already in every
+Hugo site, whether or not the author knows it is there.
 
 ### Rouge — Jekyll's default
 
@@ -371,11 +363,8 @@ output HTML or ANSI 256-color text". Two facts about it matter. "Its HTML output
 stylesheets designed for Pygments", so themes are portable between the two, and "Rouge is Jekyll's
 default syntax highlighter" (checked on github.com/rouge-ruby/rouge, 9 September 2026).
 
-**Price:** free, MIT licensed.
-
-**Who should use it?** Jekyll sites, which is to say a large share of the documentation published
-straight from a repository. If your blocks are already coloured and you never configured anything,
-this is usually the reason.
+Rouge is free under the MIT licence. It is what a Jekyll site already has: if your blocks are
+coloured and you never configured anything, this is usually the reason.
 
 ### highlight.js — the browser default, with detection
 
@@ -392,11 +381,16 @@ automatically" (checked on highlightjs.org, 9 September 2026).
 - Its own documentation notes that "importing all our languages will increase the size of your
   bundle" (checked on highlightjs.org, 9 September 2026), so a real deployment loads a subset.
 
-**Price:** free, BSD 3-clause licensed.
+highlight.js is free under the BSD 3-clause licence. It suits pages where you cannot control the info
+strings — a comment system, a wiki, a forum — because detection is the only thing here that copes
+with unlabelled blocks. Anywhere you do control the fence, write the language on it rather than
+leaving the guess to the script.
 
-**Who should use it?** Pages where you cannot control the info strings — a comment system, a wiki, a
-forum — because detection is the only thing here that copes with unlabelled blocks. Anywhere you do
-control the fence, write the language on it rather than leaving the guess to the script.
+It does not have to run in the reader's browser, either. TransformPipe, this site's own converter,
+has used it the other way since 19 September 2026: highlight.js runs during the conversion and is
+never asked to guess a language, the tokens come out as class names, and their colours sit in the
+stylesheet inside the exported file, which carries no script. A fence with no language, or with one
+outside the set the converter loads, is left uncoloured.
 
 ### Prism — a small core, everything else a plugin
 
@@ -414,24 +408,24 @@ and "also supports a shorter version: `lang-xxxx`".
 - Runs in the browser, and "can be used with Node.js as well" if you would rather pre-render
   (checked on prismjs.com, 9 September 2026).
 
-**Price:** free, MIT licensed.
-
-**Who should use it?** Sites that want the plugin behaviours — a copy button, line numbers, a
-language label — without building them, and that can afford the extra requests.
+Prism is free under the MIT licence. It suits sites that want the plugin behaviours — a copy button,
+line numbers, a language label — without building them, and that can afford the extra requests.
 
 ### Nothing at all — a plain, styled block
 
-The fourth option is to skip the second program. The converter's `<pre><code>` with a monospaced
+The remaining option is to skip the second program. The converter's `<pre><code>` with a monospaced
 font, a background, some padding and a border is perfectly legible, and the difference between that
 and a coloured block is aesthetic rather than functional.
 
-This is the trade a portable file makes. TransformPipe converts fenced code as part of GitHub
-Flavored Markdown, and the `.html` it hands back is self-contained: inline styles, no scripts, no
-network requests. Code arrives as styled monospaced text in a `<pre>` rather than coloured tokens,
-because [nothing is left in the file to do the colouring](/blog/self-contained-html-explained). If
-colour is the point, reach for a site generator that runs Shiki or Chroma at build time, or for
-[Pandoc](/blog/pandoc-alternatives-for-markdown-to-html), which highlights as it converts. If the
-point is a portable file you can hand to someone, the plain block is the better trade.
+A file that has to travel does not force this choice. It cannot rely on a script the reader's
+browser fetches, which rules out highlighting in the reader's browser, but a highlighter that runs
+before the file is written, with its styles put inside the file, leaves
+[a self-contained HTML file](/blog/self-contained-html-explained) coloured. If colour is the point,
+reach for a site generator that runs Shiki or Chroma at build time, or for a converter that
+highlights as it converts: Pandoc does, and
+[the alternatives to Pandoc for HTML output](/blog/pandoc-alternatives-for-markdown-to-html) are
+compared separately. If the point is only that the code can be read, the plain block already does
+that.
 
 ## The rest of the info string belongs to the tool
 
@@ -543,12 +537,11 @@ the whole code" (checked on pygments.org, 9 September 2026).
 works, a fenced block does not. Worse, a pipe character inside the cell ends the cell, so a pipe
 inside a code span has to be escaped with a backslash even though backslash escapes are otherwise
 switched off inside a span. If a sample needs more than a phrase, put it under the table rather than
-in it — [the wider problem of tables surviving conversion](/blog/markdown-tables-that-survive-conversion)
-has more of these.
+in it.
 
 ## What syntax highlighting costs
 
-The honest section, because none of this appears on a highlighter's home page.
+None of this appears on a highlighter's home page.
 
 **It costs bytes, and the cost lands in different places.** In the browser you pay in requests: a
 core script, a file for every language you load, a theme, and another script for each plugin, which
@@ -587,7 +580,7 @@ third-party script on every page of your site, with a version to keep current an
 trust. A build-time highlighter is a build dependency carrying the same obligation. Neither is free.
 The plain `<pre>` has no version at all.
 
-## How to choose, and how to check
+## Choosing a highlighter, and checking the result
 
 1. **Decide whether the file has to travel before you choose a highlighter.** A browser-side engine
    turns a document into a page that needs two more downloads to look right, so anything you email
@@ -610,65 +603,3 @@ The plain `<pre>` has no version at all.
    block that looks right in yours proves little about the file somebody else opens. The HTML
    settles it: a fence that worked shows `<pre><code>`, and one that did not shows a paragraph with
    backticks in it — that is your indentation or your fence length.
-
-## Conclusion
-
-A code block is three separate things wearing one name: a parsing rule that decides whether your
-backticks are a fence, a class name the converter writes and nothing more, and a colouring program
-you either chose or did not. Keep the three apart in your head and every symptom becomes
-diagnosable — plain text means no highlighter, literal backticks mean indentation, `&lt;` on screen
-means two escaping steps where there should be one. When you want to see which layer failed, convert
-the file and read the source: [TransformPipe's Markdown to HTML conversion](/) runs in the browser,
-shows you the HTML it produced, and hands back a self-contained file with the block styled rather
-than coloured. The API, the CLI and the GitHub Action run the same conversion, and
-[the docs](/docs) cover all three.
-
-## FAQ
-
-### Why is my Markdown code block not highlighted?
-
-Because a Markdown converter never highlights anything: it writes `class="language-x"` on the
-`<code>` tag and stops. Something else has to read that class — Shiki or Chroma while the page is
-built, highlight.js or Prism in the browser — and if nothing does, the block renders as plain
-monospaced text no matter how correct the fence is.
-
-### Does Markdown support syntax highlighting?
-
-No. Markdown supports a language *hint*, which is the first word after the opening fence, plus the
-convention that it becomes a `language-` class in the HTML. Highlighting is a separate program, and
-which one you have depends on your site generator, your theme, or the script somebody loaded.
-
-### What language names can I use after the backticks?
-
-Whatever your highlighter recognises, which is not standardised. Full names like `javascript`,
-`python`, `yaml` and `bash` work in every engine here; short aliases like `js`, `py` and `yml` work
-almost everywhere; unusual abbreviations are where engines diverge. An unrecognised name is not an
-error in most tools — the block simply comes out plain.
-
-### How do I escape a backtick in Markdown?
-
-You do not escape it, you out-count it. A backslash has no effect inside a code span, so use a
-delimiter longer than any run of backticks in the content: two backticks around content holding one,
-and a space either side if the content starts or ends with a backtick. CommonMark strips one leading
-and one trailing space, so the padding disappears from the output.
-
-### How do I add line numbers to a Markdown code block?
-
-Not in Markdown — the syntax has no such feature. Line numbers come from whatever renders the block:
-`linenums="1"` in Material for MkDocs, `linenos` in Hugo, `showLineNumbers` in Docusaurus, or a
-plugin and a class in Prism. Move the file to a different tool and the numbers go away without
-comment.
-
-### Why does my code block show `&lt;` instead of `<`?
-
-Something escaped the code twice. Either the source already contained HTML entities, or a template
-escaped the converter's output a second time on the way into the page. Fix it by removing one
-escaping step rather than by unescaping at the end, and hold the code as plain text until the last
-possible moment.
-
-### Why does my code block break inside a numbered list?
-
-Because the fence has to start at the item's content column, or within three spaces of it. `1. `
-puts that column at four, so a fence at column one ends the list, and a fence four spaces past the
-column becomes an indented code block full of literal backticks. Indent the fence and the code by
-the width of the marker and the block belongs to the item again.

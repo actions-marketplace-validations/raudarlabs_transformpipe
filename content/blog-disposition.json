@@ -1,0 +1,3734 @@
+{
+ "version": 1,
+ "created": "2026-11-17",
+ "source": "content/recovery-strategy-2026-11-16.md (appendix)",
+ "note": "review: filled on 18.11 from GSC (clicks, impressions, top linked) and GA4 (non-search sessions); owner-20.11: decided by the owner on 20.11",
+ "urls": [
+  {
+   "path": "/blog/ai-output-to-a-shareable-page",
+   "locale": "en",
+   "slug": "ai-output-to-a-shareable-page",
+   "action": "301",
+   "target": "/share-markdown",
+   "kind": "tool",
+   "fragment": "таблица вставки по назначениям, только перепроверенная",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/ai-output-to-a-shareable-page",
+   "locale": "de",
+   "slug": "ai-output-to-a-shareable-page",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/share-markdown"
+  },
+  {
+   "path": "/fr/blog/ai-output-to-a-shareable-page",
+   "locale": "fr",
+   "slug": "ai-output-to-a-shareable-page",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/share-markdown"
+  },
+  {
+   "path": "/es/blog/ai-output-to-a-shareable-page",
+   "locale": "es",
+   "slug": "ai-output-to-a-shareable-page",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/share-markdown"
+  },
+  {
+   "path": "/it/blog/ai-output-to-a-shareable-page",
+   "locale": "it",
+   "slug": "ai-output-to-a-shareable-page",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/share-markdown"
+  },
+  {
+   "path": "/blog/batch-convert-markdown-files",
+   "locale": "en",
+   "slug": "batch-convert-markdown-files",
+   "action": "301",
+   "target": "/cli",
+   "kind": "tool",
+   "fragment": "«шесть вещей, что ломаются на папке»; исправить лимиты",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/batch-convert-markdown-files",
+   "locale": "de",
+   "slug": "batch-convert-markdown-files",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/cli"
+  },
+  {
+   "path": "/fr/blog/batch-convert-markdown-files",
+   "locale": "fr",
+   "slug": "batch-convert-markdown-files",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/cli"
+  },
+  {
+   "path": "/es/blog/batch-convert-markdown-files",
+   "locale": "es",
+   "slug": "batch-convert-markdown-files",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/cli"
+  },
+  {
+   "path": "/it/blog/batch-convert-markdown-files",
+   "locale": "it",
+   "slug": "batch-convert-markdown-files",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/cli"
+  },
+  {
+   "path": "/blog/best-csv-to-markdown-converters",
+   "locale": "en",
+   "slug": "best-csv-to-markdown-converters",
+   "action": "301",
+   "target": "/csv-to-markdown",
+   "kind": "tool",
+   "fragment": "краевые случаи RFC 4180",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/best-csv-to-markdown-converters",
+   "locale": "de",
+   "slug": "best-csv-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/csv-to-markdown"
+  },
+  {
+   "path": "/fr/blog/best-csv-to-markdown-converters",
+   "locale": "fr",
+   "slug": "best-csv-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/csv-to-markdown"
+  },
+  {
+   "path": "/es/blog/best-csv-to-markdown-converters",
+   "locale": "es",
+   "slug": "best-csv-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/csv-to-markdown"
+  },
+  {
+   "path": "/it/blog/best-csv-to-markdown-converters",
+   "locale": "it",
+   "slug": "best-csv-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/csv-to-markdown"
+  },
+  {
+   "path": "/blog/best-html-to-markdown-converters",
+   "locale": "en",
+   "slug": "best-html-to-markdown-converters",
+   "action": "301",
+   "target": "/blog/turndown-and-html-to-markdown-libraries",
+   "kind": "article",
+   "fragment": "извлечение и перевод, «что HTML не переживёт»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/best-html-to-markdown-converters",
+   "locale": "de",
+   "slug": "best-html-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/best-html-to-markdown-converters",
+   "locale": "fr",
+   "slug": "best-html-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/best-html-to-markdown-converters",
+   "locale": "es",
+   "slug": "best-html-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/best-html-to-markdown-converters",
+   "locale": "it",
+   "slug": "best-html-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/best-json-to-markdown-converters",
+   "locale": "en",
+   "slug": "best-json-to-markdown-converters",
+   "action": "301",
+   "target": "/json-to-markdown",
+   "kind": "tool",
+   "fragment": "правила форм JSON",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/best-json-to-markdown-converters",
+   "locale": "de",
+   "slug": "best-json-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/json-to-markdown"
+  },
+  {
+   "path": "/fr/blog/best-json-to-markdown-converters",
+   "locale": "fr",
+   "slug": "best-json-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/json-to-markdown"
+  },
+  {
+   "path": "/es/blog/best-json-to-markdown-converters",
+   "locale": "es",
+   "slug": "best-json-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/json-to-markdown"
+  },
+  {
+   "path": "/it/blog/best-json-to-markdown-converters",
+   "locale": "it",
+   "slug": "best-json-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/json-to-markdown"
+  },
+  {
+   "path": "/blog/best-markdown-editors",
+   "locale": "en",
+   "slug": "best-markdown-editors",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/best-markdown-editors",
+   "locale": "de",
+   "slug": "best-markdown-editors",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/best-markdown-editors",
+   "locale": "fr",
+   "slug": "best-markdown-editors",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/best-markdown-editors",
+   "locale": "es",
+   "slug": "best-markdown-editors",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/best-markdown-editors",
+   "locale": "it",
+   "slug": "best-markdown-editors",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/best-markdown-to-html-converters",
+   "locale": "en",
+   "slug": "best-markdown-to-html-converters",
+   "action": "301",
+   "target": "/blog/pandoc-alternatives-for-markdown-to-html",
+   "kind": "article",
+   "fragment": "критерии «фрагмент или документ» и санитизации",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/best-markdown-to-html-converters",
+   "locale": "de",
+   "slug": "best-markdown-to-html-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/best-markdown-to-html-converters",
+   "locale": "fr",
+   "slug": "best-markdown-to-html-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/best-markdown-to-html-converters",
+   "locale": "es",
+   "slug": "best-markdown-to-html-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/best-markdown-to-html-converters",
+   "locale": "it",
+   "slug": "best-markdown-to-html-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/best-online-document-converters",
+   "locale": "en",
+   "slug": "best-online-document-converters",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "факты о хранении файлов у сервисов: кандидат в будущую проверенную страницу",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/best-online-document-converters",
+   "locale": "de",
+   "slug": "best-online-document-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/best-online-document-converters",
+   "locale": "fr",
+   "slug": "best-online-document-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/best-online-document-converters",
+   "locale": "es",
+   "slug": "best-online-document-converters",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/best-online-document-converters",
+   "locale": "it",
+   "slug": "best-online-document-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/best-word-to-markdown-converters",
+   "locale": "en",
+   "slug": "best-word-to-markdown-converters",
+   "action": "301",
+   "target": "/word-to-markdown",
+   "kind": "tool",
+   "fragment": "«что .docx несёт, а Markdown нет»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/best-word-to-markdown-converters",
+   "locale": "de",
+   "slug": "best-word-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/word-to-markdown"
+  },
+  {
+   "path": "/fr/blog/best-word-to-markdown-converters",
+   "locale": "fr",
+   "slug": "best-word-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/word-to-markdown"
+  },
+  {
+   "path": "/es/blog/best-word-to-markdown-converters",
+   "locale": "es",
+   "slug": "best-word-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/word-to-markdown"
+  },
+  {
+   "path": "/it/blog/best-word-to-markdown-converters",
+   "locale": "it",
+   "slug": "best-word-to-markdown-converters",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/word-to-markdown"
+  },
+  {
+   "path": "/blog/choosing-a-markdown-to-html-converter",
+   "locale": "en",
+   "slug": "choosing-a-markdown-to-html-converter",
+   "action": "301",
+   "target": "/blog/pandoc-alternatives-for-markdown-to-html",
+   "kind": "article",
+   "fragment": "тестовый документ и 7 проверок",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/choosing-a-markdown-to-html-converter",
+   "locale": "de",
+   "slug": "choosing-a-markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/choosing-a-markdown-to-html-converter",
+   "locale": "fr",
+   "slug": "choosing-a-markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/choosing-a-markdown-to-html-converter",
+   "locale": "es",
+   "slug": "choosing-a-markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/choosing-a-markdown-to-html-converter",
+   "locale": "it",
+   "slug": "choosing-a-markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/code-blocks-in-markdown",
+   "locale": "en",
+   "slug": "code-blocks-in-markdown",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "правила ограждений и краевые случаи; исправить нумерацию (start=2) и подсветку",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "26.01"
+  },
+  {
+   "path": "/de/blog/code-blocks-in-markdown",
+   "locale": "de",
+   "slug": "code-blocks-in-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/code-blocks-in-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/code-blocks-in-markdown",
+   "locale": "fr",
+   "slug": "code-blocks-in-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/code-blocks-in-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/code-blocks-in-markdown",
+   "locale": "es",
+   "slug": "code-blocks-in-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/code-blocks-in-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/code-blocks-in-markdown",
+   "locale": "it",
+   "slug": "code-blocks-in-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/code-blocks-in-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/commonmark-gfm-and-the-flavours",
+   "locale": "en",
+   "slug": "commonmark-gfm-and-the-flavours",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "матрица 13 функций × 9 движков, probe-файл через каждый движок",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "февр."
+  },
+  {
+   "path": "/de/blog/commonmark-gfm-and-the-flavours",
+   "locale": "de",
+   "slug": "commonmark-gfm-and-the-flavours",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/commonmark-gfm-and-the-flavours",
+   "locale": "fr",
+   "slug": "commonmark-gfm-and-the-flavours",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/commonmark-gfm-and-the-flavours",
+   "locale": "es",
+   "slug": "commonmark-gfm-and-the-flavours",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/commonmark-gfm-and-the-flavours",
+   "locale": "it",
+   "slug": "commonmark-gfm-and-the-flavours",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/convert-confluence-page-to-markdown",
+   "locale": "en",
+   "slug": "convert-confluence-page-to-markdown",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "таблица форматов экспорта, макросы, якоря; реальный экспорт пространства; исправить «один документ» и админа",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "12.01"
+  },
+  {
+   "path": "/de/blog/convert-confluence-page-to-markdown",
+   "locale": "de",
+   "slug": "convert-confluence-page-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/convert-confluence-page-to-markdown",
+   "locale": "fr",
+   "slug": "convert-confluence-page-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/convert-confluence-page-to-markdown",
+   "locale": "es",
+   "slug": "convert-confluence-page-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/convert-confluence-page-to-markdown",
+   "locale": "it",
+   "slug": "convert-confluence-page-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/convert-csv-to-markdown-table",
+   "locale": "en",
+   "slug": "convert-csv-to-markdown-table",
+   "action": "301",
+   "target": "/csv-to-markdown",
+   "kind": "tool",
+   "fragment": "таблица «симптом → причина»",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-csv-to-markdown-table",
+   "locale": "de",
+   "slug": "convert-csv-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/csv-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-csv-to-markdown-table",
+   "locale": "fr",
+   "slug": "convert-csv-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/csv-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-csv-to-markdown-table",
+   "locale": "es",
+   "slug": "convert-csv-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/csv-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-csv-to-markdown-table",
+   "locale": "it",
+   "slug": "convert-csv-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/csv-to-markdown"
+  },
+  {
+   "path": "/blog/convert-docx-to-markdown",
+   "locale": "en",
+   "slug": "convert-docx-to-markdown",
+   "action": "301",
+   "target": "/word-to-markdown",
+   "kind": "tool",
+   "fragment": "где конвертация сбоит; исправить 10 MB → 50 MB и текстовые поля",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-docx-to-markdown",
+   "locale": "de",
+   "slug": "convert-docx-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/de/word-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-docx-to-markdown",
+   "locale": "fr",
+   "slug": "convert-docx-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/fr/word-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-docx-to-markdown",
+   "locale": "es",
+   "slug": "convert-docx-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/word-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-docx-to-markdown",
+   "locale": "it",
+   "slug": "convert-docx-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/word-to-markdown"
+  },
+  {
+   "path": "/blog/convert-epub-to-markdown",
+   "locale": "en",
+   "slug": "convert-epub-to-markdown",
+   "action": "301",
+   "target": "/epub-to-markdown",
+   "kind": "tool",
+   "fragment": "«четыре вещи, что ломаются»",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-epub-to-markdown",
+   "locale": "de",
+   "slug": "convert-epub-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/epub-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-epub-to-markdown",
+   "locale": "fr",
+   "slug": "convert-epub-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/epub-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-epub-to-markdown",
+   "locale": "es",
+   "slug": "convert-epub-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/epub-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-epub-to-markdown",
+   "locale": "it",
+   "slug": "convert-epub-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/epub-to-markdown"
+  },
+  {
+   "path": "/blog/convert-excel-to-markdown-table",
+   "locale": "en",
+   "slug": "convert-excel-to-markdown-table",
+   "action": "301",
+   "target": "/excel-to-markdown",
+   "kind": "tool",
+   "fragment": "что Excel делает с CSV, объединённые ячейки",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-excel-to-markdown-table",
+   "locale": "de",
+   "slug": "convert-excel-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/excel-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-excel-to-markdown-table",
+   "locale": "fr",
+   "slug": "convert-excel-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/excel-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-excel-to-markdown-table",
+   "locale": "es",
+   "slug": "convert-excel-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/excel-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-excel-to-markdown-table",
+   "locale": "it",
+   "slug": "convert-excel-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/excel-to-markdown"
+  },
+  {
+   "path": "/blog/convert-google-docs-to-markdown",
+   "locale": "en",
+   "slug": "convert-google-docs-to-markdown",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "нативный экспорт, .docx и HTML: три выгрузки одного Doc",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "12.01"
+  },
+  {
+   "path": "/de/blog/convert-google-docs-to-markdown",
+   "locale": "de",
+   "slug": "convert-google-docs-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-google-docs-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/convert-google-docs-to-markdown",
+   "locale": "fr",
+   "slug": "convert-google-docs-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-google-docs-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/convert-google-docs-to-markdown",
+   "locale": "es",
+   "slug": "convert-google-docs-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-google-docs-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/convert-google-docs-to-markdown",
+   "locale": "it",
+   "slug": "convert-google-docs-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-google-docs-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/convert-html-to-markdown",
+   "locale": "en",
+   "slug": "convert-html-to-markdown",
+   "action": "301",
+   "target": "/html-to-markdown",
+   "kind": "tool",
+   "fragment": "«сначала вычистить обвязку», четыре сбоя",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-html-to-markdown",
+   "locale": "de",
+   "slug": "convert-html-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/de/html-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-html-to-markdown",
+   "locale": "fr",
+   "slug": "convert-html-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/html-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-html-to-markdown",
+   "locale": "es",
+   "slug": "convert-html-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/html-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-html-to-markdown",
+   "locale": "it",
+   "slug": "convert-html-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/html-to-markdown"
+  },
+  {
+   "path": "/blog/convert-json-to-markdown-table",
+   "locale": "en",
+   "slug": "convert-json-to-markdown-table",
+   "action": "301",
+   "target": "/json-to-markdown",
+   "kind": "tool",
+   "fragment": "таблица форм, jq-проверка ключей",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-json-to-markdown-table",
+   "locale": "de",
+   "slug": "convert-json-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/json-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-json-to-markdown-table",
+   "locale": "fr",
+   "slug": "convert-json-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/json-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-json-to-markdown-table",
+   "locale": "es",
+   "slug": "convert-json-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/json-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-json-to-markdown-table",
+   "locale": "it",
+   "slug": "convert-json-to-markdown-table",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/json-to-markdown"
+  },
+  {
+   "path": "/blog/convert-markdown-to-html-online",
+   "locale": "en",
+   "slug": "convert-markdown-to-html-online",
+   "action": "301",
+   "target": "/",
+   "kind": "tool",
+   "fragment": "— (утверждение «запросов нет» неверно, tally)",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/convert-markdown-to-html-online",
+   "locale": "de",
+   "slug": "convert-markdown-to-html-online",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de"
+  },
+  {
+   "path": "/fr/blog/convert-markdown-to-html-online",
+   "locale": "fr",
+   "slug": "convert-markdown-to-html-online",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr"
+  },
+  {
+   "path": "/es/blog/convert-markdown-to-html-online",
+   "locale": "es",
+   "slug": "convert-markdown-to-html-online",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es"
+  },
+  {
+   "path": "/it/blog/convert-markdown-to-html-online",
+   "locale": "it",
+   "slug": "convert-markdown-to-html-online",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it"
+  },
+  {
+   "path": "/blog/convert-notion-export-to-markdown",
+   "locale": "en",
+   "slug": "convert-notion-export-to-markdown",
+   "action": "301",
+   "target": "/notion-to-markdown",
+   "kind": "tool",
+   "fragment": "32-символьный id, карта id; исправить «один документ»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-notion-export-to-markdown",
+   "locale": "de",
+   "slug": "convert-notion-export-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/de/notion-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-notion-export-to-markdown",
+   "locale": "fr",
+   "slug": "convert-notion-export-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/notion-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-notion-export-to-markdown",
+   "locale": "es",
+   "slug": "convert-notion-export-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/notion-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-notion-export-to-markdown",
+   "locale": "it",
+   "slug": "convert-notion-export-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/notion-to-markdown"
+  },
+  {
+   "path": "/blog/convert-obsidian-vault-to-markdown",
+   "locale": "en",
+   "slug": "convert-obsidian-vault-to-markdown",
+   "action": "301",
+   "target": "/obsidian-to-markdown",
+   "kind": "tool",
+   "fragment": "четыре конструкции Obsidian, дубли имён",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-obsidian-vault-to-markdown",
+   "locale": "de",
+   "slug": "convert-obsidian-vault-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/obsidian-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-obsidian-vault-to-markdown",
+   "locale": "fr",
+   "slug": "convert-obsidian-vault-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/obsidian-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-obsidian-vault-to-markdown",
+   "locale": "es",
+   "slug": "convert-obsidian-vault-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/obsidian-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-obsidian-vault-to-markdown",
+   "locale": "it",
+   "slug": "convert-obsidian-vault-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/obsidian-to-markdown"
+  },
+  {
+   "path": "/blog/convert-powerpoint-to-markdown",
+   "locale": "en",
+   "slug": "convert-powerpoint-to-markdown",
+   "action": "301",
+   "target": "/powerpoint-to-markdown",
+   "kind": "tool",
+   "fragment": "заметки, порядок sldIdLst, графики с xlsx",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/convert-powerpoint-to-markdown",
+   "locale": "de",
+   "slug": "convert-powerpoint-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/powerpoint-to-markdown"
+  },
+  {
+   "path": "/fr/blog/convert-powerpoint-to-markdown",
+   "locale": "fr",
+   "slug": "convert-powerpoint-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/powerpoint-to-markdown"
+  },
+  {
+   "path": "/es/blog/convert-powerpoint-to-markdown",
+   "locale": "es",
+   "slug": "convert-powerpoint-to-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/powerpoint-to-markdown"
+  },
+  {
+   "path": "/it/blog/convert-powerpoint-to-markdown",
+   "locale": "it",
+   "slug": "convert-powerpoint-to-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/powerpoint-to-markdown"
+  },
+  {
+   "path": "/blog/converting-documents-from-an-assistant",
+   "locale": "en",
+   "slug": "converting-documents-from-an-assistant",
+   "action": "301",
+   "target": "/agents",
+   "kind": "tool",
+   "fragment": "таблица инструментов по риску; 20 инструментов",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/converting-documents-from-an-assistant",
+   "locale": "de",
+   "slug": "converting-documents-from-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/agents"
+  },
+  {
+   "path": "/fr/blog/converting-documents-from-an-assistant",
+   "locale": "fr",
+   "slug": "converting-documents-from-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/agents"
+  },
+  {
+   "path": "/es/blog/converting-documents-from-an-assistant",
+   "locale": "es",
+   "slug": "converting-documents-from-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/agents"
+  },
+  {
+   "path": "/it/blog/converting-documents-from-an-assistant",
+   "locale": "it",
+   "slug": "converting-documents-from-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/agents"
+  },
+  {
+   "path": "/blog/converting-documents-with-an-api",
+   "locale": "en",
+   "slug": "converting-documents-with-an-api",
+   "action": "301",
+   "target": "/markdown-api",
+   "kind": "tool",
+   "fragment": "лимиты с причинами; исправить 100 MB/500",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/converting-documents-with-an-api",
+   "locale": "de",
+   "slug": "converting-documents-with-an-api",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/markdown-api"
+  },
+  {
+   "path": "/fr/blog/converting-documents-with-an-api",
+   "locale": "fr",
+   "slug": "converting-documents-with-an-api",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/fr/markdown-api"
+  },
+  {
+   "path": "/es/blog/converting-documents-with-an-api",
+   "locale": "es",
+   "slug": "converting-documents-with-an-api",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/markdown-api"
+  },
+  {
+   "path": "/it/blog/converting-documents-with-an-api",
+   "locale": "it",
+   "slug": "converting-documents-with-an-api",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/markdown-api"
+  },
+  {
+   "path": "/blog/dillinger-alternatives",
+   "locale": "en",
+   "slug": "dillinger-alternatives",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/dillinger-alternatives",
+   "locale": "de",
+   "slug": "dillinger-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/dillinger-alternatives",
+   "locale": "fr",
+   "slug": "dillinger-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/dillinger-alternatives",
+   "locale": "es",
+   "slug": "dillinger-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/dillinger-alternatives",
+   "locale": "it",
+   "slug": "dillinger-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/documentation-that-lives-in-the-repo",
+   "locale": "en",
+   "slug": "documentation-that-lives-in-the-repo",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/documentation-that-lives-in-the-repo",
+   "locale": "de",
+   "slug": "documentation-that-lives-in-the-repo",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/documentation-that-lives-in-the-repo",
+   "locale": "fr",
+   "slug": "documentation-that-lives-in-the-repo",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/documentation-that-lives-in-the-repo",
+   "locale": "es",
+   "slug": "documentation-that-lives-in-the-repo",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/documentation-that-lives-in-the-repo",
+   "locale": "it",
+   "slug": "documentation-that-lives-in-the-repo",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/free-ai-document-summarizer",
+   "locale": "en",
+   "slug": "free-ai-document-summarizer",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/free-ai-document-summarizer",
+   "locale": "de",
+   "slug": "free-ai-document-summarizer",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/free-ai-document-summarizer",
+   "locale": "fr",
+   "slug": "free-ai-document-summarizer",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/free-ai-document-summarizer",
+   "locale": "es",
+   "slug": "free-ai-document-summarizer",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/free-ai-document-summarizer",
+   "locale": "it",
+   "slug": "free-ai-document-summarizer",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/free-confluence-to-markdown-converter",
+   "locale": "en",
+   "slug": "free-confluence-to-markdown-converter",
+   "action": "301",
+   "target": "/blog/convert-confluence-page-to-markdown",
+   "kind": "article",
+   "fragment": "Marketplace: «Free app» и «Try it free»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/free-confluence-to-markdown-converter",
+   "locale": "de",
+   "slug": "free-confluence-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/free-confluence-to-markdown-converter",
+   "locale": "fr",
+   "slug": "free-confluence-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/free-confluence-to-markdown-converter",
+   "locale": "es",
+   "slug": "free-confluence-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/free-confluence-to-markdown-converter",
+   "locale": "it",
+   "slug": "free-confluence-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/free-notion-to-markdown-converter",
+   "locale": "en",
+   "slug": "free-notion-to-markdown-converter",
+   "action": "301",
+   "target": "/notion-to-markdown",
+   "kind": "tool",
+   "fragment": "лицензия notion-to-md, лимит API 3/с",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/free-notion-to-markdown-converter",
+   "locale": "de",
+   "slug": "free-notion-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/notion-to-markdown"
+  },
+  {
+   "path": "/fr/blog/free-notion-to-markdown-converter",
+   "locale": "fr",
+   "slug": "free-notion-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/notion-to-markdown"
+  },
+  {
+   "path": "/es/blog/free-notion-to-markdown-converter",
+   "locale": "es",
+   "slug": "free-notion-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/notion-to-markdown"
+  },
+  {
+   "path": "/it/blog/free-notion-to-markdown-converter",
+   "locale": "it",
+   "slug": "free-notion-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/notion-to-markdown"
+  },
+  {
+   "path": "/blog/free-obsidian-to-markdown-converter",
+   "locale": "en",
+   "slug": "free-obsidian-to-markdown-converter",
+   "action": "301",
+   "target": "/obsidian-to-markdown",
+   "kind": "tool",
+   "fragment": "правила схлопывания wikilink",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/free-obsidian-to-markdown-converter",
+   "locale": "de",
+   "slug": "free-obsidian-to-markdown-converter",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/de/obsidian-to-markdown"
+  },
+  {
+   "path": "/fr/blog/free-obsidian-to-markdown-converter",
+   "locale": "fr",
+   "slug": "free-obsidian-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/obsidian-to-markdown"
+  },
+  {
+   "path": "/es/blog/free-obsidian-to-markdown-converter",
+   "locale": "es",
+   "slug": "free-obsidian-to-markdown-converter",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/obsidian-to-markdown"
+  },
+  {
+   "path": "/it/blog/free-obsidian-to-markdown-converter",
+   "locale": "it",
+   "slug": "free-obsidian-to-markdown-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/obsidian-to-markdown"
+  },
+  {
+   "path": "/blog/front-matter-and-what-converters-do-with-it",
+   "locale": "en",
+   "slug": "front-matter-and-what-converters-do-with-it",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "судьба front matter по инструментам, ловушка `---`, Norway",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "февр."
+  },
+  {
+   "path": "/de/blog/front-matter-and-what-converters-do-with-it",
+   "locale": "de",
+   "slug": "front-matter-and-what-converters-do-with-it",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/front-matter-and-what-converters-do-with-it",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/front-matter-and-what-converters-do-with-it",
+   "locale": "fr",
+   "slug": "front-matter-and-what-converters-do-with-it",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/front-matter-and-what-converters-do-with-it",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/front-matter-and-what-converters-do-with-it",
+   "locale": "es",
+   "slug": "front-matter-and-what-converters-do-with-it",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/front-matter-and-what-converters-do-with-it",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/front-matter-and-what-converters-do-with-it",
+   "locale": "it",
+   "slug": "front-matter-and-what-converters-do-with-it",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/front-matter-and-what-converters-do-with-it",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/how-to-open-md-file",
+   "locale": "en",
+   "slug": "how-to-open-md-file",
+   "action": "301",
+   "target": "/how-to/open-md",
+   "kind": "tool",
+   "fragment": "шаги по ОС; исправить Notepad",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/how-to-open-md-file",
+   "locale": "de",
+   "slug": "how-to-open-md-file",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/how-to/open-md"
+  },
+  {
+   "path": "/fr/blog/how-to-open-md-file",
+   "locale": "fr",
+   "slug": "how-to-open-md-file",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/how-to/open-md"
+  },
+  {
+   "path": "/es/blog/how-to-open-md-file",
+   "locale": "es",
+   "slug": "how-to-open-md-file",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/how-to/open-md"
+  },
+  {
+   "path": "/it/blog/how-to-open-md-file",
+   "locale": "it",
+   "slug": "how-to-open-md-file",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/how-to/open-md"
+  },
+  {
+   "path": "/blog/images-and-links-that-still-work",
+   "locale": "en",
+   "slug": "images-and-links-that-still-work",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего (по порогу пересмотра)",
+   "was_quiet": false,
+   "review": null,
+   "note": "по порогу пересмотра (18.11)"
+  },
+  {
+   "path": "/de/blog/images-and-links-that-still-work",
+   "locale": "de",
+   "slug": "images-and-links-that-still-work",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/images-and-links-that-still-work",
+   "locale": "fr",
+   "slug": "images-and-links-that-still-work",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/images-and-links-that-still-work",
+   "locale": "es",
+   "slug": "images-and-links-that-still-work",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/images-and-links-that-still-work",
+   "locale": "it",
+   "slug": "images-and-links-that-still-work",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/is-an-online-converter-safe",
+   "locale": "en",
+   "slug": "is-an-online-converter-safe",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего; утверждение о сети неверно",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/is-an-online-converter-safe",
+   "locale": "de",
+   "slug": "is-an-online-converter-safe",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/is-an-online-converter-safe",
+   "locale": "fr",
+   "slug": "is-an-online-converter-safe",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/is-an-online-converter-safe",
+   "locale": "es",
+   "slug": "is-an-online-converter-safe",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/is-an-online-converter-safe",
+   "locale": "it",
+   "slug": "is-an-online-converter-safe",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/mammoth-js-and-docx-parsers",
+   "locale": "en",
+   "slug": "mammoth-js-and-docx-parsers",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "messages, numbering.xml, «какой пакет для чего»; свой конвертер на mammoth",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "12.01"
+  },
+  {
+   "path": "/de/blog/mammoth-js-and-docx-parsers",
+   "locale": "de",
+   "slug": "mammoth-js-and-docx-parsers",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/mammoth-js-and-docx-parsers",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/mammoth-js-and-docx-parsers",
+   "locale": "fr",
+   "slug": "mammoth-js-and-docx-parsers",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/mammoth-js-and-docx-parsers",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/mammoth-js-and-docx-parsers",
+   "locale": "es",
+   "slug": "mammoth-js-and-docx-parsers",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/mammoth-js-and-docx-parsers",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/mammoth-js-and-docx-parsers",
+   "locale": "it",
+   "slug": "mammoth-js-and-docx-parsers",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/mammoth-js-and-docx-parsers",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-escaping",
+   "locale": "en",
+   "slug": "markdown-escaping",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "*по порогу пересмотра: при спросе уходит в K на февраль",
+   "was_quiet": false,
+   "review": null,
+   "note": "по порогу пересмотра (18.11)"
+  },
+  {
+   "path": "/de/blog/markdown-escaping",
+   "locale": "de",
+   "slug": "markdown-escaping",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-escaping",
+   "locale": "fr",
+   "slug": "markdown-escaping",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-escaping",
+   "locale": "es",
+   "slug": "markdown-escaping",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-escaping",
+   "locale": "it",
+   "slug": "markdown-escaping",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-footnotes-support",
+   "locale": "en",
+   "slug": "markdown-footnotes-support",
+   "action": "301",
+   "target": "/blog/commonmark-gfm-and-the-flavours",
+   "kind": "article",
+   "fragment": "матрица поддержки сносок; исправить «сносок нет»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/markdown-footnotes-support",
+   "locale": "de",
+   "slug": "markdown-footnotes-support",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-footnotes-support",
+   "locale": "fr",
+   "slug": "markdown-footnotes-support",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-footnotes-support",
+   "locale": "es",
+   "slug": "markdown-footnotes-support",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-footnotes-support",
+   "locale": "it",
+   "slug": "markdown-footnotes-support",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/commonmark-gfm-and-the-flavours",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-from-notion-obsidian-and-confluence",
+   "locale": "en",
+   "slug": "markdown-from-notion-obsidian-and-confluence",
+   "action": "301",
+   "target": "/blog/convert-confluence-page-to-markdown",
+   "kind": "article",
+   "fragment": "чек-лист перед миграцией 1 000 страниц",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/markdown-from-notion-obsidian-and-confluence",
+   "locale": "de",
+   "slug": "markdown-from-notion-obsidian-and-confluence",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-from-notion-obsidian-and-confluence",
+   "locale": "fr",
+   "slug": "markdown-from-notion-obsidian-and-confluence",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-from-notion-obsidian-and-confluence",
+   "locale": "es",
+   "slug": "markdown-from-notion-obsidian-and-confluence",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-from-notion-obsidian-and-confluence",
+   "locale": "it",
+   "slug": "markdown-from-notion-obsidian-and-confluence",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/convert-confluence-page-to-markdown",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-line-breaks-and-lists",
+   "locale": "en",
+   "slug": "markdown-line-breaks-and-lists",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "переносы по рендерерам, отступы, tight/loose; вернуть справочный заголовок",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "февр."
+  },
+  {
+   "path": "/de/blog/markdown-line-breaks-and-lists",
+   "locale": "de",
+   "slug": "markdown-line-breaks-and-lists",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-line-breaks-and-lists",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-line-breaks-and-lists",
+   "locale": "fr",
+   "slug": "markdown-line-breaks-and-lists",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-line-breaks-and-lists",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-line-breaks-and-lists",
+   "locale": "es",
+   "slug": "markdown-line-breaks-and-lists",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-line-breaks-and-lists",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-line-breaks-and-lists",
+   "locale": "it",
+   "slug": "markdown-line-breaks-and-lists",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-line-breaks-and-lists",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-tables-that-survive-conversion",
+   "locale": "en",
+   "slug": "markdown-tables-that-survive-conversion",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего (33 внутренние ссылки перенаправить)",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/markdown-tables-that-survive-conversion",
+   "locale": "de",
+   "slug": "markdown-tables-that-survive-conversion",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-tables-that-survive-conversion",
+   "locale": "fr",
+   "slug": "markdown-tables-that-survive-conversion",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-tables-that-survive-conversion",
+   "locale": "es",
+   "slug": "markdown-tables-that-survive-conversion",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-tables-that-survive-conversion",
+   "locale": "it",
+   "slug": "markdown-tables-that-survive-conversion",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-html-converter",
+   "locale": "en",
+   "slug": "markdown-to-html-converter",
+   "action": "301",
+   "target": "/",
+   "kind": "tool",
+   "fragment": "таблица «сбой на каждом из 4 этапов»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/markdown-to-html-converter",
+   "locale": "de",
+   "slug": "markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de"
+  },
+  {
+   "path": "/fr/blog/markdown-to-html-converter",
+   "locale": "fr",
+   "slug": "markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr"
+  },
+  {
+   "path": "/es/blog/markdown-to-html-converter",
+   "locale": "es",
+   "slug": "markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es"
+  },
+  {
+   "path": "/it/blog/markdown-to-html-converter",
+   "locale": "it",
+   "slug": "markdown-to-html-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it"
+  },
+  {
+   "path": "/blog/markdown-to-html-from-the-command-line",
+   "locale": "en",
+   "slug": "markdown-to-html-from-the-command-line",
+   "action": "301",
+   "target": "/blog/pandoc-alternatives-for-markdown-to-html",
+   "kind": "article",
+   "fragment": "«пять вещей, что ломаются в терминале»",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/markdown-to-html-from-the-command-line",
+   "locale": "de",
+   "slug": "markdown-to-html-from-the-command-line",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-to-html-from-the-command-line",
+   "locale": "fr",
+   "slug": "markdown-to-html-from-the-command-line",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-to-html-from-the-command-line",
+   "locale": "es",
+   "slug": "markdown-to-html-from-the-command-line",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-to-html-from-the-command-line",
+   "locale": "it",
+   "slug": "markdown-to-html-from-the-command-line",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-html-in-javascript",
+   "locale": "en",
+   "slug": "markdown-to-html-in-javascript",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/markdown-to-html-in-javascript",
+   "locale": "de",
+   "slug": "markdown-to-html-in-javascript",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-to-html-in-javascript",
+   "locale": "fr",
+   "slug": "markdown-to-html-in-javascript",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-to-html-in-javascript",
+   "locale": "es",
+   "slug": "markdown-to-html-in-javascript",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-to-html-in-javascript",
+   "locale": "it",
+   "slug": "markdown-to-html-in-javascript",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-html-in-python",
+   "locale": "en",
+   "slug": "markdown-to-html-in-python",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/markdown-to-html-in-python",
+   "locale": "de",
+   "slug": "markdown-to-html-in-python",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-to-html-in-python",
+   "locale": "fr",
+   "slug": "markdown-to-html-in-python",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-to-html-in-python",
+   "locale": "es",
+   "slug": "markdown-to-html-in-python",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-to-html-in-python",
+   "locale": "it",
+   "slug": "markdown-to-html-in-python",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-html-in-vs-code",
+   "locale": "en",
+   "slug": "markdown-to-html-in-vs-code",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "стили превью ≠ экспорта, markdown.styles, tasks.json; реальные экспорты расширений",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "10.12"
+  },
+  {
+   "path": "/de/blog/markdown-to-html-in-vs-code",
+   "locale": "de",
+   "slug": "markdown-to-html-in-vs-code",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-html-in-vs-code",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-to-html-in-vs-code",
+   "locale": "fr",
+   "slug": "markdown-to-html-in-vs-code",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-html-in-vs-code",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-to-html-in-vs-code",
+   "locale": "es",
+   "slug": "markdown-to-html-in-vs-code",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-html-in-vs-code",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-to-html-in-vs-code",
+   "locale": "it",
+   "slug": "markdown-to-html-in-vs-code",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-html-in-vs-code",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-pdf",
+   "locale": "en",
+   "slug": "markdown-to-pdf",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего; кандидат в будущую /markdown-to-pdf",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/markdown-to-pdf",
+   "locale": "de",
+   "slug": "markdown-to-pdf",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-to-pdf",
+   "locale": "fr",
+   "slug": "markdown-to-pdf",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-to-pdf",
+   "locale": "es",
+   "slug": "markdown-to-pdf",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-to-pdf",
+   "locale": "it",
+   "slug": "markdown-to-pdf",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-plain-text",
+   "locale": "en",
+   "slug": "markdown-to-plain-text",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "«почему регэксп неверен», таблица решений; выводы pandoc, strip-markdown, lynx",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "26.01"
+  },
+  {
+   "path": "/de/blog/markdown-to-plain-text",
+   "locale": "de",
+   "slug": "markdown-to-plain-text",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-plain-text",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-to-plain-text",
+   "locale": "fr",
+   "slug": "markdown-to-plain-text",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-plain-text",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-to-plain-text",
+   "locale": "es",
+   "slug": "markdown-to-plain-text",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-plain-text",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-to-plain-text",
+   "locale": "it",
+   "slug": "markdown-to-plain-text",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markdown-to-plain-text",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-to-word",
+   "locale": "en",
+   "slug": "markdown-to-word",
+   "action": "301",
+   "target": "/markdown-to-word",
+   "kind": "tool",
+   "fragment": "--reference-doc (коротко)",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/markdown-to-word",
+   "locale": "de",
+   "slug": "markdown-to-word",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/de/markdown-to-word"
+  },
+  {
+   "path": "/fr/blog/markdown-to-word",
+   "locale": "fr",
+   "slug": "markdown-to-word",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/markdown-to-word"
+  },
+  {
+   "path": "/es/blog/markdown-to-word",
+   "locale": "es",
+   "slug": "markdown-to-word",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/markdown-to-word"
+  },
+  {
+   "path": "/it/blog/markdown-to-word",
+   "locale": "it",
+   "slug": "markdown-to-word",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/markdown-to-word"
+  },
+  {
+   "path": "/blog/markdown-vs-docx-for-documentation",
+   "locale": "en",
+   "slug": "markdown-vs-docx-for-documentation",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего (по порогу пересмотра)",
+   "was_quiet": false,
+   "review": null,
+   "note": "по порогу пересмотра (18.11)"
+  },
+  {
+   "path": "/de/blog/markdown-vs-docx-for-documentation",
+   "locale": "de",
+   "slug": "markdown-vs-docx-for-documentation",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-vs-docx-for-documentation",
+   "locale": "fr",
+   "slug": "markdown-vs-docx-for-documentation",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-vs-docx-for-documentation",
+   "locale": "es",
+   "slug": "markdown-vs-docx-for-documentation",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-vs-docx-for-documentation",
+   "locale": "it",
+   "slug": "markdown-vs-docx-for-documentation",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markdown-vs-html",
+   "locale": "en",
+   "slug": "markdown-vs-html",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/markdown-vs-html",
+   "locale": "de",
+   "slug": "markdown-vs-html",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markdown-vs-html",
+   "locale": "fr",
+   "slug": "markdown-vs-html",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/markdown-vs-html",
+   "locale": "es",
+   "slug": "markdown-vs-html",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/markdown-vs-html",
+   "locale": "it",
+   "slug": "markdown-vs-html",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/markitdown-alternatives",
+   "locale": "en",
+   "slug": "markitdown-alternatives",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "таблица зависимостей, четыре причины; реальный прогон MarkItDown; исправить PDF",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "февр."
+  },
+  {
+   "path": "/de/blog/markitdown-alternatives",
+   "locale": "de",
+   "slug": "markitdown-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/markitdown-alternatives",
+   "locale": "fr",
+   "slug": "markitdown-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/markitdown-alternatives",
+   "locale": "es",
+   "slug": "markitdown-alternatives",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/markitdown-alternatives",
+   "locale": "it",
+   "slug": "markitdown-alternatives",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/merging-many-markdown-files",
+   "locale": "en",
+   "slug": "merging-many-markdown-files",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/merging-many-markdown-files",
+   "locale": "de",
+   "slug": "merging-many-markdown-files",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/merging-many-markdown-files",
+   "locale": "fr",
+   "slug": "merging-many-markdown-files",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/merging-many-markdown-files",
+   "locale": "es",
+   "slug": "merging-many-markdown-files",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/merging-many-markdown-files",
+   "locale": "it",
+   "slug": "merging-many-markdown-files",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/pandoc-alternatives-for-markdown-to-html",
+   "locale": "en",
+   "slug": "pandoc-alternatives-for-markdown-to-html",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "спрос (347 показов, 10 кликов), «где Pandoc незаменим»; ~6 инструментов, реальный прогон; исправить «нет DOCX/EPUB»",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "10.12"
+  },
+  {
+   "path": "/de/blog/pandoc-alternatives-for-markdown-to-html",
+   "locale": "de",
+   "slug": "pandoc-alternatives-for-markdown-to-html",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/pandoc-alternatives-for-markdown-to-html",
+   "locale": "fr",
+   "slug": "pandoc-alternatives-for-markdown-to-html",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/pandoc-alternatives-for-markdown-to-html",
+   "locale": "es",
+   "slug": "pandoc-alternatives-for-markdown-to-html",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/pandoc-alternatives-for-markdown-to-html",
+   "locale": "it",
+   "slug": "pandoc-alternatives-for-markdown-to-html",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/pandoc-alternatives-for-markdown-to-html",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/pictures-in-a-document-export",
+   "locale": "en",
+   "slug": "pictures-in-a-document-export",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/pictures-in-a-document-export",
+   "locale": "de",
+   "slug": "pictures-in-a-document-export",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/pictures-in-a-document-export",
+   "locale": "fr",
+   "slug": "pictures-in-a-document-export",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/pictures-in-a-document-export",
+   "locale": "es",
+   "slug": "pictures-in-a-document-export",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/pictures-in-a-document-export",
+   "locale": "it",
+   "slug": "pictures-in-a-document-export",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/publish-markdown-from-github-actions",
+   "locale": "en",
+   "slug": "publish-markdown-from-github-actions",
+   "action": "301",
+   "target": "/github-action",
+   "kind": "tool",
+   "fragment": "минимальный workflow, раздел про форки",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/publish-markdown-from-github-actions",
+   "locale": "de",
+   "slug": "publish-markdown-from-github-actions",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/github-action"
+  },
+  {
+   "path": "/fr/blog/publish-markdown-from-github-actions",
+   "locale": "fr",
+   "slug": "publish-markdown-from-github-actions",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/github-action"
+  },
+  {
+   "path": "/es/blog/publish-markdown-from-github-actions",
+   "locale": "es",
+   "slug": "publish-markdown-from-github-actions",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/github-action"
+  },
+  {
+   "path": "/it/blog/publish-markdown-from-github-actions",
+   "locale": "it",
+   "slug": "publish-markdown-from-github-actions",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/github-action"
+  },
+  {
+   "path": "/blog/release-notes-from-markdown",
+   "locale": "en",
+   "slug": "release-notes-from-markdown",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/release-notes-from-markdown",
+   "locale": "de",
+   "slug": "release-notes-from-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/release-notes-from-markdown",
+   "locale": "fr",
+   "slug": "release-notes-from-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/release-notes-from-markdown",
+   "locale": "es",
+   "slug": "release-notes-from-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/release-notes-from-markdown",
+   "locale": "it",
+   "slug": "release-notes-from-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/sanitising-markdown-safely",
+   "locale": "en",
+   "slug": "sanitising-markdown-safely",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/sanitising-markdown-safely",
+   "locale": "de",
+   "slug": "sanitising-markdown-safely",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/sanitising-markdown-safely",
+   "locale": "fr",
+   "slug": "sanitising-markdown-safely",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/sanitising-markdown-safely",
+   "locale": "es",
+   "slug": "sanitising-markdown-safely",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/sanitising-markdown-safely",
+   "locale": "it",
+   "slug": "sanitising-markdown-safely",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/save-a-web-page-as-markdown",
+   "locale": "en",
+   "slug": "save-a-web-page-as-markdown",
+   "action": "301",
+   "target": "/extension",
+   "kind": "tool",
+   "fragment": "outerHTML `<article>`, таблица клиперов",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/save-a-web-page-as-markdown",
+   "locale": "de",
+   "slug": "save-a-web-page-as-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/extension"
+  },
+  {
+   "path": "/fr/blog/save-a-web-page-as-markdown",
+   "locale": "fr",
+   "slug": "save-a-web-page-as-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/fr/extension"
+  },
+  {
+   "path": "/es/blog/save-a-web-page-as-markdown",
+   "locale": "es",
+   "slug": "save-a-web-page-as-markdown",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/extension"
+  },
+  {
+   "path": "/it/blog/save-a-web-page-as-markdown",
+   "locale": "it",
+   "slug": "save-a-web-page-as-markdown",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/extension"
+  },
+  {
+   "path": "/blog/self-contained-html-explained",
+   "locale": "en",
+   "slug": "self-contained-html-explained",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "чек-лист «ничего не грузит», +33% base64, веб-шрифты; замеры экспорта",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "26.01"
+  },
+  {
+   "path": "/de/blog/self-contained-html-explained",
+   "locale": "de",
+   "slug": "self-contained-html-explained",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/self-contained-html-explained",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/self-contained-html-explained",
+   "locale": "fr",
+   "slug": "self-contained-html-explained",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/self-contained-html-explained",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/self-contained-html-explained",
+   "locale": "es",
+   "slug": "self-contained-html-explained",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/self-contained-html-explained",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/self-contained-html-explained",
+   "locale": "it",
+   "slug": "self-contained-html-explained",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/self-contained-html-explained",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/share-a-markdown-document-as-a-link",
+   "locale": "en",
+   "slug": "share-a-markdown-document-as-a-link",
+   "action": "301",
+   "target": "/share-markdown",
+   "kind": "tool",
+   "fragment": "чек-лист отзыва, проверка в приватном окне",
+   "was_quiet": false,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/share-a-markdown-document-as-a-link",
+   "locale": "de",
+   "slug": "share-a-markdown-document-as-a-link",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/share-markdown"
+  },
+  {
+   "path": "/fr/blog/share-a-markdown-document-as-a-link",
+   "locale": "fr",
+   "slug": "share-a-markdown-document-as-a-link",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/share-markdown"
+  },
+  {
+   "path": "/es/blog/share-a-markdown-document-as-a-link",
+   "locale": "es",
+   "slug": "share-a-markdown-document-as-a-link",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/share-markdown"
+  },
+  {
+   "path": "/it/blog/share-a-markdown-document-as-a-link",
+   "locale": "it",
+   "slug": "share-a-markdown-document-as-a-link",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/share-markdown"
+  },
+  {
+   "path": "/blog/stackedit-alternatives",
+   "locale": "en",
+   "slug": "stackedit-alternatives",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": false,
+   "review": null
+  },
+  {
+   "path": "/de/blog/stackedit-alternatives",
+   "locale": "de",
+   "slug": "stackedit-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/stackedit-alternatives",
+   "locale": "fr",
+   "slug": "stackedit-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/stackedit-alternatives",
+   "locale": "es",
+   "slug": "stackedit-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/stackedit-alternatives",
+   "locale": "it",
+   "slug": "stackedit-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/static-site-generator-or-converter",
+   "locale": "en",
+   "slug": "static-site-generator-or-converter",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/static-site-generator-or-converter",
+   "locale": "de",
+   "slug": "static-site-generator-or-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/static-site-generator-or-converter",
+   "locale": "fr",
+   "slug": "static-site-generator-or-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/static-site-generator-or-converter",
+   "locale": "es",
+   "slug": "static-site-generator-or-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/static-site-generator-or-converter",
+   "locale": "it",
+   "slug": "static-site-generator-or-converter",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/ten-markdown-converters-compared",
+   "locale": "en",
+   "slug": "ten-markdown-converters-compared",
+   "action": "301",
+   "target": "/blog/markitdown-alternatives",
+   "kind": "article",
+   "fragment": "таблица «что не читает»",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-1 (kept article)"
+  },
+  {
+   "path": "/de/blog/ten-markdown-converters-compared",
+   "locale": "de",
+   "slug": "ten-markdown-converters-compared",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/ten-markdown-converters-compared",
+   "locale": "fr",
+   "slug": "ten-markdown-converters-compared",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/ten-markdown-converters-compared",
+   "locale": "es",
+   "slug": "ten-markdown-converters-compared",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/ten-markdown-converters-compared",
+   "locale": "it",
+   "slug": "ten-markdown-converters-compared",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/markitdown-alternatives",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/turndown-and-html-to-markdown-libraries",
+   "locale": "en",
+   "slug": "turndown-and-html-to-markdown-libraries",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "addRule/keep/remove; свой конвертер на node-html-markdown",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "12.01"
+  },
+  {
+   "path": "/de/blog/turndown-and-html-to-markdown-libraries",
+   "locale": "de",
+   "slug": "turndown-and-html-to-markdown-libraries",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/turndown-and-html-to-markdown-libraries",
+   "locale": "fr",
+   "slug": "turndown-and-html-to-markdown-libraries",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/turndown-and-html-to-markdown-libraries",
+   "locale": "es",
+   "slug": "turndown-and-html-to-markdown-libraries",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/turndown-and-html-to-markdown-libraries",
+   "locale": "it",
+   "slug": "turndown-and-html-to-markdown-libraries",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/turndown-and-html-to-markdown-libraries",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/typora-alternatives",
+   "locale": "en",
+   "slug": "typora-alternatives",
+   "action": "404",
+   "target": null,
+   "kind": null,
+   "fragment": "ничего",
+   "was_quiet": true,
+   "review": null
+  },
+  {
+   "path": "/de/blog/typora-alternatives",
+   "locale": "de",
+   "slug": "typora-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/fr/blog/typora-alternatives",
+   "locale": "fr",
+   "slug": "typora-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/es/blog/typora-alternatives",
+   "locale": "es",
+   "slug": "typora-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/it/blog/typora-alternatives",
+   "locale": "it",
+   "slug": "typora-alternatives",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "404",
+   "target": null
+  },
+  {
+   "path": "/blog/what-a-document-costs-an-assistant",
+   "locale": "en",
+   "slug": "what-a-document-costs-an-assistant",
+   "action": "301",
+   "target": "/agents",
+   "kind": "tool",
+   "fragment": "замеренная таблица токенов",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-2 (TSX page)"
+  },
+  {
+   "path": "/de/blog/what-a-document-costs-an-assistant",
+   "locale": "de",
+   "slug": "what-a-document-costs-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/agents"
+  },
+  {
+   "path": "/fr/blog/what-a-document-costs-an-assistant",
+   "locale": "fr",
+   "slug": "what-a-document-costs-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/agents"
+  },
+  {
+   "path": "/es/blog/what-a-document-costs-an-assistant",
+   "locale": "es",
+   "slug": "what-a-document-costs-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/es/agents"
+  },
+  {
+   "path": "/it/blog/what-a-document-costs-an-assistant",
+   "locale": "it",
+   "slug": "what-a-document-costs-an-assistant",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/agents"
+  },
+  {
+   "path": "/blog/what-is-pandoc",
+   "locale": "en",
+   "slug": "what-is-pandoc",
+   "action": "keep",
+   "target": null,
+   "kind": null,
+   "fragment": "четыре команды, «когда избыточен», раздел markitdown vs pandoc",
+   "was_quiet": false,
+   "review": null,
+   "rewrite_in": "26.01"
+  },
+  {
+   "path": "/de/blog/what-is-pandoc",
+   "locale": "de",
+   "slug": "what-is-pandoc",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/what-is-pandoc",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/fr/blog/what-is-pandoc",
+   "locale": "fr",
+   "slug": "what-is-pandoc",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/what-is-pandoc",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/es/blog/what-is-pandoc",
+   "locale": "es",
+   "slug": "what-is-pandoc",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/what-is-pandoc",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/it/blog/what-is-pandoc",
+   "locale": "it",
+   "slug": "what-is-pandoc",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "owner-20.11",
+   "options": [
+    "301 → /blog/what-is-pandoc",
+    "404"
+   ],
+   "target": null
+  },
+  {
+   "path": "/blog/what-not-to-keep-from-a-docx",
+   "locale": "en",
+   "slug": "what-not-to-keep-from-a-docx",
+   "action": "301",
+   "target": "/word-to-markdown",
+   "kind": "tool",
+   "fragment": "таблица по элементам",
+   "was_quiet": true,
+   "review": null,
+   "fragment_lands": "deploy-1 (guide)"
+  },
+  {
+   "path": "/de/blog/what-not-to-keep-from-a-docx",
+   "locale": "de",
+   "slug": "what-not-to-keep-from-a-docx",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/de/word-to-markdown"
+  },
+  {
+   "path": "/fr/blog/what-not-to-keep-from-a-docx",
+   "locale": "fr",
+   "slug": "what-not-to-keep-from-a-docx",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/fr/word-to-markdown"
+  },
+  {
+   "path": "/es/blog/what-not-to-keep-from-a-docx",
+   "locale": "es",
+   "slug": "what-not-to-keep-from-a-docx",
+   "was_indexed_translation": true,
+   "review": null,
+   "action": "301",
+   "target": "/es/word-to-markdown"
+  },
+  {
+   "path": "/it/blog/what-not-to-keep-from-a-docx",
+   "locale": "it",
+   "slug": "what-not-to-keep-from-a-docx",
+   "was_indexed_translation": false,
+   "review": null,
+   "action": "301",
+   "target": "/it/word-to-markdown"
+  },
+  {
+   "path": "/de/blog",
+   "locale": "de",
+   "slug": null,
+   "action": "301",
+   "target": "/blog",
+   "review": null
+  },
+  {
+   "path": "/fr/blog",
+   "locale": "fr",
+   "slug": null,
+   "action": "301",
+   "target": "/blog",
+   "review": null
+  },
+  {
+   "path": "/es/blog",
+   "locale": "es",
+   "slug": null,
+   "action": "301",
+   "target": "/blog",
+   "review": null
+  },
+  {
+   "path": "/it/blog",
+   "locale": "it",
+   "slug": null,
+   "action": "301",
+   "target": "/blog",
+   "review": null
+  }
+ ]
+}

@@ -79,7 +79,7 @@ Zum Lesen eignet sich eine Lese-App wie Apple Books oder Calibre; [Wie man eine 
 
 ### Stimmt die Reihenfolge der Kapitel?
 
-Ja. Die Reihenfolge kommt aus der Spine, der einzigen Stelle, an der ein EPUB sie festlegt, und die Dateinamen werden ignoriert. [EPUB in Markdown umwandeln](/blog/convert-epub-to-markdown) erklärt, warum man sich auf die Namen nicht verlassen kann.
+Ja. Die Reihenfolge kommt aus der Spine, der einzigen Stelle, an der ein EPUB sie festlegt, und die Dateinamen werden ignoriert.
 
 ### Was passiert mit Fußnoten?
 

@@ -10,9 +10,11 @@ Quoting follows RFC 4180:
 | --- | --- |
 | A comma inside a quoted field | Stays in the cell |
 | A doubled quote inside a quoted field | One literal quote mark |
-| A line break inside a quoted field | `<br>`, because a table row cannot run over two lines |
-| A pipe character in a value | Escaped with a backslash, so it does not end the cell |
+| A line break inside a quoted field | `<br>`, because a table row cannot run over two lines. Several in a row become one |
+| A pipe character in a value | Escaped with a backslash, so it does not end the cell. A pipe inside backticks is escaped too, because backticks do not stop it ending the cell |
 | A backslash in a value | Doubled, so it is shown rather than read as an escape |
+| A quote mark later in a field, as in `5" screen` | Kept as a character: only a quote that opens a field starts a quoted one |
+| Windows line endings (CRLF) | Read as line ends, with no carriage return left in the last cell |
 | Blank lines, a byte-order mark | Dropped |
 
 Values stay text, as written: `42.50` keeps its trailing zero and `007` its leading zeros. Only the spaces at either end of a cell are trimmed.
@@ -49,18 +51,30 @@ Saved as `orders.csv`, it becomes a `# orders` heading and this table:
 
 - A file can be up to 10 MB. Several dropped at once count together towards that limit and become one document, each table under its own heading.
 - The file is converted in your browser and is not uploaded. If you are signed in, the table reaches your account only when you press Save, and a saved document can be at most 4 MB.
-- Shorter rows are padded with empty cells. A row longer than the header, often from a stray trailing comma, adds a column with an empty header.
+- Shorter rows are padded with empty cells.
 - An empty file is refused with "That file has no rows in it."
+
+## When the table comes out wrong
+
+Most of these start in the file, and that is where to fix them.
+
+| What you see | Cause | What to do |
+| --- | --- | --- |
+| Whole lines in one cell, the semicolons or tabs still in them | The delimiter is read from the first line only. A title or a blank line above the header usually holds no delimiter at all, and the split falls back to the comma | Delete everything above the header row |
+| One row a cell wider than the rest, under an empty heading | That row has more fields than the header: a trailing comma, or a comma in a value the file did not quote. Nothing is dropped; the table widens to its longest row | Quote the value in the source, or remove the stray comma |
+| Quote marks showing in a cell, and the value split at its comma | A space between the delimiter and the opening quote, as in `1, "Smith, Jane"`. The quote is no longer the first character of the field, so it does not open a quoted one | Remove the space after the delimiter |
+| Everything after one row packed into a single cell | A field that opens with a quote mark and never closes it, so the rest of the file is read as that field | Add the missing closing quote in the source |
+| `<br>` showing as text | The table is being read somewhere that does not render HTML inside Markdown | Replace each `<br>` with a space |
 
 ## Questions
 
 ### How do I convert a CSV to a Markdown table?
 
-Upload the file, or paste its text: cells copied out of a spreadsheet arrive tab-separated, and the tabs are picked up. The main button downloads a `.md` file, and the menu beside it has HTML, Word and plain text. [Converting a CSV to a Markdown table](/blog/convert-csv-to-markdown-table) goes through the files that usually go wrong.
+Upload the file, or paste its text: cells copied out of a spreadsheet arrive tab-separated, and the tabs are picked up. The main button downloads a `.md` file, and the menu beside it has HTML, Word and plain text.
 
 ### What does a Markdown table look like?
 
-A header row, a separator row of dashes, then one line per row, with pipes between the cells. Tables come from GitHub Flavored Markdown, not core CommonMark, so a strictly CommonMark renderer shows the pipes as text. [Markdown tables that survive conversion](/blog/markdown-tables-that-survive-conversion) covers every way one breaks.
+A header row, a separator row of dashes, then one line per row, with pipes between the cells. Tables come from GitHub Flavored Markdown, not core CommonMark, so a strictly CommonMark renderer shows the pipes as text.
 
 ### Does it handle semicolons, tabs and quoted commas?
 

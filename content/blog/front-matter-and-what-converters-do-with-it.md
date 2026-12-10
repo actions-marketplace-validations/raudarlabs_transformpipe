@@ -1,16 +1,14 @@
 ---
 title: "Markdown Front Matter, and What Converters Do With It"
 description: The block at the top of a Markdown file gets stripped, rendered, turned into a table or read as metadata, and which one happens is decided by the tool
-date: 2026-08-18
+date: 2026-09-09
 tag: Syntax
 keywords: markdown front matter, yaml front matter, front matter markdown converter, strip front matter, toml front matter, json front matter, hugo front matter, jekyll front matter, markdown metadata
 ---
 
 A file arrives, you convert it, and the page opens with a horizontal line, then a bold heading reading `title: Q3 review date: 2026-08-04 draft: false`. Nothing is broken. The converter did exactly what the Markdown specification says to do with three dashes, a paragraph, and three more dashes. The block you meant as metadata is, to a parser that has never heard of front matter, just text.
 
-### TL;DR
-
-Front matter is a metadata block at the top of a `.md` file, and it is in no Markdown specification — not CommonMark, not GFM. Because of that, every tool decides for itself, and there are only four possible outcomes: the block is **stripped** and discarded, **rendered** as document content, **turned into a table**, or **read as metadata** and used. Static site generators read it; plain converters and libraries render it, which looks like a bug and is literalism; GitHub tabulates it. If the file is going somewhere that will render it, strip the block first or use a tool with a front matter option, and never write a bare `---` rule at the top of a document.
+Front matter is a metadata block at the top of a `.md` file, conventionally YAML fenced by lines of three dashes, and it is in no Markdown specification — not CommonMark, not GFM. Because of that, every tool decides for itself, and there are only four possible outcomes: the block is stripped and discarded, rendered as document content, turned into a table, or read as metadata and used. Static site generators read it; plain converters and libraries render it; GitHub tabulates it.
 
 Front matter got into Markdown sideways. Jekyll wanted per-page variables, chose a YAML block fenced by `---`, and every generator since has copied the convention without anybody writing it into a specification. The result is a construct that a dozen widely used tools support, that no two of them support identically, and that a parser is entitled to ignore completely.
 
@@ -54,26 +52,27 @@ Now the first key is a paragraph and only the last one becomes a heading, becaus
 
 The four outcomes below are exhaustive. A tool can throw the block away, print it, format it, or use it. Everything you will meet in the wild is one of those four, and the only question worth asking about a converter is which one it picked.
 
-## Quick comparison: what each tool does with the block
+## What each tool does with the block
 
-| Tool | What it does with front matter | Delimiters it recognises | What you end up with | Price |
-| --- | --- | --- | --- | --- |
-| Jekyll | Reads it as metadata; a page needs the block to be processed at all | `---` YAML | Page variables in templates, block gone from the output | Free, MIT |
-| Hugo | Reads it as metadata | `---` YAML, `+++` TOML, `{` and `}` JSON | Page parameters, block gone from the output | Free, Apache 2.0 |
-| Eleventy | Reads it as metadata through gray-matter | `---` YAML, plus a language suffix such as `---json` | Data cascade entries, block gone from the output | Free, MIT |
-| MkDocs | Reads it as page metadata | `---` YAML | `page.meta` in templates, block gone from the output | Free, BSD |
-| Docusaurus | Reads it as page metadata | `---` YAML | Sidebar position, slug and tags; block gone | Free, MIT |
-| Pandoc | Reads it as metadata, with the extension enabled | `---` to open, `---` or `...` to close | Template variables, and a title block with `--standalone` | Free, GPL |
-| marked | Renders it as content | None | An `<hr>` and an `<h2>` of your keys | Free, MIT |
-| markdown-it | Renders it as content unless a plugin is added | None built in | An `<hr>` and an `<h2>` of your keys | Free, MIT |
-| remark with remark-frontmatter | Recognises it, does not parse it, strips it from HTML | `---` YAML, `+++` TOML, custom fences | A `yaml` node in the tree and nothing in the HTML | Free, MIT |
-| Python-Markdown with `meta` | Strips it and exposes it as strings | Optional `---` start, `---` or `...` end, or a blank line | `md.Meta` as lists of strings | Free, BSD |
-| gray-matter | Splits it off and parses it for you | `---` by default, configurable, language suffixes | `data`, `content`, and `excerpt` on request | Free, MIT |
-| GitHub | Turns it into a table | `---` YAML | A two-row table above your document | Free |
-| GitLab | Shows it as-is in a box above the document | `---` YAML, `+++` TOML, `;;;` JSON | The raw block, visibly, at the top | Free |
-| VS Code preview | Hides it | `---` YAML | Nothing; the preview starts at your first heading | Free |
-| Obsidian | Reads it as properties and shows them in its own panel | `---` YAML | Typed fields, with `tags` and `aliases` reserved | Free |
-| A regex in your own build | Strips it, usually correctly | Whatever the pattern says | A shorter string, and an edge case waiting | Free |
+| Tool | What it does with front matter | Delimiters it recognises | What you end up with |
+| --- | --- | --- | --- |
+| Jekyll | Reads it as metadata; a page needs the block to be processed at all | `---` YAML | Page variables in templates, block gone from the output |
+| Hugo | Reads it as metadata | `---` YAML, `+++` TOML, `{` and `}` JSON | Page parameters, block gone from the output |
+| Eleventy | Reads it as metadata through gray-matter | `---` YAML, plus a language suffix such as `---json` | Data cascade entries, block gone from the output |
+| MkDocs | Reads it as page metadata | `---` YAML | `page.meta` in templates, block gone from the output |
+| Docusaurus | Reads it as page metadata | `---` YAML | Sidebar position, slug and tags; block gone |
+| Pandoc | Reads it as metadata, with the extension enabled | `---` to open, `---` or `...` to close | Template variables, and a title block with `--standalone` |
+| marked | Renders it as content | None | An `<hr>` and an `<h2>` of your keys |
+| markdown-it | Renders it as content unless a plugin is added | None built in | An `<hr>` and an `<h2>` of your keys |
+| remark with remark-frontmatter | Recognises it, does not parse it, strips it from HTML | `---` YAML, `+++` TOML, custom fences | A `yaml` node in the tree and nothing in the HTML |
+| Python-Markdown with `meta` | Strips it and exposes it as strings | Optional `---` start, `---` or `...` end, or a blank line | `md.Meta` as lists of strings |
+| gray-matter | Splits it off and parses it for you | `---` by default, configurable, language suffixes | `data`, `content`, and `excerpt` on request |
+| GitHub | Turns it into a table | `---` YAML | A two-row table above your document |
+| GitLab | Shows it as-is in a box above the document | `---` YAML, `+++` TOML, `;;;` JSON | The raw block, visibly, at the top |
+| VS Code preview | Hides it | `---` YAML | Nothing; the preview starts at your first heading |
+| Obsidian | Reads it as properties and shows them in its own panel | `---` YAML | Typed fields, with `tags` and `aliases` reserved |
+| TransformPipe, this site's own converter | Strips it | `---` YAML on the first line | The document without the block; none of its keys are read |
+| A regex in your own build | Strips it, usually correctly | Whatever the pattern says | A shorter string, and an edge case waiting |
 
 GitLab's delimiter list is the widest of any tool here: YAML with `---`, TOML with `+++`, JSON with `;;;`, and a language specifier appended to the delimiter, as in `---php` (checked on docs.gitlab.com, 8 September 2026).
 
@@ -83,13 +82,11 @@ GitLab's delimiter list is the widest of any tool here: YAML with `---`, TOML wi
 
 The simplest behaviour, and the most common one inside a build. The tool matches the block, removes it from the text, and does nothing else with it. Python-Markdown's `meta` extension is explicit about the order — its documentation says all meta-data is stripped from the document before any further processing by Markdown — and `remark-frontmatter` ends in the same place for HTML output, because the node it adds to the tree has no HTML handler and so produces nothing.
 
-| Pros | Cons |
-| --- | --- |
-| The output is the document, with no metadata leaking into it | The metadata is gone, so a title has to come from somewhere else |
-| Nothing to configure once it is switched on | Silent: a `---` rule at the top of a body is stripped just as happily |
-| Works for any keys, valid YAML or not, in the crude version | A regex version breaks on a line of dashes inside a quoted value |
+The output is the document, with no metadata leaking into it. There is nothing to configure once stripping is switched on, and the crude version works for any keys, valid YAML or not. The cost is that the metadata is gone, so a title has to come from somewhere else, and that the strip is silent: a `---` rule at the top of a body is stripped just as happily, and a regex version breaks on a line of dashes inside a quoted value.
 
-**Who it is for.** Anybody converting files that came out of a generator and are going somewhere that does not need the metadata: a README turned into a page, a documentation folder rendered for review, a set of notes exported for a client. If you only need the prose, stripping is the right answer and the cheapest one to arrange.
+Stripping suits anybody converting files that came out of a generator and are going somewhere that does not need the metadata: a README turned into a page, a documentation folder rendered for review, a set of notes exported for a client. If you only need the prose, stripping is the right answer and the cheapest one to arrange.
+
+TransformPipe, [this site's own converter](/), is in this group. It removes a YAML block between `---` lines at the top of the file and reads none of its keys, and it does so with a pattern rather than a YAML parser, so the limits of a regex described further down apply to it too.
 
 The `remark-frontmatter` split is worth understanding if you use unified, because it is easy to expect too much of the plugin. It adds a node of type `yaml` — or `toml` — carrying the raw text as a string, and its readme is blunt that it does not parse the data inside them; that is a separate job for something like `vfile-matter`. So installing it buys you the strip, not the metadata. That is a sensible division of labour and a surprise to anyone who installed it hoping for `data.title`.
 
@@ -97,27 +94,19 @@ The `remark-frontmatter` split is worth understanding if you use unified, becaus
 
 Every general-purpose Markdown library with no front matter feature lands here, and so does every converter built on one whose author never made a decision about headers. You get the `<hr>` and the `<h2>`, and it looks like the tool ate your file.
 
-| Pros | Cons |
-| --- | --- |
-| Faithful: nothing in the input is silently deleted | Your metadata appears in the document, where readers read it |
-| Predictable once you know the rule | It looks like a defect, so people report it as one |
-| No plugin, and no doubt about what was dropped | The exact shape depends on blank lines inside the block |
+Rendering is faithful: nothing in the input is silently deleted, there is no plugin involved and no doubt about what was dropped, and the result is predictable once you know the rule. Against that, your metadata appears in the document, where readers read it. It looks like a defect, so people report it as one, and the exact shape depends on blank lines inside the block.
 
-**Who it is for.** Nobody chooses this deliberately, and it is still the correct default for a library. A parser that guessed which paragraphs were metadata would be wrong somewhere, and the wrongness would be unrecoverable, because the text would be gone. Rendering keeps the information in the document and leaves the decision to the caller, which is where it belongs. `marked` has no front matter option, and the usual advice is to run `gray-matter` over the string first. `markdown-it` has no front matter rule either; plugins for it work by matching the block and rendering nothing, handing the raw text to a callback so you can do what you like with it.
+Nobody chooses this deliberately, and it is still the correct default for a library. A parser that guessed which paragraphs were metadata would be wrong somewhere, and the wrongness would be unrecoverable, because the text would be gone. Rendering keeps the information in the document and leaves the decision to the caller, which is where it belongs. `marked` has no front matter option, and the usual advice is to run `gray-matter` over the string first. `markdown-it` has no front matter rule either; plugins for it work by matching the block and rendering nothing, handing the raw text to a callback so you can do what you like with it.
 
-The practical consequence is that "the converter mangled my header" and "the converter has no opinion about headers" are the same event. If you are choosing between tools, this is one of the things [a feature comparison will not tell you](/blog/best-markdown-to-html-converters), and it takes one file and ten seconds to find out.
+The practical consequence is that "the converter mangled my header" and "the converter has no opinion about headers" are the same event. If you are choosing between tools, say among [the alternatives to Pandoc for Markdown to HTML](/blog/pandoc-alternatives-for-markdown-to-html), this is one of the things a feature list will not tell you, and it takes one file and ten seconds to find out.
 
 ### Turned into a table: rendered, but formatted
 
 GitHub reads the block, recognises it, and renders it as a table above your document — keys along the header row, values in the single row beneath. It is a deliberate accommodation, and it makes sense for a code host: GitHub Pages runs on Jekyll, so front matter in a repository is usually real metadata rather than an accident, and showing it beats printing it as a heading.
 
-| Pros | Cons |
-| --- | --- |
-| The block is recognisable as metadata, not mistaken for prose | A header with a dozen keys becomes a table a dozen columns wide |
-| Nothing is hidden from somebody browsing the repository | Long values, lists and nested YAML read badly in a table cell |
-| Consistent across every rendered `.md` file in a repository | You cannot turn it off for one file |
+The block is recognisable as metadata rather than mistaken for prose, nothing is hidden from somebody browsing the repository, and the treatment is consistent across every rendered `.md` file in it. The table has its limits: a header with a dozen keys becomes a table a dozen columns wide, long values, lists and nested YAML read badly in a table cell, and you cannot turn it off for one file.
 
-**Who it is for.** Readers, not builds. It is the right decision for a code host and irrelevant to a pipeline, and it is why a file can look tidy on GitHub and arrive as a rule and a heading in your own converter: two tools, two of the four fates, one unchanged file. GitLab makes a related choice and shows the block as-is in a box at the top of the document, which is the same instinct with less formatting.
+This fate is for readers, not builds. It is the right decision for a code host and irrelevant to a pipeline, and it is why a file can look tidy on GitHub and arrive as a rule and a heading in your own converter: two tools, two of the four fates, one unchanged file. GitLab makes a related choice and shows the block as-is in a box at the top of the document, which is the same instinct with less formatting.
 
 ### Read as metadata: the block does something
 
@@ -133,13 +122,9 @@ pandoc -f gfm+yaml_metadata_block -t html --standalone notes.md -o notes.html
 
 Three details from the manual are worth carrying around. The opening delimiter is a line of three hyphens, and the closing one may be `---` or three dots. The block does not have to be at the top of the file — it may occur anywhere in the document, provided a blank line precedes it when it is not at the beginning. And `title`, `author`, `date` and `abstract` are used by the default templates, while any other key becomes a template variable set automatically from the metadata, which is how people get a version string into a footer without touching the document body (checked on pandoc.org, 8 September 2026).
 
-| Pros | Cons |
-| --- | --- |
-| The metadata does what it was written to do | It only works when both sides agree on the key names |
-| The document body stays clean | Invalid YAML becomes a build failure rather than an oddity |
-| A title in the file means a title in the output | Keys are per-tool: `weight` means nothing to Jekyll |
+When it works, the metadata does what it was written to do, the document body stays clean, and a title in the file means a title in the output. It only works when both sides agree on the key names, and keys are per-tool: `weight` means nothing to Jekyll. Invalid YAML also becomes a build failure rather than an oddity.
 
-**Who it is for.** Anybody whose Markdown lives in a repository and is built by something — a documentation site, a blog, a folder of runbooks. If the files are the source of truth, front matter is where the parts of a page that are not prose belong, and that is most of what makes [documentation that lives in the repo](/blog/documentation-that-lives-in-the-repo) work at all.
+This is the fate for anybody whose Markdown lives in a repository and is built by something — a documentation site, a blog, a folder of runbooks. If the files are the source of truth, front matter is where the parts of a page that are not prose belong.
 
 If you want the parsing without the generator, `gray-matter` is the library nearly everything in JavaScript uses for it. It returns `data` — the parsed block as an object — `content`, which is the input with the block removed, and `excerpt` when you ask for one. It handles YAML, JSON and JavaScript front matter out of the box; TOML and CoffeeScript are available by adding an engine. Delimiters are configurable through a `delimiters` option, and a language can be named on the opening delimiter as `---toml`. It is MIT licensed. In Python, `python-frontmatter` fills the same slot over PyYAML.
 
@@ -203,7 +188,7 @@ A front matter parser reads the first `---`, looks for the next one, finds it fo
 
 Make that first line something YAML dislikes and you get the opposite failure: a build that stops with a parse error pointing at prose. Both outcomes come from the same cause, which is that the delimiter is not reserved for one job.
 
-The other direction bites when files are combined. Concatenate several files that each begin with a header, and only the first block is in front matter position. The rest land mid-document, where three dashes mean rule and heading — which is why [merging many Markdown files](/blog/merging-many-markdown-files) needs the blocks removed as each file is read rather than cleaned up afterwards.
+The other direction bites when files are combined. Concatenate several files that each begin with a header, and only the first block is in front matter position. The rest land mid-document, where three dashes mean rule and heading. When files are merged, the blocks have to be removed as each file is read rather than cleaned up afterwards.
 
 Inside the block, the same characters hold one more surprise. Python-Markdown's `meta` extension ends the metadata at the first blank line or the first closing delimiter, whichever comes first, so a blank line in the middle of a long header truncates it and the remaining keys become body text. Libraries that render the block split it at the blank line too, as shown earlier, just into a paragraph and a heading instead.
 
@@ -229,7 +214,7 @@ Stripping is the obvious answer for conversion, and it is usually right. Here is
 
 **A regex is not a parser.** A hand-rolled strip — match from the first `---` to the next `---` and drop it — is three lines and works on almost every file. It fails on a value containing a line of three dashes, on a file whose first line is a rule, and on a header closed with `...`. Almost every file is fine; the exception costs you a document with its first paragraph missing and no error to explain where it went.
 
-**And sometimes the metadata was the point.** Files exported from note-taking and knowledge tools carry properties in the header — status, owner, review date, tags — and those are frequently the part somebody wanted preserved. Stripping the block throws away the structured half of the export and keeps only the prose, which is a real loss when the structure was the reason for the migration. That is worth checking before a bulk move out of [Notion, Obsidian or Confluence](/blog/markdown-from-notion-obsidian-and-confluence), because those tools disagree about whether properties come out as front matter, as plain `key: value` lines with no delimiters at all, or not at all.
+**And sometimes the metadata was the point.** Files exported from note-taking and knowledge tools carry properties in the header — status, owner, review date, tags — and those are frequently the part somebody wanted preserved. Stripping the block throws away the structured half of the export and keeps only the prose, which is a real loss when the structure was the reason for the migration. That is worth checking before a bulk move out of Notion, Obsidian or Confluence, because those tools disagree about whether properties come out as front matter, as plain `key: value` lines with no delimiters at all, or not at all. This site's [Obsidian converter](/obsidian-to-markdown) is a case of the loss: it removes the `---` block, tags and aliases with it.
 
 ## What to check before you hand the file over
 
@@ -238,37 +223,3 @@ Stripping is the obvious answer for conversion, and it is usually right. Here is
 3. **Validate the YAML on its own, once.** Run the block through a YAML parser separately and you catch the unquoted colon, the tab, the boolean that used to be a country code and the version number that lost its zero. Skip it and each of those arrives later as a build failure or, worse, as a wrong value that nobody checks.
 4. **Search the document for `---` before you convert or concatenate.** Every match is a rule, a heading underline or a delimiter, and which one it is depends entirely on the line above. Replacing the intentional rules with `***` removes the ambiguity permanently, and it is a find-and-replace rather than a project.
 5. **Agree the key names with whatever reads them.** `weight` means nothing to Jekyll, `layout` means nothing to Docusaurus, `draft` means nothing to a plain converter, and an unrecognised key is not an error — it is silence. A key nothing reads is a comment with extra steps, and a misspelled key that something does read is a page that publishes when you meant it not to.
-
-## Conclusion
-
-Front matter is a convention that outgrew its origin without ever becoming part of the language, so the block at the top of your file has no defined meaning and four possible fates. Generators read it, Pandoc reads it when asked, libraries render it because rendering is the honest default for text a parser does not recognise, and GitHub tabulates it for readers. Knowing which one applies is the difference between a page that starts with your first heading and a page that starts with a horizontal line and a heading full of colons. To find out what a specific file becomes, [convert it and look at the top](/) — the answer takes less time to get than to argue about. When the metadata matters, split it off with a parser before the renderer sees it, and write your rules as `***` from now on.
-
-## FAQ
-
-### What is front matter in a Markdown file?
-
-It is a block of metadata at the top of the file, conventionally YAML fenced by lines of three dashes, holding things like the title, date, tags and layout. It was popularised by Jekyll and copied by nearly every static site generator since. It is not part of the Markdown syntax, which is the reason tools disagree about it.
-
-### Is front matter part of CommonMark or GitHub Flavored Markdown?
-
-No. Neither specification mentions it, and neither reserves the `---` delimiter for it. Support is a per-tool extension or convention, so a strictly compliant parser is correct to render the block as a thematic break followed by a setext heading.
-
-### Why does my converted HTML start with a line and a heading full of colons?
-
-Because the converter has no front matter support and parsed the block literally. The opening `---` became an `<hr>`, your `key: value` lines became a paragraph, and the closing `---` underlined that paragraph into an `<h2>`. Strip the block before converting, or use a tool that recognises it.
-
-### How do I remove front matter before converting a file?
-
-In JavaScript, pass the text through `gray-matter` and give its `content` to your renderer. In Python, use `python-frontmatter`, or Python-Markdown's `meta` extension, which strips the block before any other processing. With Pandoc, enable `yaml_metadata_block` so the block is treated as metadata rather than as content.
-
-### Does GitHub display YAML front matter?
-
-Yes, as a table above the document, with the keys as the header row and the values in the row beneath. It is a deliberate choice rather than a rendering accident, and it means a file can look correct on GitHub and come out as a rule and a heading in a converter with no front matter support.
-
-### Can I use TOML or JSON front matter instead of YAML?
-
-You can, and you narrow the set of tools that will understand the file. TOML is fenced with `+++`, and JSON is either unfenced braces or a `---json` opening delimiter depending on the tool; support for both is far patchier than for YAML. A plain Markdown parser renders either one as a visible paragraph rather than as a rule and a heading.
-
-### Will a horizontal rule at the top of my document be mistaken for front matter?
-
-It can be. A parser looking for front matter takes the first `---` as an opening delimiter and everything up to the next `---` as metadata, so a document that opens with a rule can lose its first paragraph with no error raised anywhere. Write rules as `***` and keep the ambiguity out of your files.

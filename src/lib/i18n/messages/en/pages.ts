@@ -51,13 +51,13 @@ export const pages: Content['pages'] = {
         body: [
           'Signed out, no file is sent anywhere. There is no upload to trust because there is no upload: the conversion happens on your own machine, which is why a page behind your company login converts as easily as one that is public.',
           'This is a claim you can check rather than believe. Open the network tab, convert a file, and watch that nothing carrying it leaves — then turn the network off and convert another one.',
-          'Sign in and the Markdown is kept in your account, so a document follows you to another machine. It stays private until you share it, and a shared link can be revoked.',
+          'Sign in and press Save, and the Markdown is kept in your account, so a document follows you to another machine. It stays private until you share it, and a shared link can be revoked.',
         ],
       },
       {
         heading: 'What comes out is one file',
         body: [
-          'The exported HTML has its styles, its pictures, its diagrams and its formulas inside it. It asks the network for nothing, which is what makes it open the same on a laptop with no connection in five years as it does today — and what makes it safe to email to somebody who will open it once and never think about it again.',
+          'The exported HTML has its styles, its diagrams and its formulas inside it, and the pictures a conversion carried across. It asks the network for nothing but a picture your Markdown links by address, which is what makes it open the same on a laptop with no connection in five years as it does today — and what makes it safe to email to somebody who will open it once and never think about it again.',
         ],
       },
       {
@@ -91,7 +91,7 @@ export const pages: Content['pages'] = {
         },
         {
           question: 'Do you upload my file?',
-          answer: 'Signed out, no. The conversion runs in your browser and the file never leaves the machine, which you can check in the network tab or by disconnecting. Signed in, the Markdown — not the original file — is stored in your account so it is there on your other devices, and you can delete it: it waits in the Trash for 14 days, then the row and the stored source go together.',
+          answer: 'Signed out, no. The conversion runs in your browser and the file never leaves the machine, which you can check in the network tab or by disconnecting. Signed in, the Markdown — not the original file — is stored in your account when you press Save, so it is there on your other devices, and you can delete it: it waits in the Trash for 14 days, then the row and the stored source go together.',
         },
         {
           question: 'What formats does it read?',
@@ -99,7 +99,7 @@ export const pages: Content['pages'] = {
         },
         {
           question: 'What happens to tables, images and code?',
-          answer: 'Tables convert where the source has real tables; merged cells are the awkward case, because Markdown has no syntax for them. Images are carried into the output rather than referenced, up to two megabytes per document. Code blocks keep their language where the source recorded one, and formulas and diagrams survive into the exported HTML.',
+          answer: 'Tables convert where the source has real tables; merged cells are the awkward case, because Markdown has no syntax for them. Images are carried into the output rather than referenced, up to two megabytes per document, or nearly four for a page of an export kept as a folder. Code blocks keep their language where the source recorded one, and formulas and diagrams survive into the exported HTML.',
         },
         {
           question: 'Can my AI assistant use it?',
@@ -266,7 +266,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'The GitHub Action',
         body: [
-          'The Action runs in your repository with an API key you keep as a repository secret. It uploads the Markdown files a pull request changed, or the ones you name, to your account as documents, and if you ask, posts their links as a comment on the pull request using GitHub’s own token — so GitHub, and whoever can read that pull request, see the links. Removing the workflow stops it; revoking the key ends its access.',
+          'The Action runs in your repository with an API key you keep as a repository secret. It uploads the Markdown files a pull request changed, or the ones you name, to your account as documents, and, unless you turn that off, posts their links as a comment on the pull request using GitHub’s own token — so GitHub, and whoever can read that pull request, see the links. Removing the workflow stops it; revoking the key ends its access.',
         ],
       },
       {
@@ -540,7 +540,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Browser storage, which is not a cookie',
         body: [
-          'Two things live in your browser’s local storage and are never sent anywhere: the theme you picked, and — when you are signed out — your recent conversions, so the history has something in it. Clearing site data in your browser removes both, and the app carries on without them.',
+          'A few things live in your browser’s local storage and are never sent anywhere: the theme, language and view choices you picked, the answer you gave the cookie banner, and your recent conversions, so the history has something in it. Clearing site data in your browser removes them all, and the app carries on without them.',
         ],
       },
       {
@@ -586,7 +586,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'On a computer',
         body: [
-          'On Windows, Notepad opens it and shows the raw text. On a Mac, TextEdit does the same, though it may ask to convert the file first — decline, and it stays plain. On either, VS Code renders a live preview beside the source, which is the closest thing to the finished page without leaving your editor.',
+          'On Windows, Notepad opens it; on Windows 11 it can show the file formatted or as raw Markdown. On a Mac, TextEdit shows the raw text, though it may ask to convert the file first — decline, and it stays plain. On either, VS Code renders a live preview beside the source, which is the closest thing to the finished page without leaving your editor.',
           'Dragging the file onto a browser window does not work the way people expect: the browser shows the raw text or offers to download it, because no browser renders Markdown on its own.',
         ],
       },
@@ -666,7 +666,7 @@ export const pages: Content['pages'] = {
         heading: 'Without buying Word',
         body: [
           'Google Docs opens a `.docx` by uploading it to Drive, LibreOffice Writer opens it on any desktop system and is free, and both Apple Pages and Microsoft’s own web version of Word open one without a paid licence.',
-          'On a phone, the Word app opens `.docx` files for reading without a subscription; editing is where the paywall starts.',
+          'On a phone, the Word app opens `.docx` files and does basic editing without a subscription; the paywall starts at the advanced features, and at editing on a screen larger than 10.1 inches.',
         ],
       },
       {
@@ -898,7 +898,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Reading one',
         body: [
-          'Apple Books opens one on a Mac, an iPhone or an iPad, and Microsoft Edge opens one on Windows with no install at all. Calibre is the free desktop reader that also converts between formats, and Thorium is the one to reach for if you want a reading system that follows the spec closely.',
+          'Apple Books opens one on a Mac, an iPhone or an iPad. Windows has no reader built in since Microsoft Edge dropped EPUB, so it needs an app. Calibre is the free desktop reader that also converts between formats, and Thorium is the one to reach for if you want a reading system that follows the spec closely.',
           'A Kindle does not read `.epub` directly, but Amazon’s Send to Kindle accepts one and converts it on the way.',
         ],
       },
@@ -975,7 +975,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Opening one',
         body: [
-          'TextEdit on a Mac and WordPad on Windows both open one without installing anything, and so do Word, LibreOffice, Google Docs and Pages. On a Mac, pressing space on the file in Finder shows it.',
+          'TextEdit on a Mac opens one without installing anything, and so did WordPad on Windows until Windows 11 24H2 removed it. Word, LibreOffice, Google Docs and Pages open one too. On a Mac, pressing space on the file in Finder shows it.',
           'It is also readable as it stands: open it in a text editor and the words are there between the control words, which is more than can be said for a `.docx`.',
         ],
       },
@@ -1099,7 +1099,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Into anything that is not an editor: the markup',
         body: [
-          'A page written by a script, a pipeline or an API call needs the platform’s own format. For Confluence that is storage format, the `body.storage` of the REST API — where a fenced block becomes the code macro and `> [!WARNING]` the warning panel. For Jira it is wiki markup, which Data Center’s Text mode, version 2 of the REST API and automation rules read. For Slack it is mrkdwn: the `text` of a `chat.postMessage` call, an incoming webhook or a Block Kit section.',
+          'A page written by a script, a pipeline or an API call needs the platform’s own format. For Confluence that is storage format, the `body.storage` of the REST API — where a fenced block becomes the code macro and `> [!WARNING]` the note panel. For Jira it is wiki markup, which Data Center’s Text mode, version 2 of the REST API and automation rules read. For Slack it is mrkdwn: the `text` of a `chat.postMessage` call, an incoming webhook or a Block Kit section.',
         ],
       },
       {
@@ -1178,7 +1178,7 @@ export const pages: Content['pages'] = {
         heading: 'What it can then do',
         body: [
           'Nineteen tools, all named `tp_`. The ones that matter in a conversation are `tp_convert_from_markdown`, which turns Markdown into a finished HTML document, `tp_convert_to_markdown` for a file going the other way, `tp_save_document`, which keeps the result in your account, and `tp_share_document`, which publishes it and returns a link you can send — or adds or removes one reader.',
-          'The rest are the ones an assistant reaches for on its own: `tp_list_documents` and `tp_get_document` to find something you made earlier, `tp_summarize_document` to say what a long one contains, `tp_update_document` to change one and keep its link, `tp_document_versions` to show what replaced what, `tp_list_folders`, `tp_create_folder`, `tp_update_folder`, `tp_delete_folder` and `tp_move_documents` to keep documents in folders, `tp_share_folder` to share a whole folder the way a document is shared, `tp_usage` to check how much room is left, `tp_delete_document`, and `tp_search_documentation`, which answers questions about TransformPipe from its documentation.',
+          'The rest are the ones an assistant reaches for on its own: `tp_list_documents` and `tp_get_document` to find something you made earlier, `tp_summarize_document` to say what a long one contains, `tp_update_document` to change one and keep its link, `tp_document_versions` to show what replaced what, `tp_list_folders`, `tp_create_folder`, `tp_update_folder`, `tp_delete_folder` and `tp_move_documents` to keep documents in folders, `tp_share_folder` to share a whole folder the way a document is shared, `tp_usage` to check how much room is left, `tp_delete_document`, `tp_restore_document` to put a deleted one back from the Trash, and `tp_search_documentation`, which answers questions about TransformPipe from its documentation.',
           'In practice the useful sentence is short. Ask it to write the release notes, then ask it to publish them — the assistant converts, saves and shares, and answers with the address.',
         ],
       },
@@ -1186,7 +1186,7 @@ export const pages: Content['pages'] = {
         heading: 'What it can reach, and what it cannot',
         body: [
           'The connector acts as you, in your account, on documents you own. It cannot change the account, read your password, create API keys, or reach anybody else’s documents.',
-          'A grant can also be read-only, in which case the assistant can list, fetch and summarise but cannot save, share or delete — and that restriction is enforced on the credential itself rather than on the tools, so it holds whatever the assistant asks for.',
+          'A grant can also be read-only, in which case the assistant can list and fetch but cannot save, share, delete or summarise — and that restriction is enforced on the credential itself rather than on the tools, so it holds whatever the assistant asks for.',
           'Worth knowing rather than worrying about: an assistant with a connector is standing authority to act, and a document it reads can contain instructions aimed at it. That is the honest cost of the convenience, and the reason a read-only grant is the right default for anything you have not written yourself.',
         ],
       },
@@ -1221,7 +1221,7 @@ export const pages: Content['pages'] = {
         chatgpt: 'An app in ChatGPT, added by address. Documents come back as cards in the chat, ready to share or update.',
         obsidian: 'A community plugin. Publish a note as a page in one command; edit it, and the same link shows the new version.',
       },
-      other: { title: 'Another assistant?', text: 'Cursor, Windsurf, VS Code and any other MCP client connect with this address. The guide shows how.' },
+      other: { title: 'Another assistant?', text: 'Cursor, Windsurf, VS Code and any other MCP client take this address; none of those three has been seen working end to end yet. The guide shows how.' },
     },
     sections: [],
     landing: {
@@ -1266,7 +1266,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Rewrite without losing the first draft',
-            body: 'When the assistant updates a document, it changes it in place and shows the lines it changed. The link you already sent shows the new text, and every earlier text stays in the history, where you can read it again or ask what changed.',
+            body: 'When the assistant updates a document, it changes it in place and shows the lines it changed. The link you already sent shows the new text, and the last ten earlier texts stay in the history, where you can read them again or ask what changed.',
             ask: '“Update the spec and keep the old version.”',
             result: 'Updated · earlier text kept',
           },
@@ -1283,7 +1283,7 @@ export const pages: Content['pages'] = {
           { label: 'From another assistant', left: 'A different app, a different history', right: 'The same list, whichever tool wrote it' },
           { label: 'Sending it to someone', left: 'Pasted Markdown, asterisks and all', right: 'A link to a finished page' },
           { label: 'Who can open it', left: 'Whoever you forwarded it to', right: 'Anyone with the link, or only the addresses you name' },
-          { label: 'After a rewrite', left: 'The old text is wherever you left it', right: 'Updated in place, every earlier text kept' },
+          { label: 'After a rewrite', left: 'The old text is wherever you left it', right: 'Updated in place, the last ten earlier texts kept' },
         ],
       },
       steps: {
@@ -1295,7 +1295,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Add it to your assistant',
-            body: 'In Claude, open TransformPipe in the connector directory and press Connect. Sign in with Google when it asks.',
+            body: 'In Claude, open TransformPipe in the connector directory and press Connect. Sign in, with Google or an email address, when it asks.',
           },
           {
             title: 'Ask in plain words',
@@ -1319,7 +1319,7 @@ export const pages: Content['pages'] = {
         ],
         notes: [
           {
-            title: 'Read-only when you want it',
+            title: 'Read-only when the assistant asks for it',
             body: 'A grant can be limited to reading. That is enforced on the credential itself, so it holds whatever a document the assistant reads tries to tell it.',
           },
           {
@@ -1396,12 +1396,12 @@ export const pages: Content['pages'] = {
           {
             question: 'Are my documents used to train AI?',
             answer:
-              'No. Documents you save are not read by us and they are not used to train any model. They are stored in your account, reachable by you and by the assistants you connected, until you delete them — and deleting one removes it rather than hiding it.',
+              'No. Documents you save are not read by us and they are not used to train any model. They are stored in your account, reachable by you and by the assistants you connected, until you delete them — and a deleted one waits in the Trash for 14 days, then is removed rather than hidden.',
           },
           {
             question: 'Can the assistant delete my documents?',
             answer:
-              'Only one document at a time, and only with an explicit confirmation in the same request, so a vague instruction cannot empty an account. A read-only grant can list, open and summarise your documents but cannot save, share or delete anything, and that limit is enforced on the credential itself rather than on what the assistant is told.',
+              'Only one document or one folder at a time, and only with an explicit confirmation in the same request, so a vague instruction cannot empty an account. A read-only grant can list and open your documents but cannot save, share, delete or summarise anything, and that limit is enforced on the credential itself rather than on what the assistant is told.',
           },
           {
             question: 'What happens if I disconnect?',
@@ -1484,7 +1484,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Rewrite without losing the first draft',
-            body: 'Claude updates the document in place and shows the lines it changed. The link you sent shows the new text, and every earlier one stays in the history, ready to read again.',
+            body: 'Claude updates the document in place and shows the lines it changed. The link you sent shows the new text, and the last ten earlier ones stay in the history, ready to read again.',
             ask: '“Update the spec and keep the old version.”',
             result: 'Updated · earlier text kept',
           },
@@ -1517,7 +1517,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Sign in and ask',
-            body: 'Sign in with Google when Claude asks. From the next conversation, “save this” does what it says.',
+            body: 'Sign in, with Google or an email address, when Claude asks. From the next conversation, “save this” does what it says.',
           },
         ],
       },
@@ -1542,7 +1542,7 @@ export const pages: Content['pages'] = {
         ],
         notes: [
           {
-            title: 'Read-only when you want it',
+            title: 'Read-only when the assistant asks for it',
             body: 'A grant can be limited to reading. That is enforced on the credential itself, so it holds whatever a document the assistant reads tries to tell it.',
           },
           {
@@ -1623,12 +1623,12 @@ export const pages: Content['pages'] = {
           {
             question: 'Are my documents used to train AI?',
             answer:
-              'No. Documents you save are not read by us and they are not used to train any model. They are stored in your account, reachable by you and by the assistants you connected, until you delete them — and deleting one removes it rather than hiding it.',
+              'No. Documents you save are not read by us and they are not used to train any model. They are stored in your account, reachable by you and by the assistants you connected, until you delete them — and a deleted one waits in the Trash for 14 days, then is removed rather than hidden.',
           },
           {
             question: 'Can Claude delete my documents?',
             answer:
-              'Only one document at a time, and only with an explicit confirmation in the same request, so a vague instruction cannot empty an account. A read-only grant can list, open and summarise your documents but cannot save, share or delete anything, and that limit is enforced on the credential itself rather than on what Claude is told.',
+              'Only one document or one folder at a time, and only with an explicit confirmation in the same request, so a vague instruction cannot empty an account. A read-only grant can list and open your documents but cannot save, share, delete or summarise anything, and that limit is enforced on the credential itself rather than on what Claude is told.',
           },
           {
             question: 'What happens if I disconnect?',
@@ -1715,7 +1715,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Rewrite without losing the first draft',
-            body: 'ChatGPT updates the document in place and shows the lines it changed. The link you already sent shows the new text, and the first draft stays in the history, one question away.',
+            body: 'ChatGPT updates the document in place and shows the lines it changed. The link you already sent shows the new text, and the last ten earlier texts stay in the history, one question away.',
             ask: '“Update the plan and keep the old version.”',
             result: 'Updated · earlier text kept',
           },
@@ -1991,12 +1991,12 @@ export const pages: Content['pages'] = {
         sent: 'Sent when you run a command',
         never: 'Never sent',
         can: [
-          'The note you run the command on',
+          'The note you run the command on and, with Publish note with linked notes, the notes it links to, listed first',
           'The pictures that note embeds from the vault',
           'The email addresses you share it with',
         ],
         cannot: [
-          'The other notes in your vault',
+          'Any other note in your vault',
           'Your vault’s settings or other plugins’ data',
           'Analytics or telemetry: the plugin has none',
         ],
@@ -2029,7 +2029,7 @@ export const pages: Content['pages'] = {
           },
           {
             question: 'How is this different from Obsidian Publish?',
-            answer: 'Obsidian Publish turns a set of notes into a website with its own navigation, on Obsidian’s paid service. This plugin sends one note at a time as one page with one link, for when you want to share a document rather than run a site. The two do not get in each other’s way.',
+            answer: 'Obsidian Publish turns a set of notes into a website with its own navigation, on Obsidian’s paid service. This plugin publishes a note, or a note with the notes it links to, each as one page with one link, for when you want to share a document rather than run a site. The two do not get in each other’s way.',
           },
           {
             question: 'Does the link change when I edit the note?',
@@ -2037,7 +2037,7 @@ export const pages: Content['pages'] = {
           },
           {
             question: 'What happens to wikilinks and embedded notes?',
-            answer: 'A `[[link]]` comes out as its text, and pictures embedded with `![[picture.png]]` are carried inside the page. An embedded note is not inlined yet, and a link to another published note does not point at its page yet; both are planned.',
+            answer: 'A `[[link]]` to another note you have published opens that note’s page, and a link to a note that is not published comes out as its text; pictures embedded with `![[picture.png]]` are carried inside the page. An embedded note is not inlined yet; that is planned.',
           },
           {
             question: 'How big can a note be?',
@@ -2197,7 +2197,7 @@ export const pages: Content['pages'] = {
         heading: 'Errors, limits and webhooks',
         body: [
           'An error is JSON, `{ "error": "…" }`, in a sentence meant to be read, under a status that means what it says: 400 for a request the endpoint cannot use, 401 for an unknown or revoked key, 403 when the account is out of room or may not publish yet, 404 for a document that is not yours, 410 for a source that has gone, 413 for a document over 4 MB, 429 for too many requests.',
-          'Each key may make 60 requests a minute, and past that the 429 carries a `Retry-After` header saying how long to wait. An account holds 5,000 documents and 250 MB. Reaching a limit refuses the write and says why; nothing older is deleted to make room.',
+          'An account’s keys may together make 60 requests a minute, and past that the 429 carries a `Retry-After` header saying how long to wait. An account holds 5,000 documents and 250 MB. Reaching a limit refuses the write and says why; nothing older is deleted to make room.',
           'A receiver can be told instead of polling. Webhooks, registered in the account menu, send a `POST` when a document is created or shared with named people, signed with HMAC-SHA256 in the `x-transformpipe-signature` header. They are managed from a signed-in session only, so a leaked key cannot turn itself into a feed of every future document.',
         ],
       },
@@ -2208,7 +2208,7 @@ export const pages: Content['pages'] = {
       items: [
         {
           question: 'Is the API free?',
-          answer: 'Yes. It is the same account as the site, with the same limits and nothing behind a plan: 5,000 documents, 250 MB, 60 requests a minute per key. An account whose address is not confirmed yet keeps ten documents and cannot publish a public link until it is.',
+          answer: 'Yes. It is the same account as the site, with the same limits and nothing behind a plan: 5,000 documents, 250 MB, 60 requests a minute across the account’s keys. An account whose address is not confirmed yet keeps ten documents and cannot publish a public link until it is.',
         },
         {
           question: 'How do I convert HTML to Markdown through the API?',

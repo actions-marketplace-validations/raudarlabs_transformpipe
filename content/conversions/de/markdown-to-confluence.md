@@ -81,7 +81,7 @@ Nein. Die einzige Ausgabe für Confluence ist das Speicherformat, das XHTML, das
 
 ### Wie kommen Markdown-Tabellen in Confluence an?
 
-Als Confluence-Tabellen: die erste Zeile als Kopfzellen, und die Ausrichtung, die die Doppelpunkte der Trennzeile festlegen, bleibt an jeder Zelle erhalten. Markdown kennt keine verbundenen Zellen, also entstehen auch keine; [Markdown-Tabellen, die eine Umwandlung überstehen](/blog/markdown-tables-that-survive-conversion) zeigt, wie eine Tabelle geschrieben sein muss, damit sie überhaupt erkannt wird.
+Als Confluence-Tabellen: die erste Zeile als Kopfzellen, und die Ausrichtung, die die Doppelpunkte der Trennzeile festlegen, bleibt an jeder Zelle erhalten. Markdown kennt keine verbundenen Zellen, also entstehen auch keine.
 
 ### Gibt es hier einen Konverter von HTML nach Confluence?
 

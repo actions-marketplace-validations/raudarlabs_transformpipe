@@ -63,7 +63,7 @@ La page n'accepte que le `.xlsx` : les fichiers `.xls`, `.xlsm` et `.ods` sont r
 
 Un titre ou une ligne vide au-dessus des noms de colonnes devient l'en-tête, et des données qui commencent plus bas ou plus à droite conservent les lignes et colonnes vides qui les précèdent. Supprimez-les avant la conversion ; les lignes et colonnes vides situées après les données sont ignorées.
 
-Si vous êtes connecté, un document enregistré peut contenir jusqu'à 4 Mo de Markdown. Pour ouvrir un `.xlsx` sans Excel, voyez [comment ouvrir un fichier .xlsx](/how-to/open-xlsx) ; ce que perdent l'export CSV ou le copier-coller est détaillé dans [Excel en tableau Markdown : toutes les méthodes](/blog/convert-excel-to-markdown-table).
+Si vous êtes connecté, un document enregistré peut contenir jusqu'à 4 Mo de Markdown. Pour ouvrir un `.xlsx` sans Excel, voyez [comment ouvrir un fichier .xlsx](/how-to/open-xlsx).
 
 ## Questions
 

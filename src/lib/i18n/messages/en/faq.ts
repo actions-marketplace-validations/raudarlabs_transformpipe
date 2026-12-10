@@ -28,7 +28,7 @@ export const faq: Content['faq'] = [
   {
     question: 'What exactly do I get when I download?',
     answer:
-      'Whatever the conversion produced, first: an .html file when you converted to HTML, an .md file when you converted to Markdown. The arrow beside the button holds the others — Markdown, HTML, plain text, or the print dialog for a PDF. The HTML is one file with its styles inline: no scripts, no fonts to fetch, no requests of any kind, so it opens the same on a machine with no network. On paper it always flips to the light palette, because a dark page in print is a wall of ink.',
+      'Whatever the conversion produced, first: an .html file when you converted to HTML, an .md file when you converted to Markdown. The arrow beside the button holds the others — Markdown, Markdown for Obsidian, HTML, plain text, Word, Confluence, Jira, Slack, EPUB, or the print dialog for a PDF. The HTML is one file with its styles inline: no scripts and no fonts to fetch, so it opens the same on a machine with no network; a picture linked by a web address is the one thing it still asks the network for. On paper it always flips to the light palette, because a dark page in print is a wall of ink.',
   },
   {
     question: 'Can I send a converted document to someone?',

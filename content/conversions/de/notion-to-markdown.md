@@ -96,7 +96,7 @@ Ja, wenn Sie die Seiten unter der exportierten Seite brauchen: Umgewandelt wird 
 
 ### Funktionieren die Links zwischen den Seiten noch?
 
-Nein: Ihr Text bleibt, ihre Adresse geht verloren. Wie man getrennte Dateien erhält, die weiterhin aufeinander verweisen, beschreibt [Einen Notion-Export umwandeln](/blog/convert-notion-export-to-markdown).
+Nein: Ihr Text bleibt, ihre Adresse geht verloren.
 
 ### Ist das dasselbe wie notion-to-md?
 

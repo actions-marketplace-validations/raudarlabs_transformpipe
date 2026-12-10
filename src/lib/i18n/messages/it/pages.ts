@@ -44,13 +44,13 @@ export const pages: Content['pages'] = {
         body: [
           'Da disconnesso, nessun file viene mandato da nessuna parte. Non c\'è un caricamento di cui fidarsi perché non c\'è caricamento: la conversione avviene sulla tua macchina, ed è per questo che una pagina dietro il login aziendale si converte con la stessa facilità di una pubblica.',
           'È un\'affermazione che puoi verificare invece di crederla. Apri la scheda di rete, converti un file e osserva che non esce niente che lo contenga — poi stacca la rete e convertine un altro.',
-          'Da connesso, il Markdown resta nel tuo account, così un documento ti segue su un\'altra macchina. Rimane privato finché non lo condividi, e un link condiviso si può revocare.',
+          'Da connesso, il Markdown resta nel tuo account quando lo salvi, così un documento ti segue su un\'altra macchina. Rimane privato finché non lo condividi, e un link condiviso si può revocare.',
         ],
       },
       {
         heading: 'Quello che esce è un file solo',
         body: [
-          'L\'HTML esportato ha dentro di sé i suoi stili, le sue immagini, i suoi schemi e le sue formule. Non chiede niente alla rete, ed è questo a farlo aprire fra cinque anni su un portatile senza connessione esattamente come oggi — e a renderlo sicuro da mandare a qualcuno che lo aprirà una volta e non ci penserà mai più.',
+          'L\'HTML esportato ha dentro di sé i suoi stili, i suoi schemi e le sue formule, e le immagini che una conversione ha portato con sé. Non chiede niente alla rete, tranne un’immagine che il tuo Markdown collega per indirizzo, ed è questo a farlo aprire fra cinque anni su un portatile senza connessione esattamente come oggi — e a renderlo sicuro da mandare a qualcuno che lo aprirà una volta e non ci penserà mai più.',
         ],
       },
       {
@@ -84,7 +84,7 @@ export const pages: Content['pages'] = {
         },
         {
           question: 'Caricate il mio file?',
-          answer: 'Da disconnesso, no. La conversione gira nel tuo browser e il file non lascia mai la macchina, cosa che puoi verificare nella scheda di rete o staccando la connessione. Da connesso viene salvato il Markdown — non il file originale — nel tuo account perché sia lì sugli altri dispositivi, e puoi cancellarlo; resta 14 giorni nel cestino, poi la riga e la fonte conservata se ne vanno insieme.',
+          answer: 'Da disconnesso, no. La conversione gira nel tuo browser e il file non lascia mai la macchina, cosa che puoi verificare nella scheda di rete o staccando la connessione. Da connesso viene salvato il Markdown — non il file originale — nel tuo account, quando lo salvi, perché sia lì sugli altri dispositivi, e puoi cancellarlo; resta 14 giorni nel cestino, poi la riga e la fonte conservata se ne vanno insieme.',
         },
         {
           question: 'Quali formati legge?',
@@ -92,7 +92,7 @@ export const pages: Content['pages'] = {
         },
         {
           question: 'Che fine fanno tabelle, immagini e codice?',
-          answer: 'Le tabelle si convertono dove l\'origine ha tabelle vere; le celle unite sono il caso scomodo, perché Markdown non ha una sintassi per loro. Le immagini vengono portate nel risultato anziché riferite, fino a due megabyte per documento. I blocchi di codice tengono il loro linguaggio dove l\'origine ne ha annotato uno, e formule e schemi sopravvivono fin dentro l\'HTML esportato.',
+          answer: 'Le tabelle si convertono dove l\'origine ha tabelle vere; le celle unite sono il caso scomodo, perché Markdown non ha una sintassi per loro. Le immagini vengono portate nel risultato anziché riferite, fino a due megabyte per documento, o quasi quattro per una pagina di un’esportazione tenuta come cartella. I blocchi di codice tengono il loro linguaggio dove l\'origine ne ha annotato uno, e formule e schemi sopravvivono fin dentro l\'HTML esportato.',
         },
         {
           question: 'Il mio assistente può usarlo?',
@@ -259,7 +259,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'La GitHub Action',
         body: [
-          'La Action viene eseguita nel suo repository con una chiave API che lei conserva come secret del repository. Carica nel suo account, come documenti, i file Markdown modificati da una pull request, oppure quelli che indica lei, e, se lo richiede, ne pubblica i link come commento alla pull request usando il token di GitHub stesso — quindi GitHub, e chiunque possa leggere quella pull request, vede i link. Rimuovere il workflow la ferma; revocare la chiave ne interrompe l’accesso.',
+          'La Action viene eseguita nel suo repository con una chiave API che lei conserva come secret del repository. Carica nel suo account, come documenti, i file Markdown modificati da una pull request, oppure quelli che indica lei, e, a meno che lei non lo disattivi, ne pubblica i link come commento alla pull request usando il token di GitHub stesso — quindi GitHub, e chiunque possa leggere quella pull request, vede i link. Rimuovere il workflow la ferma; revocare la chiave ne interrompe l’accesso.',
         ],
       },
       {
@@ -533,7 +533,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'La memoria del browser, che non è un cookie',
         body: [
-          'Due cose vivono nella memoria locale del browser e non vengono mai inviate da nessuna parte: il tema che hai scelto e — quando non hai effettuato l’accesso — le tue conversioni recenti, così la cronologia ha qualcosa dentro. Cancellando i dati del sito dal browser si rimuovono entrambe, e l’app va avanti senza di loro.',
+          'Poche cose vivono nella memoria locale del browser e non vengono mai inviate da nessuna parte: il tema, la lingua e le scelte di visualizzazione che hai fatto, la risposta data al banner dei cookie e le tue conversioni recenti, così la cronologia ha qualcosa dentro. Cancellando i dati del sito dal browser si rimuovono tutte, e l’app va avanti senza di loro.',
         ],
       },
       {
@@ -579,7 +579,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Su un computer',
         body: [
-          'Su Windows lo apre Notepad e ne mostra il testo grezzo. Su un Mac fa lo stesso TextEdit, anche se può chiedere prima di convertire il file — rifiuta, e resta semplice. Su entrambi, VS Code mostra un’anteprima dal vivo accanto al sorgente, che è la cosa più vicina alla pagina finita senza uscire dall’editor.',
+          'Su Windows lo apre Notepad; su Windows 11 può mostrare il file formattato o come Markdown grezzo. Su un Mac TextEdit ne mostra il testo grezzo, anche se può chiedere prima di convertire il file — rifiuta, e resta semplice. Su entrambi, VS Code mostra un’anteprima dal vivo accanto al sorgente, che è la cosa più vicina alla pagina finita senza uscire dall’editor.',
           'Trascinare il file su una finestra del browser non funziona come la gente si aspetta: il browser mostra il testo grezzo o propone di scaricarlo, perché nessun browser interpreta il Markdown da sé.',
         ],
       },
@@ -659,7 +659,7 @@ export const pages: Content['pages'] = {
         heading: 'Senza comprare Word',
         body: [
           'Google Docs apre un `.docx` caricandolo su Drive, LibreOffice Writer lo apre su qualsiasi sistema desktop ed è gratuito, e sia Apple Pages sia la versione web di Word di Microsoft ne aprono uno senza licenza a pagamento.',
-          'Su un telefono, l’app Word apre i file `.docx` in lettura senza abbonamento; la modifica è dove comincia il muro a pagamento.',
+          'Su un telefono, l’app Word apre i file `.docx` e consente le modifiche di base senza abbonamento; il muro a pagamento comincia dalle funzioni avanzate e dalla modifica su uno schermo più grande di 10,1 pollici.',
         ],
       },
       {
@@ -891,7 +891,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Per leggerlo',
         body: [
-          'Apple Books lo apre su Mac, iPhone e iPad, e Microsoft Edge lo apre su Windows senza installare nulla. Calibre è il lettore desktop gratuito che converte anche fra formati, e Thorium è quello da scegliere se si vuole un sistema di lettura fedele alle specifiche.',
+          'Apple Books lo apre su Mac, iPhone e iPad. Windows non ha un lettore integrato da quando Microsoft Edge ha abbandonato l’EPUB, quindi serve un’app. Calibre è il lettore desktop gratuito che converte anche fra formati, e Thorium è quello da scegliere se si vuole un sistema di lettura fedele alle specifiche.',
           'Un Kindle non legge l’`.epub` direttamente, ma il servizio «Invia a Kindle» di Amazon lo accetta e lo converte per strada.',
         ],
       },
@@ -968,7 +968,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Per aprirlo',
         body: [
-          'TextEdit su Mac e WordPad su Windows lo aprono senza installare nulla, e così Word, LibreOffice, Google Docs e Pages. Su un Mac basta la barra spaziatrice nel Finder.',
+          'TextEdit su Mac lo apre senza installare nulla, e WordPad su Windows lo faceva finché Windows 11 24H2 non l’ha rimosso. Anche Word, LibreOffice, Google Docs e Pages lo aprono. Su un Mac basta la barra spaziatrice nel Finder.',
           'Si legge anche così com’è: aprilo in un editor di testo e le parole sono lì fra le parole di controllo, il che è più di quanto si possa dire di un `.docx`.',
         ],
       },
@@ -1092,7 +1092,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'In tutto ciò che non è un editor: il markup',
         body: [
-          'Una pagina scritta da uno script, da una pipeline o da una chiamata API ha bisogno del formato della piattaforma. Per Confluence è il formato di archiviazione, il `body.storage` dell’API REST, dove un blocco delimitato diventa la macro di codice e `> [!WARNING]` il pannello di attenzione. Per Jira è il markup wiki, che leggono la modalità Testo di Data Center, la versione 2 dell’API REST e le regole di automazione. Per Slack è mrkdwn: il `text` di una chiamata `chat.postMessage`, di un webhook in entrata o di una sezione Block Kit.',
+          'Una pagina scritta da uno script, da una pipeline o da una chiamata API ha bisogno del formato della piattaforma. Per Confluence è il formato di archiviazione, il `body.storage` dell’API REST, dove un blocco delimitato diventa la macro di codice e `> [!WARNING]` il pannello di nota. Per Jira è il markup wiki, che leggono la modalità Testo di Data Center, la versione 2 dell’API REST e le regole di automazione. Per Slack è mrkdwn: il `text` di una chiamata `chat.postMessage`, di un webhook in entrata o di una sezione Block Kit.',
         ],
       },
       {
@@ -1171,7 +1171,7 @@ export const pages: Content['pages'] = {
         heading: 'Cosa può fare a quel punto',
         body: [
           'Diciannove strumenti, tutti con il prefisso `tp_`. Quelli che contano in una conversazione sono `tp_convert_from_markdown`, che trasforma il Markdown in un documento HTML finito, `tp_convert_to_markdown` per un file che fa il percorso inverso, `tp_save_document`, che conserva il risultato nel tuo account, e `tp_share_document`, che lo pubblica e restituisce un link da mandare — oppure aggiunge o toglie un lettore.',
-          'Gli altri sono quelli a cui un assistente ricorre da sé: `tp_list_documents` e `tp_get_document` per ritrovare qualcosa fatto prima, `tp_summarize_document` per dire cosa contiene un documento lungo, `tp_update_document` per modificarne uno e tenere il suo link, `tp_document_versions` per mostrare cosa ha sostituito cosa, `tp_list_folders`, `tp_create_folder`, `tp_update_folder`, `tp_delete_folder` e `tp_move_documents` per tenere i documenti in cartelle, `tp_share_folder` per condividere un’intera cartella come si condivide un documento, `tp_usage` per controllare quanto spazio resta, `tp_delete_document`, e `tp_search_documentation`, che risponde alle domande su TransformPipe partendo dalla sua documentazione.',
+          'Gli altri sono quelli a cui un assistente ricorre da sé: `tp_list_documents` e `tp_get_document` per ritrovare qualcosa fatto prima, `tp_summarize_document` per dire cosa contiene un documento lungo, `tp_update_document` per modificarne uno e tenere il suo link, `tp_document_versions` per mostrare cosa ha sostituito cosa, `tp_list_folders`, `tp_create_folder`, `tp_update_folder`, `tp_delete_folder` e `tp_move_documents` per tenere i documenti in cartelle, `tp_share_folder` per condividere un’intera cartella come si condivide un documento, `tp_usage` per controllare quanto spazio resta, `tp_delete_document`, `tp_restore_document` per riprendere dal cestino un documento eliminato, e `tp_search_documentation`, che risponde alle domande su TransformPipe partendo dalla sua documentazione.',
           'In pratica la frase utile è breve. Chiedigli di scrivere le note di rilascio, poi chiedigli di pubblicarle — l’assistente converte, salva e condivide, e risponde con l’indirizzo.',
         ],
       },
@@ -1179,7 +1179,7 @@ export const pages: Content['pages'] = {
         heading: 'Cosa può raggiungere, e cosa no',
         body: [
           'Il connettore agisce come te, nel tuo account, sui documenti che possiedi. Non può cambiare l’account, leggere la tua password, creare chiavi API o raggiungere i documenti di qualcun altro.',
-          'Una concessione può anche essere in sola lettura, e in quel caso l’assistente può elencare, recuperare e riassumere ma non può salvare, condividere o eliminare — e quella restrizione è applicata sulla credenziale stessa più che sugli strumenti, quindi vale qualunque cosa l’assistente chieda.',
+          'Una concessione può anche essere in sola lettura, e in quel caso l’assistente può elencare e recuperare ma non può salvare, condividere, eliminare o riassumere — e quella restrizione è applicata sulla credenziale stessa più che sugli strumenti, quindi vale qualunque cosa l’assistente chieda.',
           'Da sapere più che da temere: un assistente con un connettore è un’autorità permanente ad agire, e un documento che legge può contenere istruzioni rivolte a lui. È il costo onesto della comodità, ed è il motivo per cui una concessione in sola lettura è l’impostazione giusta per tutto quello che non hai scritto tu.',
         ],
       },
@@ -1214,7 +1214,7 @@ export const pages: Content['pages'] = {
         chatgpt: 'Un’app in ChatGPT, aggiunta tramite indirizzo. I documenti tornano come schede nella chat, pronti da condividere o aggiornare.',
         obsidian: 'Un plugin della community. Pubblica una nota come pagina con un solo comando; modificala e lo stesso link mostra la versione nuova.',
       },
-      other: { title: 'Un altro assistente?', text: 'Cursor, Windsurf, VS Code e qualunque altro client MCP si collegano con questo indirizzo. La guida spiega come.' },
+      other: { title: 'Un altro assistente?', text: 'Cursor, Windsurf, VS Code e qualunque altro client MCP accettano questo indirizzo; nessuno dei tre è stato ancora visto funzionare dall’inizio alla fine. La guida spiega come.' },
     },
     sections: [],
     landing: {
@@ -1259,7 +1259,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Riscrivi senza perdere la prima bozza',
-            body: 'Quando l’assistente aggiorna un documento, lo modifica direttamente e mostra le righe cambiate. Il link che hai già inviato mostra il nuovo testo, e ogni testo precedente resta nella cronologia, dove puoi rileggerlo o chiedere cosa è cambiato.',
+            body: 'Quando l’assistente aggiorna un documento, lo modifica direttamente e mostra le righe cambiate. Il link che hai già inviato mostra il nuovo testo, e gli ultimi dieci testi precedenti restano nella cronologia, dove puoi rileggerli o chiedere cosa è cambiato.',
             ask: '“Aggiorna la specifica e tieni la versione precedente.”',
             result: 'Aggiornato · testo precedente conservato',
           },
@@ -1276,7 +1276,7 @@ export const pages: Content['pages'] = {
           { label: 'Da un altro assistente', left: 'Un’altra app, un’altra cronologia', right: 'La stessa lista, qualunque strumento l’abbia scritto' },
           { label: 'Mandarlo a qualcuno', left: 'Markdown incollato, asterischi compresi', right: 'Un link a una pagina finita' },
           { label: 'Chi può aprirlo', left: 'Chiunque l’abbia ricevuto da te', right: 'Chiunque abbia il link, o solo gli indirizzi che indichi' },
-          { label: 'Dopo una riscrittura', left: 'Il testo vecchio è dove l’hai lasciato', right: 'Aggiornato sul posto, ogni testo precedente conservato' },
+          { label: 'Dopo una riscrittura', left: 'Il testo vecchio è dove l’hai lasciato', right: 'Aggiornato sul posto, gli ultimi dieci testi precedenti conservati' },
         ],
       },
       steps: {
@@ -1288,7 +1288,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Aggiungilo al tuo assistente',
-            body: 'In Claude, apri TransformPipe nella directory dei connettori e premi Connetti. Accedi con Google quando te lo chiede.',
+            body: 'In Claude, apri TransformPipe nella directory dei connettori e premi Connetti. Accedi, con Google o con un indirizzo email, quando te lo chiede.',
           },
           {
             title: 'Chiedi a parole tue',
@@ -1312,7 +1312,7 @@ export const pages: Content['pages'] = {
         ],
         notes: [
           {
-            title: 'In sola lettura, quando vuoi',
+            title: 'In sola lettura, quando l’assistente lo chiede',
             body: 'Una concessione può essere limitata alla lettura. La restrizione è applicata sulla credenziale stessa, quindi regge qualunque cosa cerchi di dirgli un documento che l’assistente legge.',
           },
           {
@@ -1389,12 +1389,12 @@ export const pages: Content['pages'] = {
           {
             question: 'I miei documenti vengono usati per addestrare l’AI?',
             answer:
-              'No. I documenti che salvi non li leggiamo e non vengono usati per addestrare alcun modello. Restano nel tuo account, raggiungibili da te e dagli assistenti che hai collegato, finché non li elimini — ed eliminarne uno lo rimuove davvero, invece di nasconderlo.',
+              'No. I documenti che salvi non li leggiamo e non vengono usati per addestrare alcun modello. Restano nel tuo account, raggiungibili da te e dagli assistenti che hai collegato, finché non li elimini — e uno eliminato resta 14 giorni nel cestino, poi viene rimosso davvero, invece di essere nascosto.',
           },
           {
             question: 'L’assistente può eliminare i miei documenti?',
             answer:
-              'Solo un documento alla volta, e solo con una conferma esplicita nella stessa richiesta, quindi un’istruzione vaga non può svuotare un account. Una concessione in sola lettura può elencare, aprire e riassumere i tuoi documenti ma non può salvare, condividere o eliminare nulla, e quel limite è applicato sulla credenziale stessa, non su quello che viene detto all’assistente.',
+              'Solo un documento o una cartella alla volta, e solo con una conferma esplicita nella stessa richiesta, quindi un’istruzione vaga non può svuotare un account. Una concessione in sola lettura può elencare e aprire i tuoi documenti ma non può salvare, condividere, eliminare o riassumere nulla, e quel limite è applicato sulla credenziale stessa, non su quello che viene detto all’assistente.',
           },
           {
             question: 'Cosa succede se scollego il connettore?',
@@ -1477,7 +1477,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Riscrivi senza perdere la prima bozza',
-            body: 'Claude aggiorna il documento direttamente e mostra le righe cambiate. Il link che hai inviato mostra il nuovo testo, e ogni testo precedente resta nella cronologia, pronto da rileggere.',
+            body: 'Claude aggiorna il documento direttamente e mostra le righe cambiate. Il link che hai inviato mostra il nuovo testo, e gli ultimi dieci testi precedenti restano nella cronologia, pronti da rileggere.',
             ask: '“Aggiorna la specifica e tieni la versione precedente.”',
             result: 'Aggiornato · testo precedente conservato',
           },
@@ -1510,7 +1510,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Accedi e chiedi',
-            body: 'Accedi con Google quando Claude te lo chiede. Dalla conversazione successiva, “salvalo” fa esattamente quello che dice.',
+            body: 'Accedi, con Google o con un indirizzo email, quando Claude te lo chiede. Dalla conversazione successiva, “salvalo” fa esattamente quello che dice.',
           },
         ],
       },
@@ -1535,7 +1535,7 @@ export const pages: Content['pages'] = {
         ],
         notes: [
           {
-            title: 'In sola lettura, quando vuoi',
+            title: 'In sola lettura, quando l’assistente lo chiede',
             body: 'Una concessione può essere limitata alla lettura. La restrizione è applicata sulla credenziale stessa, quindi regge qualunque cosa cerchi di dirgli un documento che l’assistente legge.',
           },
           {
@@ -1616,12 +1616,12 @@ export const pages: Content['pages'] = {
           {
             question: 'I miei documenti vengono usati per addestrare l’AI?',
             answer:
-              'No. I documenti che salvi non li leggiamo e non vengono usati per addestrare alcun modello. Restano nel tuo account, raggiungibili da te e dagli assistenti che hai collegato, finché non li elimini — ed eliminarne uno lo rimuove davvero, invece di nasconderlo.',
+              'No. I documenti che salvi non li leggiamo e non vengono usati per addestrare alcun modello. Restano nel tuo account, raggiungibili da te e dagli assistenti che hai collegato, finché non li elimini — e uno eliminato resta 14 giorni nel cestino, poi viene rimosso davvero, invece di essere nascosto.',
           },
           {
             question: 'Claude può eliminare i miei documenti?',
             answer:
-              'Solo un documento alla volta, e solo con una conferma esplicita nella stessa richiesta, quindi un’istruzione vaga non può svuotare un account. Una concessione in sola lettura può elencare, aprire e riassumere i tuoi documenti ma non può salvare, condividere o eliminare nulla, e quel limite è applicato sulla credenziale stessa, non su quello che viene detto a Claude.',
+              'Solo un documento o una cartella alla volta, e solo con una conferma esplicita nella stessa richiesta, quindi un’istruzione vaga non può svuotare un account. Una concessione in sola lettura può elencare e aprire i tuoi documenti ma non può salvare, condividere, eliminare o riassumere nulla, e quel limite è applicato sulla credenziale stessa, non su quello che viene detto a Claude.',
           },
           {
             question: 'Cosa succede se scollego il connettore?',
@@ -1708,7 +1708,7 @@ export const pages: Content['pages'] = {
           },
           {
             title: 'Riscrivi senza perdere la prima bozza',
-            body: 'ChatGPT aggiorna il documento direttamente e mostra le righe cambiate. Il link che hai già inviato mostra il nuovo testo, e la prima bozza resta nella cronologia, a portata di domanda.',
+            body: 'ChatGPT aggiorna il documento direttamente e mostra le righe cambiate. Il link che hai già inviato mostra il nuovo testo, e gli ultimi dieci testi precedenti restano nella cronologia, a portata di domanda.',
             ask: '“Aggiorna il piano e conserva la versione precedente.”',
             result: 'Aggiornato · testo precedente conservato',
           },
@@ -1984,12 +1984,12 @@ export const pages: Content['pages'] = {
         sent: 'Inviato quando esegui un comando',
         never: 'Mai inviato',
         can: [
-          'La nota su cui esegui il comando',
+          'La nota su cui esegui il comando e, con “Publish note with linked notes”, le note a cui rimanda, elencate prima dell’invio',
           'Le immagini del vault incorporate in quella nota',
           'Gli indirizzi email con cui la condividi',
         ],
         cannot: [
-          'Le altre note del tuo vault',
+          'Qualsiasi altra nota del tuo vault',
           'Le impostazioni del vault o i dati degli altri plugin',
           'Analitica o telemetria: il plugin non ne ha',
         ],
@@ -2022,7 +2022,7 @@ export const pages: Content['pages'] = {
           },
           {
             question: 'In cosa è diverso da Obsidian Publish?',
-            answer: 'Obsidian Publish trasforma un insieme di note in un sito web con una navigazione propria, sul servizio a pagamento di Obsidian. Questo plugin manda una nota alla volta come una pagina con un link, per quando vuoi condividere un documento e non gestire un sito. I due non si intralciano a vicenda.',
+            answer: 'Obsidian Publish trasforma un insieme di note in un sito web con una navigazione propria, sul servizio a pagamento di Obsidian. Questo plugin pubblica una nota, oppure una nota con quelle a cui rimanda, ciascuna come una pagina con un link, per quando vuoi condividere un documento e non gestire un sito. I due non si intralciano a vicenda.',
           },
           {
             question: 'Il link cambia quando modifico la nota?',
@@ -2030,7 +2030,7 @@ export const pages: Content['pages'] = {
           },
           {
             question: 'Cosa succede ai wikilink e alle note incorporate?',
-            answer: 'Un `[[link]]` esce come il suo testo, e le immagini incorporate con `![[picture.png]]` viaggiano dentro la pagina. Una nota incorporata non viene ancora inserita nel testo, e un link a un’altra nota pubblicata non punta ancora alla sua pagina; sono previsti entrambi.',
+            answer: 'Un `[[link]]` a un’altra nota che hai pubblicato apre la pagina di quella nota, un link a una nota non pubblicata esce come il suo testo, e le immagini incorporate con `![[picture.png]]` viaggiano dentro la pagina. Una nota incorporata non viene ancora inserita nel testo; è previsto.',
           },
           {
             question: 'Quanto può essere grande una nota?',
@@ -2191,7 +2191,7 @@ export const pages: Content['pages'] = {
         heading: 'Errori, limiti e webhook',
         body: [
           'Un errore è JSON, `{ "error": "…" }`, con una frase fatta per essere letta e uno stato che significa quello che dice: 400 per una richiesta che l’endpoint non può usare, 401 per una chiave sconosciuta o revocata, 403 quando l’account ha finito lo spazio o non può ancora pubblicare, 404 per un documento che non è tuo, 410 per una sorgente che non c’è più, 413 per un documento oltre i 4 MB, 429 per troppe richieste.',
-          'Ogni chiave può fare 60 richieste al minuto; oltre, il 429 porta un’intestazione `Retry-After` che dice quanto aspettare. Un account contiene 5.000 documenti e 250 MB. Raggiungere un limite fa rifiutare la scrittura e ne spiega il motivo; non si cancella nulla di vecchio per fare spazio.',
+          'Le chiavi di un account possono fare insieme 60 richieste al minuto; oltre, il 429 porta un’intestazione `Retry-After` che dice quanto aspettare. Un account contiene 5.000 documenti e 250 MB. Raggiungere un limite fa rifiutare la scrittura e ne spiega il motivo; non si cancella nulla di vecchio per fare spazio.',
           'Un ricevitore può essere avvisato invece di interrogare. I webhook, registrati nel menu dell’account, inviano un `POST` quando un documento viene creato o condiviso con persone specifiche, firmato con HMAC-SHA256 nell’intestazione `x-transformpipe-signature`. Si gestiscono solo da una sessione autenticata, perché una chiave trapelata non possa trasformarsi in un flusso di tutti i documenti futuri.',
         ],
       },
@@ -2202,7 +2202,7 @@ export const pages: Content['pages'] = {
       items: [
         {
           question: 'L’API è gratuita?',
-          answer: 'Sì. È lo stesso account del sito, con gli stessi limiti e niente dietro un piano: 5.000 documenti, 250 MB, 60 richieste al minuto per chiave. Un account con l’indirizzo non ancora confermato tiene dieci documenti e non può pubblicare un link pubblico finché non lo conferma.',
+          answer: 'Sì. È lo stesso account del sito, con gli stessi limiti e niente dietro un piano: 5.000 documenti, 250 MB, 60 richieste al minuto fra tutte le chiavi dell’account. Un account con l’indirizzo non ancora confermato tiene dieci documenti e non può pubblicare un link pubblico finché non lo conferma.',
         },
         {
           question: 'Come converto HTML in Markdown con l’API?',

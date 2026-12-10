@@ -53,7 +53,7 @@ Elle devient un titre `# users` suivi de ce tableau :
 
 ### Comment convertir du JSON en tableau Markdown ?
 
-Un tableau d’objets dont toutes les valeurs sont des chaînes, des nombres, des booléens ou `null` devient un seul tableau Markdown. Aplatissez d’abord les enregistrements imbriqués, avec `jq` par exemple, ou acceptez des sections à la place. [JSON vers tableau Markdown](/blog/convert-json-to-markdown-table) détaille ce qui passe proprement et ce qui ne passe pas.
+Un tableau d’objets dont toutes les valeurs sont des chaînes, des nombres, des booléens ou `null` devient un seul tableau Markdown. Aplatissez d’abord les enregistrements imbriqués, avec `jq` par exemple, ou acceptez des sections à la place.
 
 ### Que devient un JSON imbriqué ?
 

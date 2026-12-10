@@ -29,7 +29,7 @@ export const faq: Content['faq'] = [
   {
     question: 'Was genau bekomme ich beim Herunterladen?',
     answer:
-      'Zuerst das, was die Umwandlung erzeugt hat: eine .html-Datei, wenn nach HTML umgewandelt wurde, eine .md-Datei, wenn nach Markdown. Der Pfeil neben der Schaltfläche hält die anderen — Markdown, HTML, reinen Text oder den Druckdialog für ein PDF. Das HTML ist eine Datei mit ihren Stilen inline: keine Skripte, keine Schriften zu holen, keine Anfragen irgendeiner Art, sodass es sich auf einem Rechner ohne Netz genauso öffnet. Auf Papier schaltet es immer auf die helle Palette, denn eine dunkle Seite im Druck ist eine Wand aus Tinte.',
+      'Zuerst das, was die Umwandlung erzeugt hat: eine .html-Datei, wenn nach HTML umgewandelt wurde, eine .md-Datei, wenn nach Markdown. Der Pfeil neben der Schaltfläche hält die anderen — Markdown, Markdown für Obsidian, HTML, reinen Text, Word, Confluence, Jira, Slack, EPUB oder den Druckdialog für ein PDF. Das HTML ist eine Datei mit ihren Stilen inline: keine Skripte und keine Schriften zu holen, sodass es sich auf einem Rechner ohne Netz genauso öffnet; nur ein per Webadresse eingebundenes Bild fragt es noch aus dem Netz ab. Auf Papier schaltet es immer auf die helle Palette, denn eine dunkle Seite im Druck ist eine Wand aus Tinte.',
   },
   {
     question: 'Kann ich ein umgewandeltes Dokument jemandem schicken?',

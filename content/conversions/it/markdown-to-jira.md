@@ -17,12 +17,12 @@ Il markup wiki di Jira somiglia a Markdown, ma si legge in un altro modo: un sol
 
 Gli elenchi annidati ripetono il segno, quindi un punto sotto una voce numerata diventa `#*`. Le righe spezzate all’interno di un paragrafo vengono riunite, così Jira non le interrompe dove le aveva mandate a capo l’editor. Un link a un titolo del documento continua a funzionare, verso un `{anchor}` scritto all’inizio di quel titolo, e le note a piè di pagina diventano numeri in apice.
 
-Parentesi quadre, parentesi graffe e barre verticali ricevono sempre l’escape con una barra rovesciata, perché ognuna apre un link, una macro o una cella. Un segno come `*` o `-` riceve l’escape solo al bordo di una parola, dove Jira lo interpreterebbe: `e-mail` resta com’è, `-flag` diventa `\-flag`. Le emoticon come `(i)` ricevono l’escape per restare testo, e il grassetto a metà parola usa la forma tra graffe, `{*}un{*}believable`. Le regole di Markdown stesso sono nella [guida ai caratteri di escape](/blog/markdown-escaping).
+Parentesi quadre, parentesi graffe e barre verticali ricevono sempre l’escape con una barra rovesciata, perché ognuna apre un link, una macro o una cella. Un segno come `*` o `-` riceve l’escape solo al bordo di una parola, dove Jira lo interpreterebbe: `e-mail` resta com’è, `-flag` diventa `\-flag`. Le emoticon come `(i)` ricevono l’escape per restare testo, e il grassetto a metà parola usa la forma tra graffe, `{*}un{*}believable`.
 
 ## Cosa si perde
 
 - **Il front matter** in cima a una nota viene rimosso, e i **wikilink** conservano solo le parole.
-- **Le immagini senza indirizzo web**, con un percorso relativo o incorporate nel file, diventano la loro descrizione in corsivo, `_\[diagram\]_`, oppure spariscono se non ne hanno una, perché Jira non può caricarle; maggiori dettagli in [immagini e link che funzionano ancora](/blog/images-and-links-that-still-work).
+- **Le immagini senza indirizzo web**, con un percorso relativo o incorporate nel file, diventano la loro descrizione in corsivo, `_\[diagram\]_`, oppure spariscono se non ne hanno una, perché Jira non può caricarle.
 - **L’HTML grezzo** conserva il testo e perde tag e commenti.
 - **Una citazione dentro un’altra** confluisce in quella esterna, perché `{quote}` non si annida.
 - **L’allineamento delle colonne** nelle tabelle.

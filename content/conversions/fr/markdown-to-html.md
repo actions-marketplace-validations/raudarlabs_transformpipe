@@ -110,7 +110,7 @@ Oui : tableaux, listes de tâches, `~~texte barré~~`, blocs de code délimités
 
 ### Mon Markdown est-il envoyé sur un serveur ?
 
-Non. Il est converti dans votre navigateur et conservé dans le stockage de ce navigateur ; il n’atteint un serveur que si vous vous connectez et cliquez sur Enregistrer. [Convertir du Markdown en HTML en ligne, sans rien installer](/blog/convert-markdown-to-html-online) montre comment le vérifier pour n’importe quel convertisseur.
+Non. Il est converti dans votre navigateur et conservé dans le stockage de ce navigateur ; il n’atteint un serveur que si vous vous connectez et cliquez sur Enregistrer.
 
 ### Puis-je utiliser mon propre CSS ?
 

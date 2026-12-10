@@ -53,7 +53,7 @@ Diventa un titolo `# users` seguito da questa tabella:
 
 ### Come si converte un JSON in una tabella Markdown?
 
-Un array di oggetti i cui valori sono tutti stringhe, numeri, booleani o `null` diventa un’unica tabella. I record annidati vanno appiattiti prima, per esempio con `jq`, oppure si accettano le sezioni al posto della tabella. [JSON in tabella Markdown](/blog/convert-json-to-markdown-table) spiega cosa converte in modo netto e cosa no.
+Un array di oggetti i cui valori sono tutti stringhe, numeri, booleani o `null` diventa un’unica tabella. I record annidati vanno appiattiti prima, per esempio con `jq`, oppure si accettano le sezioni al posto della tabella.
 
 ### Che cosa succede a un JSON annidato?
 

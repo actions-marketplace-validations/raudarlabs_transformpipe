@@ -84,6 +84,26 @@ Footnote Text   ¹ The runbook is internal.
 - The .docx is built in your browser. Nothing goes to an account unless you sign in and press Save; a saved document can be at most 4 MB.
 - Pictures at web addresses are requested by your browser, ten seconds each at most.
 
+## Pandoc's reference document, for a file that must match a template
+
+This converter takes no template. When the .docx has to arrive already in your organisation's styles, the route is [Pandoc](/blog/what-is-pandoc) with a reference document:
+
+```text
+pandoc report.md --reference-doc=house.docx -o report.docx
+```
+
+`house.docx` is an ordinary Word file. Pandoc takes its stylesheets and its document properties, which include margins, page size, header and footer, and writes your content in place of its text. The header and footer this converter leaves out come with that file.
+
+To make one, start from Pandoc's own default, which already defines every style Pandoc writes:
+
+```text
+pandoc -o custom-reference.docx --print-default-data-file reference.docx
+```
+
+Open it in Word and modify the styles, not the sample text. A house template can serve instead once the styles it lacks are added by name: `Source Code` for fenced code, `Verbatim Char` for inline code, `Block Text` for quotes, and the table style `Table`.
+
+Those names are Pandoc's. The file made here calls the same things Code, Inline Code, Quote and Table Grid; Heading 1 to 6, Footnote Text and Hyperlink are named alike in both.
+
 ## Questions
 
 ### How do I convert Markdown to Word?
@@ -96,8 +116,8 @@ Convert it here first, then bring the .docx in with Word's Insert, Object, Text 
 
 ### Is this the same as Pandoc's Markdown to Word?
 
-No. Pandoc is a program you install, and copies styles from a reference .docx. This takes no template, but its headings, text, lists, quotes, tables and footnotes carry Word's built-in style names, so applying your house template in Word restyles them all. [Markdown to Word](/blog/markdown-to-word) compares Pandoc's reference document with the other routes.
+No. Pandoc is a program you install, and copies styles from a reference .docx. This takes no template, but its headings, text, lists, quotes, tables and footnotes carry Word's built-in style names, so applying your house template in Word restyles them all.
 
 ### Should the source be Markdown or .docx?
 
-Keep the Markdown as the original when it lives in a repository or changes often; send the .docx to readers who work in Word. Their edits return only by converting the .docx back. [Markdown vs Word for documentation](/blog/markdown-vs-docx-for-documentation) works through the decision.
+Keep the Markdown as the original when it lives in a repository or changes often; send the .docx to readers who work in Word. Their edits return only by converting the .docx back.

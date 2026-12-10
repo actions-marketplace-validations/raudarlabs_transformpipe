@@ -22,6 +22,15 @@ A chapter's opening heading is dropped when it repeats the title, unless it is n
 - **Most of the metadata.** Only the title and the first author are read; the publisher, ISBN, language and date are not.
 - **Nesting in the contents.** A part with chapters under it becomes one flat list, a section per file in the spine, and a page with only its title is left out.
 
+## Where a book breaks as one document
+
+A book is many files that point at each other. Four things are at risk when they are joined into one, and this is what happens to each.
+
+- **A chapter title that is a picture.** Some books open a chapter with its title set as an image, so the chapter's own file has no heading in it. The name still arrives when the contents list the chapter, because the contents are read first and the chapter only after that. Where a book carries both a `toc.ncx` and a navigation document, the `toc.ncx` label is the one used.
+- **Links between chapters.** In the book, `ch13.xhtml#fn4` is an address in another file; in one document that file does not exist. A link is reduced to its words when it points at one of the book's own pages, and so is a bare `#anchor` link to a place on the same page.
+- **Footnotes.** An EPUB 3 book can mark a note and its marker with `epub:type`. Those marks are not read, so a marker is handled like any other link into the book.
+- **Fixed-layout books.** A fixed-layout book, such as a comic or a picture book, is one positioned page per file, with `rendition:layout` set to `pre-paginated` in the package file. That setting is not checked and the book is not refused. Words drawn into a picture are not text and cannot come across. A page that is an `<img>` arrives as a picture only within the allowance under Limits and as a path that shows nothing beyond it, and a page drawn as inline SVG is dropped.
+
 ## An example
 
 *The Lighthouse Keeper* by Mary Hale is an EPUB 3 book with an SVG cover, two chapters stored as `index_split_030.xhtml` and `index_split_002.xhtml` (read in that order) and a Notes page, plus a map, a footnote marker, a table and a link back to chapter one. It becomes this, with the base64 shortened:
@@ -79,7 +88,7 @@ To read one, use an app such as Apple Books or Calibre; [How to open an .epub fi
 
 ### Will the chapters be in the right order?
 
-Yes. The order comes from the spine, the one place an EPUB states it, and the file names are ignored. [Converting an EPUB to Markdown](/blog/convert-epub-to-markdown) explains why the names cannot be trusted.
+Yes. The order comes from the spine, the one place an EPUB states it, and the file names are ignored. The names cannot be trusted: in the example above, `index_split_030.xhtml` is read before `index_split_002.xhtml`.
 
 ### What happens to footnotes?
 

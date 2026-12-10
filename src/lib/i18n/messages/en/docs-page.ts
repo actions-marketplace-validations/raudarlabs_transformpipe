@@ -33,7 +33,7 @@ export const docsPage = {
 
   'docs.title': 'Everything TransformPipe does',
   'docs.lede':
-    'Fifteen formats in, from Word, PowerPoint and Excel to a whole Notion, Confluence or Obsidian export — a document out as HTML, Markdown, plain text or print. From this page, from a terminal, from a pull request or from an assistant. This is the whole of it; nothing here sits behind a plan.',
+    'Fifteen formats in, from Word, PowerPoint and Excel to a whole Notion, Confluence or Obsidian export — a document out as HTML, Markdown, plain text, Word, Confluence, Jira, Slack, EPUB or print. From this page, from a terminal, from a pull request or from an assistant. This is the whole of it; nothing here sits behind a plan.',
 
   /* Under every screenshot, after the caption. */
   'docs.shot.enlarge': '— click to enlarge',
@@ -44,7 +44,7 @@ export const docsPage = {
   'docs.start.signedOut':
     'Drop a file on the converter and you have the converted document and a download. Signed out, nothing is stored and no part of the file is sent anywhere — the conversion runs in this browser, on your own machine.',
   'docs.start.signedIn':
-    'Sign in with Google and the same documents follow you between devices, can be shared by link or by address, and can be reached by a script with an API key. Whatever you converted before signing in moves into the account on the way.',
+    'Sign in with Google, or with an email address and a password, and the documents you save follow you between devices, can be shared by link or by address, and can be reached by a script with an API key. Whatever you converted before signing in stays in this browser’s history until you press Save on it.',
 
   /** `{menu}` is the header's own Converter entry, in bold. */
   'docs.converting.intro':
@@ -71,7 +71,7 @@ export const docsPage = {
   'docs.converting.source.emphasis': 'to',
   /** `{html}` and `{md}` are the two extensions. */
   'docs.converting.download':
-    "The download button carries the format the conversion produced — {html} on the Markdown page, {md} on the others — and the arrow beside it holds the rest: Markdown, HTML, plain text, and printing. Print builds the exported file in a frame of its own and opens the browser's dialog, so a PDF is the document and not a screenshot of the app around it; the export flips to a light palette on paper whatever the app is set to.",
+    "The download button carries the format the conversion produced — {html} on the Markdown page, {md} on the pages that convert to Markdown, and Word, Confluence, Jira, Slack or EPUB on the pages named after them — and the arrow beside it holds the rest: Markdown, Markdown for Obsidian, HTML, plain text, Word, Confluence, Jira, Slack, EPUB, and printing. Print builds the exported file in a frame of its own and opens the browser's dialog, so a PDF is the document and not a screenshot of the app around it; the export flips to a light palette on paper whatever the app is set to.",
   'docs.converting.shot.source.alt':
     'The HTML source tab showing the standalone document',
   'docs.converting.shot.source.caption':
@@ -106,10 +106,10 @@ export const docsPage = {
    * badge — the format codes stay in the page.
    */
   'docs.history.chips':
-    "The chips filter by where a document came from: {all} to begin with, then one chip per conversion that actually has rows, and {shared} for files somebody sent you. A row's badge says the same thing — {badge} on a Word file — so a list of thirty documents still tells you which is which.",
+    "The format menu beside the search filters by where a document came from: {all} to begin with, then one entry per conversion that actually has rows, each with its count, and the {shared} button next to it for files somebody sent you. A row's badge says the same thing — {badge} on a Word file — so a list of thirty documents still tells you which is which.",
   'docs.history.chip.all': 'All formats',
   'docs.history.downloading':
-    'Downloading is a menu rather than a chip: only the Markdown is ever stored, and the HTML and the plain text are built on the spot, so one row can hand over any of the three without keeping three copies.',
+    'Downloading is a menu rather than a chip: only the Markdown is ever stored, and the HTML, the plain text, the Word file and the Confluence, Jira, Slack and EPUB versions are built on the spot, so one row can hand over any of them without keeping a copy of each.',
   'docs.history.selection':
     'Tick rows and the selection bar appears: merge them into one document, download them, or delete them. Merging keeps the order of the list. Shift ticks every row between two, as in a file browser, and Cmd or Ctrl on a row ticks just that one.',
   'docs.history.folders':
@@ -119,7 +119,7 @@ export const docsPage = {
   'docs.history.trash':
     'Deleting moves a document to {trash}, below the folders, where it waits for 14 days and does not count against your storage. The notice that says so has {undo}; in {trash} you can search, tick several, and restore them with their folder, sharing and earlier versions, or delete them for good. A document deleted by an assistant, the API or the CLI goes there too.',
   'docs.history.folders.imports':
-    'A Confluence, Notion or Obsidian export comes in as a folder of its own: every page a document, every section a folder, the export’s order kept, and links between pages pointing at the saved pages.',
+    'A Confluence, Notion or Obsidian export comes in as a folder of its own: every page a document, every section a folder, the export’s order kept. In a Confluence export, links between pages point at the saved pages; in a Notion or Obsidian one they keep their words.',
   'docs.history.shot.selection.alt':
     'Two rows selected, with the bulk action bar',
   'docs.history.shot.selection.caption': 'Bulk merge, download and delete.',
@@ -144,7 +144,7 @@ export const docsPage = {
   'docs.sharing.shot.password.caption':
     'What the reader sees first.',
   'docs.sharing.views':
-    'The dialog says how many times the link has been opened, and the {views} tab beside Check lists every open, newest first, with whether it was the shared page or the app. It counts opens, not people, yours among them, and a link anyone can open records nothing about who opened it. For a share with specific people it also says which of them it was — each address with its opens, or that it has not opened it yet — and the page they read tells them the owner can see this.',
+    'The dialog says how many times the link has been opened, and the {views} tab beside Check lists the latest 200 opens, newest first, with whether it was the shared page or the app. It counts opens, not people, yours among them, and a link anyone can open records nothing about who opened it. For a share with specific people it also says which of them it was — each address with its opens, or that it has not opened it yet — and the page they read tells them the owner can see this.',
   'docs.sharing.shot.views.alt':
     'The Views tab listing which of two named people opened a document, and when',
   'docs.sharing.shot.views.caption':
@@ -187,7 +187,7 @@ export const docsPage = {
    * explanations beside them. The placeholders are query parameters and JSON shapes.
    */
   'docs.api.post':
-    'Markdown as the body ({name}) or JSON {json}. {share} publishes it in the same call. {kindHtml}, {kindCsv}, {kindJson} or {word} converts the body first, so a page, a spreadsheet, an API response or a {docx} can be posted as it is. Every conversion has a kind of its own — fifteen of them, named after the page each belongs to — and a file that is bytes rather than text is posted as the body.',
+    'Markdown as the body ({name}) or JSON {json}. {share} publishes it in the same call. {kindHtml}, {kindCsv}, {kindJson} or {word} converts the body first, so a page, a spreadsheet, an API response or a {docx} can be posted as it is. Every conversion has a kind of its own — twenty of them, named after the page each belongs to — and a file that is bytes rather than text is posted as the body.',
   'docs.api.list':
     'The newest 5000, with sizes, stats, share state and the folder each is in. ?folder=<id> narrows it to a folder and every folder under it; ?folder=none to the documents filed nowhere.',
   'docs.api.one': 'Metadata and the Markdown source.',
@@ -250,7 +250,7 @@ export const docsPage = {
   'docs.assistant.auth':
     'There is no key to paste. The first call comes back unauthorised, your assistant follows that to a page here, and you sign in with the same account you already use and approve a named client — which is why the page tells you which address it is about to act as. What it gets is a token of ours, good for your documents and nothing else: not your account, not your sign-in, and not your API keys. Disconnect it from the account menu, under MCP connector, and it stops working on the next call.',
   'docs.assistant.tools':
-    'The tools are the same code as the API above, called in process, so a conversation and a script get the same answer. Six cases take an explicit `confirm: true`, because they disclose, change what others read, or destroy: saving or sharing a document as a public link or with named people, sharing a folder the same way, filing a document or moving a folder into a folder that is shared, updating one that is already shared, deleting a document, which removes exactly one for good, and deleting a folder, which keeps what it held unless told to delete that too. Without it the call is refused and nothing changes.',
+    'The tools are the same code as the API above, called in process, so a conversation and a script get the same answer. Six cases take an explicit `confirm: true`, because they disclose, change what others read, or destroy: saving or sharing a document as a public link or with named people, sharing a folder the same way, filing a document or moving a folder into a folder that is shared, updating one that is already shared, deleting a document, which moves exactly one to the Trash for 14 days, and deleting a folder, which keeps what it held unless told to send that to the Trash too. Without it the call is refused and nothing changes.',
   'docs.assistant.cards':
     'An assistant that draws them gets cards rather than paragraphs. A saved or opened document arrives as a card with its counts, its first lines and a button that opens it here; asking what is on the account draws a list whose rows open a document. The folders and the account\'s usage draw as one card — storage and documents against their limits, then the folder tree, each folder opening here; making, renaming, moving, sharing or deleting a folder, or filing documents in one, draws that folder with what it holds and who can read it; a summary or a conversion draws as a document card, and a question about TransformPipe shows the sections of the documentation the answer came from, each a button to its place on this page. A share shows who can open the document and how often it has been opened, with a button for the shared link; an update shows the lines it changed; the history is a timeline in which each earlier text opens with a button; and a call refused for want of a confirmation comes back as a card with a button that confirms it. The text answer is unchanged underneath, so a client that draws nothing loses nothing.',
 
@@ -258,7 +258,7 @@ export const docsPage = {
   'docs.embed.intro':
     'One iframe. No script to load, nothing to install, and no account: the embed is deliberately anonymous, because a page on another domain that could reach somebody’s documents would be a worse trade than the convenience is worth.',
   'docs.embed.params':
-    '{conversion} picks which of the five, {theme} lets the host choose the palette rather than following the visitor’s operating system, and a locale prefix works as everywhere else — {locale}.',
+    '{conversion} picks which of the twenty conversions, {theme} lets the host choose the palette rather than following the visitor’s operating system, and a locale prefix works as everywhere else — {locale}.',
   'docs.embed.messages':
     'The result leaves by {post}: {ready} on load, then {converted} with the name, the Markdown, the HTML and the counts, or {error}. Every message carries {source}, because a page listening on {window} hears from every frame it has and from its own scripts — and check {origin} against this site, which is the half nobody else can do for you.',
   'docs.embed.frames':

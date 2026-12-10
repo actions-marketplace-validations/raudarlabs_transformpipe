@@ -96,7 +96,7 @@ Oui, si vous voulez les pages situées sous celle que vous exportez : seul ce qu
 
 ### Les liens entre pages fonctionnent-ils encore ?
 
-Non : leurs mots restent, leurs adresses disparaissent. Pour obtenir des fichiers séparés qui se renvoient encore les uns aux autres, [Convertir un export Notion](/blog/convert-notion-export-to-markdown) décrit la réécriture nécessaire.
+Non : leurs mots restent, leurs adresses disparaissent.
 
 ### Est-ce la même chose que notion-to-md ?
 

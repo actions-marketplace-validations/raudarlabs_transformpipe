@@ -88,7 +88,7 @@ Pas avec ce convertisseur. Chaque note devient une section d’un seul document,
 
 ### Que deviennent les images et les pièces jointes ?
 
-Les images sont intégrées sous forme d’URI data : le document n’a besoin d’aucun dossier à côté de lui. Toute autre pièce jointe se réduit à son nom en italique. [Où passent les images quand vous exportez un document](/blog/pictures-in-a-document-export) explique ce que coûte l’intégration.
+Les images sont intégrées sous forme d’URI data : le document n’a besoin d’aucun dossier à côté de lui. Toute autre pièce jointe se réduit à son nom en italique.
 
 ### Et le texte chiffré ?
 

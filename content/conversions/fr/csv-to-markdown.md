@@ -56,11 +56,11 @@ Enregistré sous `orders.csv`, il devient un titre `# orders` suivi de ce tablea
 
 ### Comment convertir un CSV en tableau Markdown ?
 
-Déposez le fichier ou collez son texte : des cellules copiées depuis un tableur arrivent séparées par des tabulations, et ces tabulations sont reconnues. Le bouton principal télécharge un fichier `.md`, et le menu situé à côté propose HTML, Word et texte brut. [Convertir un CSV en tableau Markdown sans casser les données](/blog/convert-csv-to-markdown-table) passe en revue les fichiers qui posent le plus souvent problème.
+Déposez le fichier ou collez son texte : des cellules copiées depuis un tableur arrivent séparées par des tabulations, et ces tabulations sont reconnues. Le bouton principal télécharge un fichier `.md`, et le menu situé à côté propose HTML, Word et texte brut.
 
 ### À quoi ressemble un tableau Markdown ?
 
-Une ligne d’en-tête, une ligne de séparation faite de tirets, puis une ligne par enregistrement, avec des barres verticales entre les cellules. Les tableaux viennent de GitHub Flavored Markdown et non du cœur de CommonMark : un moteur de rendu strictement conforme à CommonMark affiche donc les barres comme du texte. [Des tableaux Markdown qui survivent à la conversion](/blog/markdown-tables-that-survive-conversion) recense toutes les façons d’en casser un.
+Une ligne d’en-tête, une ligne de séparation faite de tirets, puis une ligne par enregistrement, avec des barres verticales entre les cellules. Les tableaux viennent de GitHub Flavored Markdown et non du cœur de CommonMark : un moteur de rendu strictement conforme à CommonMark affiche donc les barres comme du texte.
 
 ### Les points-virgules, les tabulations et les virgules entre guillemets sont-ils gérés ?
 

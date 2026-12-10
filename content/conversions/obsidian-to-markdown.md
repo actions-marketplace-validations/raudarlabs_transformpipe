@@ -6,8 +6,8 @@ Zip the vault folder, or a vault-export plugin's output, and upload it. Every no
 | --- | --- |
 | `Projects/Website.md` | A note "Website" in a Projects folder |
 | Properties, the `---` block on top | Removed |
-| `[[Pricing]]`, `[[Pricing#Plans]]` | `Pricing` |
-| `[[Pricing\|the plan list]]` | `the plan list` |
+| `[[Pricing]]`, `[[Pricing#Plans]]`, `[[Pricing#^a1b2c3]]` | `Pricing` |
+| `[[Pricing\|the plan list]]`, `[[Pricing#Plans\|the plan list]]` | `the plan list` |
 | `![[sketch.png]]` | Embedded, found by name anywhere in the .zip |
 | `![[brief.pdf]]` | `*brief.pdf*` |
 
@@ -19,7 +19,7 @@ By default the vault becomes **A folder of pages** in its own folders, and a fol
 
 ## What is left behind
 
-- **Where wikilinks point.** Without a vault, only the words stay. A same-note link, `[[#Tasks]]`, is left as written.
+- **Where wikilinks point.** Without a vault, only the words stay. Nothing is looked up: a link to an alias, or to a note that is not in the .zip, becomes its words like any other, and a folder written in the link, `[[Archive/Pricing]]`, stays in them. A same-note link, `[[#Tasks]]`, is left as written.
 - **Embedded notes.** `![[Pricing]]` gives the name, not the text of Pricing.
 - **Other attachments.** An embedded PDF, MP3, WAV, MP4 or MOV becomes its file name in italics.
 - **Embeds with a folder in them.** Only a bare file name is looked up, so `![[assets/plan.png]]` becomes `*assets/plan.png*` even when the file is in the .zip.
@@ -28,6 +28,22 @@ By default the vault becomes **A folder of pages** in its own folders, and a fol
 - **Canvases, settings and plugin data.** Only notes and pictures are read.
 
 Block ids such as `^a1b2c3` and `%%comments%%` stay in the text, visible.
+
+## The four things Obsidian adds to Markdown
+
+A vault is already Markdown. What Obsidian adds to it is wikilinks, embeds, block references and callouts. CommonMark has no rule for any of them, so a parser that knows only CommonMark shows each as the characters it was typed with. Wikilinks and embeds are rewritten here; block ids and callouts are left as written.
+
+- **Wikilinks** become their words: the text after the bar, or else whatever stands before the `#`.
+- **Embeds** become the picture, a file name in italics or a note's name, as in the table above.
+- **Block references.** `[[Pricing#^a1b2c3]]` becomes `Pricing`. The `^a1b2c3` that marked the paragraph stays at the end of it, with nothing pointing at it any more.
+- **Callouts** keep their `> [!warning]` line. A renderer that does not know callouts shows a quote that opens with the text `[!warning]`.
+
+## Two files with the same name
+
+Obsidian finds a link's target by name, wherever the file sits in the vault, so two files with one name in different folders make a bare link ambiguous.
+
+- **Two notes.** Both come across, each in the folder it sat in, and a link to either becomes the same words. No link is resolved, so none can land on the wrong note. As **One document**, they are two headings with the same title, in the order of their paths.
+- **Two pictures.** `![[sketch.png]]` takes the `sketch.png` in the note's own folder if there is one, otherwise the first file of that name in the .zip, which may not be the one you meant.
 
 ## An example
 
@@ -84,7 +100,7 @@ A link to a note becomes its words: the text after the bar if there is one, othe
 
 ### Are my pictures kept?
 
-Yes, when the file is in the .zip, fits the allowance and, if embedded, has no space in its name. An embed is found by name, a Markdown image by its path, then by name. [Converting an Obsidian vault](/blog/convert-obsidian-vault-to-markdown) covers the rest of Obsidian's syntax.
+Yes, when the file is in the .zip, fits the allowance and, if embedded, has no space in its name. An embed is found by name, a Markdown image by its path, then by name.
 
 ### Does it keep properties and tags?
 

@@ -67,6 +67,16 @@ Pictures are carried inside the Markdown, up to about 750 KB each and 1.5 MB for
 
 Hidden slides are converted too. Signed in, a document you save can hold up to 4 MB of Markdown, pictures included.
 
+## Where the order, the notes and the chart numbers are stored
+
+A `.pptx` is a zip of XML parts. Where three things sit in it explains what a conversion keeps.
+
+The slide order is not the order of the file names. `slide1.xml` is not necessarily the first slide: the number is given when a slide is created, and moving the slide in the editor does not change it. The order the deck plays in is the list `<p:sldIdLst>` in `ppt/presentation.xml`, and that list is what this page follows. A tool that sorts by file name returns a reordered deck, which is hard to spot because every slide still looks right. Only a deck with no such list is read here in file-number order.
+
+The notes are not in the slide's part. Each notes page is a document of its own under `ppt/notesSlides/`, joined to its slide through that slide's relationship file, `ppt/slides/_rels/slide1.xml.rels`. A tool that reads `ppt/slides/` and nothing else never opens them. This page follows the relationship for every slide, which is how the notes land under the slide they belong to.
+
+A chart's numbers are in the file even though the chart is not read. They sit in a small `.xlsx` workbook under `ppt/embeddings/`. Rename a copy of the deck to `.zip`, take the workbook out, and [Excel to Markdown](/excel-to-markdown) turns it into a table.
+
 ## Questions
 
 ### How do I convert PowerPoint to Markdown?
@@ -83,7 +93,7 @@ No. A `.ppt` is the binary format from before 2007, and this page reads only the
 
 ### Can it convert Markdown to PowerPoint?
 
-No. Nothing here writes a `.pptx`: a document downloads as Markdown, HTML, plain text, Word, EPUB or the Confluence, Jira and Slack formats. The routes compared in [converting PowerPoint to Markdown](/blog/convert-powerpoint-to-markdown) all start from a deck.
+No. Nothing here writes a `.pptx`: a document downloads as Markdown, HTML, plain text, Word, EPUB or the Confluence, Jira and Slack formats.
 
 ### Is the presentation uploaded?
 

@@ -82,7 +82,7 @@ No. Non sa distinguere un titolo da una frase breve, né un punto elenco da un s
 
 ### Perché ci sono barre rovesciate dappertutto?
 
-Sono caratteri di escape, che in visualizzazione non si vedono: `\*` appare come un asterisco, e una barra rovesciata a fine riga come un a capo. [I caratteri di escape in Markdown](/blog/markdown-escaping) spiega che cosa protegge ciascuno; [A capo e liste in Markdown](/blog/markdown-line-breaks-and-lists) spiega l’a capo.
+Sono caratteri di escape, che in visualizzazione non si vedono: `\*` appare come un asterisco, e una barra rovesciata a fine riga come un a capo. [A capo e liste in Markdown](/blog/markdown-line-breaks-and-lists) spiega l’a capo.
 
 ### Si può convertire testo in Markdown da uno script?
 

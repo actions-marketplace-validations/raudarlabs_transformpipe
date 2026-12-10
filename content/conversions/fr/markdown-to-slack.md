@@ -29,7 +29,7 @@ Un tableau est complété dans chaque colonne jusqu’à la cellule la plus larg
 - **Les liens vers les titres du document** gardent leurs mots et perdent l’adresse, puisqu’un message n’a pas de titres vers lesquels sauter.
 - **Le langage d’un bloc de code**, que les blocs de code de Slack ne prévoient pas.
 - **Les indices et les exposants** : `H~2~O` arrive sous la forme H2O.
-- **Les images sans adresse web** deviennent `_[description]_`, ou `_[picture]_` sans description ; voir [des images et des liens qui fonctionnent encore](/blog/images-and-links-that-still-work).
+- **Les images sans adresse web** deviennent `_[description]_`, ou `_[picture]_` sans description.
 - **Le front matter** est supprimé, les **wikiliens** gardent leurs mots, et **le HTML brut** ne garde que son texte.
 - **Les diagrammes et les formules** arrivent sous forme de source, en police de code.
 

@@ -110,7 +110,7 @@ Sí: las tablas, las listas de tareas, el `~~tachado~~`, los bloques de código 
 
 ### ¿Se sube mi Markdown a algún servidor?
 
-No. Se convierte en el navegador y se guarda en el almacenamiento de ese navegador; solo llega a un servidor si inicia sesión y pulsa Guardar. [Cómo convertir Markdown a HTML online, sin instalar nada](/blog/convert-markdown-to-html-online) explica cómo comprobarlo con cualquier conversor.
+No. Se convierte en el navegador y se guarda en el almacenamiento de ese navegador; solo llega a un servidor si inicia sesión y pulsa Guardar.
 
 ### ¿Puedo usar mi propio CSS?
 
