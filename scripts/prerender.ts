@@ -1071,7 +1071,12 @@ for (const locale of LOCALES) {
         {
           ...ORGANIZATION_REF,
           logo: `${SITE}/icon-512.png`,
-          parentOrganization: { '@type': 'Organization', name: 'Raudar Labs' },
+          /* The same person founded both, on the owner's word of 10 December 2026. */
+          parentOrganization: {
+            '@type': 'Organization',
+            name: 'Raudar Labs',
+            founder: { '@id': `${SITE}${AUTHOR.path}#${AUTHOR.anchor}` },
+          },
           founder: authorJsonLd(SITE, CATALOGUES[locale].ui['author.role']),
           sameAs: [
             REPO_URL,

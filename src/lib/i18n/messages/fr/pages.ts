@@ -59,7 +59,7 @@ export const pages: Content['pages'] = {
         body: [
           'La plupart des convertisseurs sont un serveur : vous téléversez, il travaille, vous téléchargez, et une copie de votre document existe sur une machine que vous ne contrôlez pas aussi longtemps que leur politique le dit. C\'est le bon marché pour certains documents et le mauvais pour d\'autres, et l\'important est que ce soit une décision et non un réglage par défaut.',
           'La plupart des convertisseurs lisent aussi le texte et s\'arrêtent là. Un .pptx est un zip de parties XML, et les notes du présentateur — souvent la prose la plus utile d\'une présentation — sont dans une autre partie que les diapositives. Un EPUB garde son ordre de lecture dans un spine qui n\'a rien à voir avec les noms de fichiers. Un export Evernote adresse ses images par une somme de contrôle de leurs propres octets. Lire le conteneur plutôt que le texte, c\'est l\'essentiel de ce qui sépare une conversion utilisable d\'une conversion à réparer.',
-          'Et ce qu\'il ne fait pas mérite d\'être dit aussi : il ne lit ni les PDF, ni le LaTeX, ni les formats Office d\'avant 2007, il ne convertira pas cinq cents fichiers pendant que vous faites le thé, et un document enregistré s\'arrête à quatre mégaoctets. Pour cela, Pandoc et les services hébergés sont le meilleur outil, et le comparatif de dix convertisseurs sur le blog dit lequel pour quel travail.',
+          'Et ce qu\'il ne fait pas mérite d\'être dit aussi : il ne lit ni les PDF, ni le LaTeX, ni les formats Office d\'avant 2007, il ne convertira pas cinq cents fichiers pendant que vous faites le thé, et un document enregistré s\'arrête à quatre mégaoctets. Pour cela, Pandoc et les services hébergés sont le meilleur outil, et les articles du blog sur Pandoc et sur les alternatives à MarkItDown disent lequel pour quel travail.',
         ],
       },
       {
@@ -71,7 +71,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Qui le construit',
         body: [
-          'TransformPipe est construit par Raudar Labs. Le code source est public et sous licence MIT : la conversion à laquelle vous vous fiez est une conversion que vous pouvez lire.',
+          'TransformPipe est construit par Raudar Labs, fondé par Viktor Horlenko. Le code source est public et sous licence MIT : la conversion à laquelle vous vous fiez est une conversion que vous pouvez lire.',
         ],
       },
     ],

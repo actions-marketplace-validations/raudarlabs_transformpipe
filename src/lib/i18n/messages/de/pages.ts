@@ -67,7 +67,7 @@ export const pages: Content['pages'] = {
         body: [
           'Die meisten Konverter sind ein Server: Sie laden hoch, er arbeitet, Sie laden herunter — und eine Kopie Ihres Dokuments liegt so lange auf einem fremden Rechner, wie deren Richtlinie es sagt. Für manche Dokumente ist das der richtige Handel und für andere der falsche, und der Punkt ist, dass es eine Entscheidung sein sollte und keine Voreinstellung.',
           'Die meisten Konverter lesen außerdem den Text und hören dann auf. Eine .pptx ist ein ZIP aus XML-Teilen, und die Sprechernotizen — meist die nützlichste Prosa einer Präsentation — liegen in einem anderen Teil als die Folien. Ein EPUB hält seine Lesereihenfolge in einem Spine, der mit den Dateinamen nichts zu tun hat. Ein Evernote-Export adressiert seine Bilder über eine Prüfsumme ihrer eigenen Bytes. Den Container zu lesen statt den Text ist das meiste dessen, was eine brauchbare Umwandlung von einer zu reparierenden trennt.',
-          'Und was es nicht tut, gehört ebenso gesagt: Es liest keine PDFs, kein LaTeX und keine Office-Formate von vor 2007, es wandelt nicht fünfhundert Dateien um, während Sie Tee kochen, und ein einzelnes gespeichertes Dokument endet bei vier Megabyte. Dafür sind Pandoc und die gehosteten Dienste das bessere Werkzeug, und der Vergleich von zehn Konvertern im Blog sagt, welches wofür.',
+          'Und was es nicht tut, gehört ebenso gesagt: Es liest keine PDFs, kein LaTeX und keine Office-Formate von vor 2007, es wandelt nicht fünfhundert Dateien um, während Sie Tee kochen, und ein einzelnes gespeichertes Dokument endet bei vier Megabyte. Dafür sind Pandoc und die gehosteten Dienste das bessere Werkzeug, und die Artikel im Blog über Pandoc und über die Alternativen zu MarkItDown sagen, welches wofür.',
         ],
       },
       {
@@ -79,7 +79,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Wer es baut',
         body: [
-          'TransformPipe wird von Raudar Labs gebaut. Der Quelltext ist öffentlich und MIT-lizenziert, die Umwandlung, der Sie vertrauen, ist also eine, die Sie lesen können.',
+          'TransformPipe wird von Raudar Labs gebaut, gegründet von Viktor Horlenko. Der Quelltext ist öffentlich und MIT-lizenziert, die Umwandlung, der Sie vertrauen, ist also eine, die Sie lesen können.',
         ],
       },
     ],

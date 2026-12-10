@@ -63,7 +63,7 @@ export const pages: Content['pages'] = {
         body: [
           'Casi todos los conversores son un servidor: subes, trabaja, descargas, y una copia de tu documento existe en una máquina que no controlas durante el tiempo que diga su política. Para algunos documentos es el trato correcto y para otros el equivocado, y la cuestión es que debería ser una decisión y no un valor por omisión.',
           'Casi todos los conversores, además, leen el texto y paran. Un .pptx es un zip de partes XML, y las notas del orador — normalmente la prosa más útil de una presentación — están en una parte distinta de las diapositivas. Un EPUB guarda su orden de lectura en un spine que no tiene nada que ver con los nombres de archivo. Una exportación de Evernote direcciona sus imágenes por una suma de verificación de sus propios bytes. Leer el contenedor en vez del texto es casi todo lo que separa una conversión que puedes usar de una que tienes que reparar.',
-          'Y lo que no hace también merece decirse: no lee PDF, ni LaTeX, ni los formatos de Office anteriores a 2007, no convertirá quinientos archivos mientras te haces un té, y un documento guardado se detiene en cuatro megabytes. Para eso, Pandoc y los servicios alojados son la mejor herramienta, y la comparativa de diez conversores del blog dice cuál para qué trabajo.',
+          'Y lo que no hace también merece decirse: no lee PDF, ni LaTeX, ni los formatos de Office anteriores a 2007, no convertirá quinientos archivos mientras te haces un té, y un documento guardado se detiene en cuatro megabytes. Para eso, Pandoc y los servicios alojados son la mejor herramienta, y los artículos del blog sobre Pandoc y sobre las alternativas a MarkItDown dicen cuál para qué trabajo.',
         ],
       },
       {
@@ -75,7 +75,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Quién lo construye',
         body: [
-          'TransformPipe lo construye Raudar Labs. El código es público y tiene licencia MIT, lo que significa que la conversión en la que confías es una que puedes leer.',
+          'TransformPipe lo construye Raudar Labs, fundado por Viktor Horlenko. El código es público y tiene licencia MIT, lo que significa que la conversión en la que confías es una que puedes leer.',
         ],
       },
     ],

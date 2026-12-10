@@ -65,7 +65,7 @@ export const pages: Content['pages'] = {
         body: [
           'Most converters are a server: you upload, it works, you download, and a copy of your document exists on a machine you do not control for as long as their policy says. That is the right trade for some documents and the wrong one for others, and the point is that it should be a decision rather than a default.',
           'Most converters also read the text and stop. A .pptx is a zip of XML parts, and the speaker notes — usually the most useful prose in a deck — are in a different part from the slides. An EPUB keeps its reading order in a spine that has nothing to do with the filenames. An Evernote export addresses its pictures by a checksum of their own bytes. Reading the container rather than the text is most of what separates a conversion you can use from one you have to repair.',
-          'And what it does not do is worth saying too: it does not read PDFs, LaTeX or the pre-2007 Office formats, it will not convert five hundred files while you make tea, and a single saved document stops at four megabytes. For those, Pandoc and the hosted services are the better tool, and the comparison of ten converters on the blog says which one for which job.',
+          'And what it does not do is worth saying too: it does not read PDFs, LaTeX or the pre-2007 Office formats, it will not convert five hundred files while you make tea, and a single saved document stops at four megabytes. For those, Pandoc and the hosted services are the better tool, and the articles on the blog about Pandoc and about the alternatives to MarkItDown say which one for which job.',
         ],
       },
       {
@@ -77,7 +77,7 @@ export const pages: Content['pages'] = {
       {
         heading: 'Who builds it',
         body: [
-          'TransformPipe is built by Raudar Labs. The source is public and MIT licensed, which means the conversion you are trusting is one you can read.',
+          'TransformPipe is built by Raudar Labs, which Viktor Horlenko founded. The source is public and MIT licensed, which means the conversion you are trusting is one you can read.',
         ],
       },
     ],

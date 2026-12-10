@@ -8,7 +8,8 @@
  *
  * Only what does not change with the reader's language lives here. The role and the two sentences
  * about him are words, and words are in the catalogue (`author.role`, `author.bio`). That he
- * founded the product and writes the articles is the owner's own statement of 10 December 2026.
+ * founded the product and Raudar Labs, and writes the articles, is the owner's own statement of
+ * 10 December 2026.
  */
 export const AUTHOR = {
   name: 'Viktor Horlenko',
