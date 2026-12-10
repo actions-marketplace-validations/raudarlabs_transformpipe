@@ -101,55 +101,67 @@ with English as the fallback where nobody has written one.
   entry breaks 147 pages, not one.
 - A tagged release also wants the tag pushed and a GitHub release created with the same words.
 
-## A new article ships in all five languages
+## An article is written in English, and it has been run
 
-Decided 2026-09-14, and it applies to articles written from that date on, not to the backlog.
+Decided by the owner on 8 December 2026 and shipped on 10 December, with the reset of the blog.
+Seventy articles and 280 translations had gone out within two weeks of the site's launch, to one
+template, with no conversion actually run for any of them and with dates earlier than the site. On
+28 October Google stopped showing the site (`content/gsc/2026-11-12.md`,
+`content/gsc/2026-12-07.md`). Fourteen articles were kept to be rewritten; the other fifty-six and
+every translation were removed, and `content/blog-disposition.json` records where each address went.
 
-A new blog article is not finished in English. It is finished when `content/blog/<slug>.md` exists
-alongside `content/blog/de/`, `fr/`, `es/` and `it/` versions of the same slug — same commit, same
-day. The reason is the one the backlog demonstrates: 56 articles went out in English, German
-followed a language at a time, and the other three never started, because "translate it later" is a
-decision nobody ever makes on purpose.
+The rule of 14 September, that an article ships in five languages on the same day, is withdrawn.
 
-The backlog stays as it is. It is translated when somebody chooses to, in whatever order they
-choose; the rule is about not growing it.
+### Before an article is published
 
-### Which article pages are offered to search
+1. **It answers a search of its own.** No other page on the site already answers it. No round-up of
+   editors, and no "best" or "alternatives" list of tools nobody here ran.
+2. **It has a real run behind it.** The front matter carries `tested: <date>, <tools and versions>`,
+   and the article shows the input, the command and the output that actually came back. A citation
+   of somebody's documentation is a source, not a test.
+3. **Its date is true.** `date` is the day it was first committed, never earlier. `updated` changes
+   only when the text was substantially rewritten.
+4. **It has no template.** `npm run blog:check` refuses the headings TL;DR, FAQ, Conclusion, "How
+   to choose" and "Quick comparison", and the Pros / Cons / Price card. There is no minimum length
+   and no fixed set of sections.
+5. **The owner has read every word.** The byline is a person. In a comparison, this site's own tool
+   is named as such and is not first by default.
+6. **Facts about the product come from one place:** `shared/limits.ts`, `shared/conversions.ts`,
+   `src/lib/mcp-facts.ts`. A changelog entry that changes behaviour goes out with a search of the
+   content for the old statement.
 
-Not all of them, since 4 November 2026. On that day Google had dropped most of the blog from its
-index (`content/gsc/2026-11-04.md`): 350 articles in five languages, published within weeks on a
-two-month-old site with few links pointing at it. `articleIndexedIn()` in `src/lib/article-index.ts`
-decides, and the prerenderer, the sitemap and the `hreflang` sets follow it.
+### How fast
 
-- **An English article is indexed unless `QUIET_ARTICLES` names it.** The set holds those that had
-  fewer than 20 impressions and no click in the three months before the decision.
-- **A translation is indexed only when `INDEXED_TRANSLATIONS` names it.** The set holds those that
-  had 10 impressions or a click of their own in the same months: 57 of 280.
-- A page that is out stays readable and linked. It serves `noindex, follow`, and it is left out of
-  the sitemap and out of every `hreflang` set.
+- At most two new indexable pages a week and five in a deploy. A new kind of page starts with three.
+- The number of indexable addresses grows only while at least 60% of those submitted are indexed.
+- The indexing sets below change at most once a quarter, and only from a snapshot in `content/gsc/`.
 
-The rule for writing in five languages is unchanged. A reader in German still gets the German
-article; the switch is about what is offered to search, not about what is written.
+### Which pages are offered to search
 
-Two cases follow from the rule:
-
-- **A new English article** is indexed by default, which is how it gets its chance.
-- **A new translation** is not indexed. It goes into `INDEXED_TRANSLATIONS` on purpose, when its
-  English page earns clicks and Search Console shows queries in that language.
-
-A page that is out comes back by being made better (merged with its competitor, given sources,
-rewritten) and then moved out of `QUIET_ARTICLES` or into `INDEXED_TRANSLATIONS`. It does not come
-back because time has passed: a noindexed page earns no impressions, so waiting proves nothing. The
-monthly snapshot in `content/gsc/` is where the evidence comes from.
+- **English only.** `SEARCH_LOCALES` in `src/lib/search-locales.ts` decides, and the prerenderer,
+  the sitemap and the `hreflang` sets follow it. A page in German, French, Spanish or Italian is
+  still written, linked and readable; it serves `noindex, follow` and is in no sitemap. A language
+  comes back by being added to that list, when English pages are indexed again and Search Console
+  shows queries in that language.
+- **An English article is indexed unless `QUIET_ARTICLES` names it** (`src/lib/article-index.ts`).
+  The set is empty after the reset.
+- **A translation of an article** is written only after its English page earns clicks and Search
+  Console shows queries in that language. It starts out of the index and enters
+  `INDEXED_TRANSLATIONS` on evidence.
+- **An article is removed, not hidden,** when it fails the six points above and is not going to be
+  rewritten. Its address gets a 301 to the page that now answers it, once the part worth keeping is
+  on that page, or a 404. `scripts/redirects.mjs` writes the redirects from the disposition file and
+  `tests/redirects.test.ts` holds the two together. There was one removal, on 10 December 2026, and
+  a second wave is not planned.
 
 ### What a translation is here
 
-Not a literal one. `content/blog/de/markdown-escaping.md` beside its English original is the
-worked example: formal register, prose rewritten rather than transposed, and `keywords` written
-around the phrase a reader of that language actually types rather than the English keywords
-translated word for word. What does not change: `date`, every link target, every code block, every
-table's structure, and every `(checked on <site>, <date>)` citation, which keeps the date it was
-actually checked on.
+Not a literal one. `content/blog/de/markdown-escaping.md` beside its English original is the worked
+example (both are in the tag `blog-archive-2026-12` now): formal register, prose rewritten rather
+than transposed, and `keywords` written around the phrase a reader of that language actually types
+rather than the English keywords translated word for word. What does not change: `date`, every link
+target, every code block, every table's structure, and every `(checked on <site>, <date>)` citation,
+which keeps the date it was actually checked on.
 
 The `tag` is translated, and these are the words in use — the first four are established by the
 existing German articles, the rest follow the same logic:
@@ -164,14 +176,15 @@ existing German articles, the rest follow the same logic:
 | Workflow | Workflow | Workflow | Workflow | Workflow |
 | Code | Code | Code | Código | Codice |
 
-### After the articles
+It applies to the conversion guides and the product pages now, and to articles again when there
+are some.
 
-- `npm run og` draws the covers, including one per language — an article without them fails
-  `npm run blog:check`. It redraws every existing cover too, so commit only the new files.
-- `npm run check-types && npm run build`. The checker enforces the rest: a translation at least
-  two thirds the English length, a description of 100-165 characters, no `# ` H1 in the body, no
-  dead internal links, at most four mentions of the product's own name, and no orphan — something
-  has to link to the new article or nobody reaches it.
+### After an article
+
+- `npm run og` draws the covers; an article without them fails `npm run blog:check`.
+- `npm run check-types && npm run build`. The checker enforces the rest: a description of 100-165
+  characters, no `# ` H1 in the body, no dead internal links, at most four mentions of the product's
+  own name, no orphan, no template, and no date before the blog existed.
 
 ## The roadmap is a file, and it is ticked in the same commit
 

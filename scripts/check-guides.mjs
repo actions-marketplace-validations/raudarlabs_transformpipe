@@ -10,7 +10,7 @@
  * - each translation at least half the English length
  * - at most 3 links, every one to a page that exists, and the product named at most twice
  *
- * Until 16 December 2026 every guide also had the same five headings in the same order and 400 to
+ * Until 10 December 2026 every guide also had the same five headings in the same order and 400 to
  * 800 words. A hundred guides went out to that skeleton in one commit, which is the shape the
  * blog was removed for. A guide now has the sections its format needs: when the useful part of a
  * removed article moved here, it came as a section of its own, in English first.

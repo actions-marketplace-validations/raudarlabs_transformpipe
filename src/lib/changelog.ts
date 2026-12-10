@@ -190,7 +190,7 @@ export const DETAIL_LIMIT = 3000;
 
 const ENTRIES: ChangelogEntry[] = [
   {
-    date: '2026-12-16',
+    date: '2026-12-10',
     title: 'A smaller blog: fourteen articles, in English',
     body:
       'The blog is fourteen articles now, in English. Fifty-six articles and every translated one were '
@@ -201,7 +201,7 @@ const ENTRIES: ChangelogEntry[] = [
       + 'is still in five languages.',
   },
   {
-    date: '2026-12-16',
+    date: '2026-12-10',
     title: 'The manual says what the product does today',
     body:
       'The documentation and the product pages were read against the code, and sixty-one passages that '

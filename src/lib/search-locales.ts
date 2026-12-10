@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, type Locale } from './i18n/locales';
 /*
  * Which languages are offered to search.
  *
- * English only, since 16 December 2026. On 28 October Google stopped showing the site, and by
+ * English only, since 10 December 2026. On 28 October Google stopped showing the site, and by
  * 4 December it had refused every one of the 98 addresses it crawled again, the home page aside
  * (content/gsc/2026-12-07.md). 273 of the 384 addresses in the sitemap were translations, and at
  * their best, over seven weeks, the translated conversion and how-to pages together earned

@@ -51,7 +51,7 @@ const OPTIONAL_KEYS = ['updated', 'tested'];
 /*
  * The day the blog's first article was committed. An article dated before it claims to be older
  * than the site: fifty of the seventy first articles did, and it is one of the things the reset of
- * 16 December 2026 removed (content/content-audit-2026-11-16.md).
+ * 10 December 2026 removed (content/content-audit-2026-11-16.md).
  */
 const FIRST_ARTICLE = '2026-09-08';
 

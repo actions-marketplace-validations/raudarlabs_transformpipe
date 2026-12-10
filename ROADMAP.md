@@ -1,6 +1,6 @@
 # Roadmap
 
-**Updated 16 December 2026.** Next up: **Comparing** — see Next, in order.
+**Updated 10 December 2026.** Next up: **Comparing** — see Next, in order.
 
 A shipping schedule, not a wish list. Every item is one week of work that somebody using
 TransformPipe would notice, which is the bar `src/lib/changelog.ts` sets — an item that cannot be
@@ -94,7 +94,7 @@ spreadsheets, HTML, CSV, JSON and more" and sat on the same store page. It reads
 Newest first. Dates are the changelog's; everything here is on `main` and on production unless it
 says otherwise.
 
-### 16 December
+### 10 December
 
 - [x] **A smaller blog** — fourteen English articles kept out of seventy, their templated sections
       removed and their claims about the product checked against the code; 56 articles and all 280

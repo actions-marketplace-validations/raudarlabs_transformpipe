@@ -161,7 +161,7 @@ export function articlePath(
 
 /**
  * The blog's own index, in the language asked for, or the English one when that language has no
- * articles: since 16 December 2026 the blog is English, `/de/blog` redirects to `/blog`, and a
+ * articles: since 10 December 2026 the blog is English, `/de/blog` redirects to `/blog`, and a
  * footer that linked to the German index would link to a redirect.
  */
 export function blogPath(locale: Locale = DEFAULT_LOCALE): string {

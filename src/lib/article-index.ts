@@ -4,7 +4,7 @@ import { offeredToSearch } from './search-locales';
 /*
  * Which article pages are offered to search.
  *
- * The blog was reset on 16 December 2026. Some 350 articles in five languages had gone out within
+ * The blog was reset on 10 December 2026. Some 350 articles in five languages had gone out within
  * two weeks of the site's launch, to one template and with dates earlier than the site itself, and
  * on 28 October Google stopped showing the site (content/gsc/2026-11-12.md, 2026-12-07.md). On
  * 4 November the weakest pages were given `noindex` and kept; that changed nothing, because what

@@ -6,7 +6,7 @@ import { LOCALES } from '../src/lib/i18n/locales.js';
 import { STATIC_PAGES } from '../src/lib/pages.js';
 
 /*
- * The blog reset of 16 December 2026: content/blog-disposition.json says what became of each of
+ * The blog reset of 10 December 2026: content/blog-disposition.json says what became of each of
  * the 354 blog addresses, and vercel.json carries the redirects scripts/redirects.mjs made from it.
  * These hold the two files, the articles on disk and every link in the content to one another.
  */

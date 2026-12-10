@@ -2,7 +2,7 @@
  *
  *   node scripts/redirects.mjs
  *
- * On 16 December 2026 fifty-six English articles and all 280 translations left the site. The
+ * On 10 December 2026 fifty-six English articles and all 280 translations left the site. The
  * disposition file says, address by address, what became of each: kept, moved (301, and where
  * to), or gone (404). This turns the moves into `redirects` entries, so vercel.json is never
  * edited by hand for them and one revert of the two files undoes the whole thing.
