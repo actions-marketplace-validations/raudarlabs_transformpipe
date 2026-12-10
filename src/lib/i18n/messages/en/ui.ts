@@ -634,6 +634,11 @@ export const ui: Content['ui'] = {
   'article.meta': '{date} · {minutes} min read',
   'article.meta.updated': '{date} · updated {updated} · {minutes} min read',
   'article.share': 'Share',
+  'article.by': 'By {name}',
+  'author.heading': 'Who founded it and writes the articles',
+  'author.role': 'Founder of TransformPipe',
+  'author.bio':
+    'Viktor Horlenko founded TransformPipe and writes the articles on the blog. He is also a co-founder of Insightis and has extensive experience of building and scaling AI-powered products and data platforms.',
   'article.cta.text':
     'This page was written in Markdown and rendered by the converter it describes.',
   'article.cta.button': 'Convert a file',

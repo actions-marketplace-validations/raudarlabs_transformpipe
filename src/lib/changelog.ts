@@ -197,7 +197,8 @@ const ENTRIES: ChangelogEntry[] = [
       + 'removed: many covered the same ground as each other or as a tool page. Every old address '
       + 'redirects to the article or the page that answers the same question. The fourteen that stay '
       + 'lost their templated sections, and what they say about this site was checked against the '
-      + 'code. The site itself is still in five languages.',
+      + 'code. Each one now names its author, and the About page says who that is. The site itself '
+      + 'is still in five languages.',
   },
   {
     date: '2026-12-16',

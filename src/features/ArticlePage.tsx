@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppBreadcrumbs } from '@/components/AppBreadcrumbs';
 import { DocumentPreview } from '@/components/DocumentPreview';
+import { AUTHOR } from '@/lib/author';
 import { crumbsForArticle } from '@/lib/breadcrumbs';
 import { articleCardImage } from '@/lib/covers';
 import { useI18n, useT } from '@/lib/i18n/context';
@@ -305,6 +306,33 @@ export function ArticlePage({
         <Typography variant="p" textColor="secondary">
           {article.description}
         </Typography>
+
+        {/*
+          * Who answers for the piece, under what it promises. A real anchor to the card on /about
+          * rather than an in-app handler: it is the same link the prerendered page carries, and a
+          * reader who opens it in a new tab should land on the card.
+          */}
+        <a
+          rel="author"
+          href={`${localePath(locale, AUTHOR.path)}#${AUTHOR.anchor}`}
+          className="flex w-fit items-center gap-2.5 no-underline"
+        >
+          <img
+            src={AUTHOR.image}
+            alt=""
+            width={32}
+            height={32}
+            className="size-8 rounded-full object-cover"
+          />
+          <span className="flex flex-col">
+            <Typography variant="span" textColor="primary" weight="semibold" className="text-sm">
+              {t('article.by', { name: AUTHOR.name })}
+            </Typography>
+            <Typography variant="span" textColor="light" className="text-xs">
+              {t('author.role')}
+            </Typography>
+          </span>
+        </a>
       </header>
 
       <div ref={body}>

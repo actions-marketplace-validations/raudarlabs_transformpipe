@@ -623,6 +623,11 @@ export const ui: Content['ui'] = {
   'article.meta': '{date} · {minutes} min di lettura',
   'article.meta.updated': '{date} · aggiornato il {updated} · {minutes} min di lettura',
   'article.share': 'Condividi',
+  'article.by': 'Di {name}',
+  'author.heading': 'Chi l’ha fondato e scrive gli articoli',
+  'author.role': 'Fondatore di TransformPipe',
+  'author.bio':
+    'Viktor Horlenko ha fondato TransformPipe e scrive gli articoli del blog. È anche cofondatore di Insightis e ha una lunga esperienza nel creare e far crescere prodotti basati sull’IA e piattaforme di dati.',
   'article.cta.text':
     'Questa pagina è stata scritta in Markdown e resa dal convertitore che descrive.',
   'article.cta.button': 'Converti un file',

@@ -102,6 +102,9 @@ says otherwise.
       the same question. Only English pages are offered to search: translated pages stay readable
       and serve `noindex`, the sitemap goes from 384 addresses to 71. The plan this belongs to is
       `content/recovery-plan-2026-12-08.md`
+- [x] **A named author** — the fourteen articles carry a byline, `/about` has the founder's card
+      with photo and LinkedIn, and the structured data names a `Person` as author and as the
+      organization's founder (`src/lib/author.ts`)
 - [x] **The manual read against the code** — sixty-one stale passages on the documentation and
       product pages corrected in five languages
 

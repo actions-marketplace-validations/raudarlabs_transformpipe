@@ -18,6 +18,7 @@ import { dirname, join, resolve } from 'node:path';
 import { markdownToHtml } from '../server/render.js';
 import { MD_DOC_STYLE, mdDocTheme } from '../shared/md-doc-css.js';
 import { articleIndexedIn, INDEXED_TRANSLATIONS, QUIET_ARTICLES } from '../src/lib/article-index.js';
+import { AUTHOR, authorJsonLd } from '../src/lib/author.js';
 import { uploadLimit } from '../shared/limits.js';
 import {
   ARTICLES,
@@ -735,7 +736,8 @@ for (const locale of LOCALES) {
           inLanguage: locale,
           mainEntityOfPage: `${SITE}${articlePath(article.slug, locale)}`,
           publisher: ORGANIZATION_REF,
-          author: ORGANIZATION_REF,
+          /* A person, since December 2026: see src/lib/author.ts. The publisher is still us. */
+          author: authorJsonLd(SITE, catalogue.ui['author.role']),
         }),
         DOC_STYLE,
       ].join('\n    '),
@@ -756,7 +758,12 @@ for (const locale of LOCALES) {
 
         return `<article class="md-doc"><h1>${escapeHtml(
           article.title
-        )}</h1><p>${escapeHtml(meta)}</p>${withArticleCta(
+        )}</h1><p>${escapeHtml(meta)}</p><p>${escapeHtml(catalogue.ui['article.by']).replace(
+          '{name}',
+          `<a rel="author" href="${localePath(locale, AUTHOR.path)}#${AUTHOR.anchor}">${escapeHtml(
+            AUTHOR.name
+          )}</a>`
+        )}, ${escapeHtml(catalogue.ui['author.role'])}</p>${withArticleCta(
           rendered,
           articleCtaHtml({
             href: localePath(locale, offered.path),
@@ -1065,6 +1072,7 @@ for (const locale of LOCALES) {
           ...ORGANIZATION_REF,
           logo: `${SITE}/icon-512.png`,
           parentOrganization: { '@type': 'Organization', name: 'Raudar Labs' },
+          founder: authorJsonLd(SITE, CATALOGUES[locale].ui['author.role']),
           sameAs: [
             REPO_URL,
             X_URL,
@@ -1161,6 +1169,17 @@ for (const locale of LOCALES) {
               acceptedAnswer: { '@type': 'Answer', text: entry.answer },
             })),
           })
+        : '') +
+      /*
+       * The about page is where the site says who writes it, so it is where the person is
+       * described in full: the articles' `author` carries the same `@id` and points back here.
+       */
+      (one.id === 'about'
+        ? jsonLd({
+            '@context': 'https://schema.org',
+            ...authorJsonLd(SITE, catalogue.ui['author.role']),
+            description: catalogue.ui['author.bio'],
+          })
         : ''),
     body: `<h1>${escapeHtml(said.title)}</h1><p>${escapeHtml(said.lede)}</p>${
       /*
@@ -1227,7 +1246,20 @@ for (const locale of LOCALES) {
               : ''
           }</section>`
       )
-      .join('')}`,
+      .join('')}${
+      /* The author's card, as the app draws it at the foot of /about. */
+      one.id === 'about'
+        ? `<section id="${AUTHOR.anchor}"><h2>${escapeHtml(
+            catalogue.ui['author.heading']
+          )}</h2><img src="${AUTHOR.image}" alt="${escapeHtml(
+            AUTHOR.name
+          )}" width="96" height="96" loading="lazy" /><p><a rel="me" href="${
+            AUTHOR.linkedin
+          }">${escapeHtml(AUTHOR.name)}</a>, ${escapeHtml(
+            catalogue.ui['author.role']
+          )}</p><p>${escapeHtml(catalogue.ui['author.bio'])}</p></section>`
+        : ''
+    }`,
   });
   }
 }
