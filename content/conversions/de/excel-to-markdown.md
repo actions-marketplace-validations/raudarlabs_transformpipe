@@ -63,7 +63,7 @@ Die Seite nimmt nur `.xlsx` an: `.xls`, `.xlsm` und `.ods` werden abgelehnt, spe
 
 Steht über den Spaltennamen ein Titel oder eine leere Zeile, wird diese zur Kopfzeile, und Daten, die weiter unten oder weiter rechts beginnen, behalten die leeren Zeilen und Spalten davor. Löschen Sie diese vor dem Umwandeln; leere Zeilen und Spalten nach den Daten fallen weg.
 
-Angemeldet kann ein gespeichertes Dokument bis zu 4 MB Markdown umfassen. Wie Sie eine `.xlsx` ohne Excel öffnen, steht in [So öffnen Sie eine .xlsx-Datei](/how-to/open-xlsx), und was CSV-Export oder Kopieren und Einfügen unterwegs verlieren, in [Excel als Markdown-Tabelle: alle Wege](/blog/convert-excel-to-markdown-table).
+Angemeldet kann ein gespeichertes Dokument bis zu 4 MB Markdown umfassen. Wie Sie eine `.xlsx` ohne Excel öffnen, steht in [So öffnen Sie eine .xlsx-Datei](/how-to/open-xlsx).
 
 ## Fragen
 

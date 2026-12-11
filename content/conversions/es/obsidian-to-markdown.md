@@ -84,7 +84,7 @@ Un enlace a una nota se convierte en sus palabras: el texto tras la barra vertic
 
 ### ¿Se conservan mis imágenes?
 
-Sí, si el archivo está en el .zip, cabe en la cuota y, si va incrustado, no tiene espacios en el nombre. Una incrustación se localiza por su nombre, y una imagen Markdown por su ruta y después por su nombre. [Convertir un vault de Obsidian](/blog/convert-obsidian-vault-to-markdown) trata el resto de la sintaxis de Obsidian.
+Sí, si el archivo está en el .zip, cabe en la cuota y, si va incrustado, no tiene espacios en el nombre. Una incrustación se localiza por su nombre, y una imagen Markdown por su ruta y después por su nombre.
 
 ### ¿Se conservan las propiedades y las etiquetas?
 

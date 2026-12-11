@@ -80,6 +80,20 @@ As **A folder of pages**, the import holds a folder Project plan with three docu
 - **4 MB per saved document.** A larger page is named and left out when the folder is saved; a larger single document can still be downloaded.
 - **Order by path**: alphabetical, with "Page 2" before "Page 10".
 
+## Other ways to take the ids off
+
+Here the ids come off and, with them, the address of every link between pages, in both modes: a folder of pages is separate documents that no longer point at each other. Two routes outside this page treat the ids differently.
+
+**Rename the files and rewrite the links, from one map.** Notion finds a page by its id, not by its title: a title can change and two pages can share one, so the export writes the id into every file and folder name. It is 32 hexadecimal characters after a space or an underscore, and a link to the page is that same name, percent-encoded, as in the example above. That makes the id the key for the rename:
+
+1. Unzip the export. From every `.md` and `.csv` name, split off the id and note the name you want instead: one map, id to new name.
+2. Rename every file and folder from the map.
+3. In every file, find the links that end in `.md` or `.csv`, decode each one, and replace every name in its path from the same map.
+
+Steps 2 and 3 are one pass over one map. A rename without the rewrite leaves links that fail without an error until somebody clicks one. Decode a link before looking for the id in it: `%20` does not match a pattern written for a space. A database's `.csv` carries an id of its own and is renamed the same way.
+
+**Read the pages through Notion's API instead.** notion-to-md never puts an id in a file name, because the script that calls it names every file. It needs an integration token, and that integration shared onto the pages it reads. The package is free and open source, and its licence is stated two ways: ISC in the metadata published on npm, MIT in the repository's `LICENSE` file (checked on registry.npmjs.org and github.com, 14 September 2026). Both are permissive; if your organisation records licences, record which one you took. The API allows an average of three requests per second per integration, with a limit shared across the workspace on top (checked on developers.notion.com, 14 September 2026). A request over the limit returns `429` with a `Retry-After` header instead of the data, so a script that walks more than a few dozen pages needs to wait and retry from its first version.
+
 ## Questions
 
 ### How do I convert Notion to Markdown?
@@ -96,7 +110,7 @@ Yes, if you want the pages under the one you export: only what is in the .zip is
 
 ### Do links between pages still work?
 
-No: their words stay and their addresses go. For separate files that still link to each other, [converting a Notion export](/blog/convert-notion-export-to-markdown) covers the rewrite that takes.
+No: their words stay and their addresses go. Separate files that still link to each other take the rename and rewrite set out under "Other ways to take the ids off".
 
 ### Is this the same as notion-to-md?
 

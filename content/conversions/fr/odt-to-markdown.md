@@ -71,7 +71,7 @@ Déposez le `.odt` ici, vérifiez l’aperçu et appuyez sur Télécharger .md. 
 
 ### Les notes de bas de page sont-elles conservées ?
 
-Oui, sous forme de notes Markdown, que l’aperçu affiche ici comme des notes numérotées. Tous les outils Markdown ne les affichent pas : [les notes de bas de page en Markdown](/blog/markdown-footnotes-support) indique lesquels le font.
+Oui, sous forme de notes Markdown, que l’aperçu affiche ici comme des notes numérotées. Tous les outils Markdown ne les affichent pas : [les notes de bas de page en Markdown](/blog/commonmark-gfm-and-the-flavours) indique lesquels le font.
 
 ### Pourquoi le nom de mon fichier apparaît-il en titre tout en haut ?
 

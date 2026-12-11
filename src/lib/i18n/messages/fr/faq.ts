@@ -30,7 +30,7 @@ export const faq: Content['faq'] = [
   {
     question: 'Qu’obtient-on exactement en téléchargeant ?',
     answer:
-      'Ce que la conversion a produit, d’abord : un fichier .html quand vous avez converti vers HTML, un fichier .md quand vous avez converti vers Markdown. La flèche à côté du bouton contient les autres — Markdown, HTML, texte brut, ou la boîte d’impression pour un PDF. Le HTML est un seul fichier avec ses styles à l’intérieur : aucun script, aucune police à récupérer, aucune requête d’aucune sorte, si bien qu’il s’ouvre à l’identique sur une machine sans réseau. Sur papier, il bascule toujours vers la palette claire, parce qu’une page sombre à l’impression est un mur d’encre.',
+      'Ce que la conversion a produit, d’abord : un fichier .html quand vous avez converti vers HTML, un fichier .md quand vous avez converti vers Markdown. La flèche à côté du bouton contient les autres — Markdown, Markdown pour Obsidian, HTML, texte brut, Word, Confluence, Jira, Slack, EPUB, ou la boîte d’impression pour un PDF. Le HTML est un seul fichier avec ses styles à l’intérieur : aucun script et aucune police à récupérer, si bien qu’il s’ouvre à l’identique sur une machine sans réseau. Seule une image liée par une adresse web est encore demandée au réseau. Sur papier, il bascule toujours vers la palette claire, parce qu’une page sombre à l’impression est un mur d’encre.',
   },
   {
     question: 'Puis-je envoyer un document converti à quelqu’un ?',

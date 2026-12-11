@@ -55,7 +55,7 @@ More on macros in [converting a Confluence page to Markdown](/blog/convert-confl
 
 ### Is this a Confluence app or plugin?
 
-No. Nothing is installed in Confluence or connects to it: you export the space as HTML and drop the .zip here. [The free options compared](/blog/free-confluence-to-markdown-converter) covers the Marketplace apps.
+No. Nothing is installed in Confluence or connects to it: you export the space as HTML and drop the .zip here. [Converting a Confluence page to Markdown](/blog/convert-confluence-page-to-markdown) covers the Marketplace apps.
 
 ### Does it work with exports from Confluence Cloud and Data Center?
 

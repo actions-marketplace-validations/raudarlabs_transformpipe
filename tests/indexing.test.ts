@@ -7,27 +7,59 @@ import {
   QUIET_ENTRIES,
   entryIndexedIn,
 } from '../src/lib/changelog.js';
+import { offeredToSearch, searchFacing } from '../src/lib/search-locales.js';
 
 /* The rules in CLAUDE.md, "Which article pages are offered to search" and the entry pages. */
 
 describe('articleIndexedIn', () => {
   it('indexes an English article unless it is quiet', () => {
-    const quiet = [...QUIET_ARTICLES][0];
-
     expect(articleIndexedIn('a-new-article', 'en')).toBe(true);
-    expect(articleIndexedIn(quiet, 'en')).toBe(false);
+
+    QUIET_ARTICLES.add('a-quiet-article');
+    expect(articleIndexedIn('a-quiet-article', 'en')).toBe(false);
+    QUIET_ARTICLES.delete('a-quiet-article');
   });
 
-  it('indexes a translation only when it is named', () => {
-    const named = [...INDEXED_TRANSLATIONS][0];
-    const [locale, slug] = named.split('/') as ['de', string];
-
-    expect(articleIndexedIn(slug, locale)).toBe(true);
+  it('keeps a translation out while its language is not offered to search, named or not', () => {
     expect(articleIndexedIn('a-new-article', 'de')).toBe(false);
+
+    INDEXED_TRANSLATIONS.add('de/a-named-article');
+    expect(articleIndexedIn('a-named-article', 'de')).toBe(offeredToSearch('de'));
+    INDEXED_TRANSLATIONS.delete('de/a-named-article');
   });
 
   it('names translations as locale/slug, never English', () => {
     for (const one of INDEXED_TRANSLATIONS) expect(one).toMatch(/^(de|fr|es|it)\/[a-z0-9-]+$/);
+  });
+});
+
+/* src/lib/search-locales.ts: English is the only language offered to search. */
+describe('searchFacing', () => {
+  const all = ['en', 'de', 'fr', 'es', 'it'] as const;
+
+  it('offers English only', () => {
+    expect(all.filter(offeredToSearch)).toEqual(['en']);
+  });
+
+  it('takes a page in another language out of the sitemap, the index and every hreflang set', () => {
+    const page = searchFacing({ locale: 'de', listed: true, path: '/de/word-to-markdown' }, all);
+
+    expect(page.listed).toBe(false);
+    expect(page.noindex).toBe(true);
+    expect(page.languages).toEqual(['de']);
+    expect(page.path).toBe('/de/word-to-markdown');
+  });
+
+  it('leaves an English page as it asked to be, with no alternate that is out', () => {
+    const listed = searchFacing({ listed: true }, all);
+    const quiet = searchFacing({ locale: 'en', listed: false, noindex: true, languages: ['en', 'de'] }, all);
+
+    expect(listed.listed).toBe(true);
+    expect(listed.noindex).toBeUndefined();
+    expect(listed.languages).toEqual(['en']);
+    expect(quiet.listed).toBe(false);
+    expect(quiet.noindex).toBe(true);
+    expect(quiet.languages).toEqual(['en']);
   });
 });
 

@@ -53,7 +53,7 @@ Daraus werden die Überschrift `# users` und diese Tabelle:
 
 ### Wie kann ich JSON in eine Markdown-Tabelle umwandeln?
 
-Ein Array von Objekten, deren Werte alle Zeichenketten, Zahlen, Wahrheitswerte oder `null` sind, wird zu einer einzigen Tabelle. Verschachtelte Datensätze sollten Sie vorher abflachen, etwa mit `jq` – oder Abschnitte statt einer Tabelle akzeptieren. [JSON zu Markdown-Tabelle](/blog/convert-json-to-markdown-table) zeigt, was sauber konvertiert und was nicht.
+Ein Array von Objekten, deren Werte alle Zeichenketten, Zahlen, Wahrheitswerte oder `null` sind, wird zu einer einzigen Tabelle. Verschachtelte Datensätze sollten Sie vorher abflachen, etwa mit `jq` – oder Abschnitte statt einer Tabelle akzeptieren.
 
 ### Was passiert mit verschachteltem JSON?
 

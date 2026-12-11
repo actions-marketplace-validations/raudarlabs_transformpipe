@@ -29,7 +29,7 @@ export const docs: Content['docs'] = {
   history: {
     title: 'Historique',
     summary:
-      'Des dossiers en arborescence à côté de la liste, avec glisser-déposer et un menu contextuel ; recherche, colonnes triables et une puce par conversion. Les lignes peuvent être fusionnées, déplacées, téléchargées dans n’importe quel format ou supprimées en lot.',
+      'Des dossiers en arborescence à côté de la liste, avec glisser-déposer et un menu contextuel ; recherche, colonnes triables et un menu des conversions. Les lignes peuvent être fusionnées, déplacées, téléchargées dans n’importe quel format ou supprimées en lot.',
   },
   folders: {
     title: 'Dossiers',
@@ -39,17 +39,17 @@ export const docs: Content['docs'] = {
   sharing: {
     title: 'Partage',
     summary:
-      'Un lien que tout le monde peut ouvrir, ou des adresses nommées qui demandent au lecteur de se connecter — pour un document ou un dossier entier, que le lecteur peut enregistrer dans son compte. Révoquer supprime le jeton, donc un lien déjà envoyé cesse de fonctionner. Un lien peut prendre fin à une date ou demander un mot de passe, et l’onglet Vues liste chaque ouverture.',
+      'Un lien que tout le monde peut ouvrir, ou des adresses nommées qui demandent au lecteur de se connecter — pour un document ou un dossier entier, que le lecteur peut enregistrer dans son compte. Révoquer supprime le jeton, donc un lien déjà envoyé cesse de fonctionner. Un lien peut prendre fin à une date ou demander un mot de passe, et l’onglet Vues liste les ouvertures récentes.',
   },
   account: {
     title: 'Compte',
     summary:
-      'La connexion Google, le thème, et les clés API — affichées une seule fois, stockées sous forme de hachage, et incapables d’atteindre le compte ou les clés elles-mêmes.',
+      'La connexion avec Google ou une adresse e-mail, le thème, et les clés API — affichées une seule fois, stockées sous forme de hachage, et incapables d’atteindre le compte ou les clés elles-mêmes.',
   },
   api: {
     title: 'API',
     summary:
-      'Tous les points d’entrée sous /api/v1, ce que chacun renvoie, et ce que signifient les statuts d’erreur.',
+      'Les points d’entrée sous /api/v1, ce que chacun renvoie, et ce que signifient les statuts d’erreur.',
   },
   webhooks: {
     title: 'Webhooks',
@@ -64,7 +64,7 @@ export const docs: Content['docs'] = {
   action: {
     title: 'GitHub Action',
     summary:
-      'Publie le Markdown qu’une pull request a modifié et en commente les liens. Toutes les entrées, et les deux permissions dont elle a besoin.',
+      'Publie le Markdown qu’une pull request a modifié et en commente les liens. Ses entrées, et les deux permissions dont elle a besoin.',
   },
   assistant: {
     title: 'MCP',

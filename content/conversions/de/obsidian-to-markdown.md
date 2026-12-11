@@ -84,7 +84,7 @@ Ein Link auf eine Notiz wird zu seinem Text: zu dem nach dem senkrechten Strich,
 
 ### Bleiben meine Bilder erhalten?
 
-Ja, wenn die Datei in der .zip liegt, ins Kontingent passt und, falls eingebettet, kein Leerzeichen im Namen hat. Eine Einbettung wird über den Namen gefunden, ein Markdown-Bild über seinen Pfad, dann über den Namen. [Einen Obsidian-Vault umwandeln](/blog/convert-obsidian-vault-to-markdown) behandelt den Rest von Obsidians Syntax.
+Ja, wenn die Datei in der .zip liegt, ins Kontingent passt und, falls eingebettet, kein Leerzeichen im Namen hat. Eine Einbettung wird über den Namen gefunden, ein Markdown-Bild über seinen Pfad, dann über den Namen.
 
 ### Bleiben Eigenschaften und Tags erhalten?
 

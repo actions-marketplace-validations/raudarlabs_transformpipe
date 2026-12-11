@@ -1,7 +1,7 @@
 ---
 title: "How to Convert Google Docs to Markdown: Every Route and What It Costs"
 description: Google Docs exports Markdown itself now. What File to Download to Markdown keeps, when the .docx route is better, and the Docs features Markdown cannot hold
-date: 2026-09-04
+date: 2026-09-08
 tag: Converting
 keywords: google docs to markdown, convert google doc to markdown, export google docs as markdown, google docs markdown export, docs to markdown add-on, download google doc as md, google doc to markdown with images
 ---
@@ -10,11 +10,9 @@ A Google Doc is not a file. It is a document model living on Google's servers, a
 
 Most of the time this is exactly what you want. You wrote the draft where the comments and the collaborators were, and now it needs to live in a repository, a static site or a wiki, as text a diff can read. The friction is that the losses are silent. You download the `.md`, glance at the first screen, see your headings, and only notice three weeks later that the appendix table lost its merged header, that the images are gone, and that the fourteen unresolved comments — the reason anybody cared about this document — never existed in the export at all.
 
-There are five routes out, and they lose different things. The native Markdown export, the `.docx` download converted afterwards, the zipped HTML download, an add-on running inside Docs, and the clipboard. This piece is about which one to use, and about the specific Google Docs features that no route can carry, because Markdown has no syntax for them.
+There are five routes out by hand, and they lose different things: the native Markdown export, the `.docx` download converted afterwards, the zipped HTML download, an add-on running inside Docs, and the clipboard. For many documents at once there are also the Drive and Docs APIs. This piece is about which one to use, and about the specific Google Docs features that no route can carry, because Markdown has no syntax for them.
 
-### TL;DR
-
-If the document is text — headings, paragraphs, lists, links, some emphasis — use the native export: **File → Download → Markdown (.md)**, which Google added along with Markdown import, Copy as Markdown and Paste from Markdown (checked on workspaceupdates.googleblog.com, 8 September 2026). If it has images, tables with merged cells, or footnotes you need to keep, download it as **`.docx` and convert that**, or as **zipped HTML**, because both of those carry structure the `.md` export has nowhere to put. Comments, suggestions, page breaks, headers, footers and drawings are not lost by a bad converter — Markdown simply has no syntax for any of them, so resolve the comments and accept the suggestions before you export anything.
+If the document is text — headings, paragraphs, lists, links, some emphasis — use the native export, File → Download → Markdown (.md). If it has images, tables with merged cells, or footnotes you need to keep, download it as `.docx` or as zipped HTML and convert that, because both carry structure the `.md` export has nowhere to put. Comments, suggestions, page breaks, headers, footers and drawings have no Markdown syntax at all, so resolve the comments and accept the suggestions before you export anything.
 
 ## Why getting Markdown out of a Google Doc is fiddlier than it looks
 
@@ -24,14 +22,14 @@ An export has to pick one layer and throw the others away. It picks the body tex
 
 The second problem is that Markdown is not one target. Plain CommonMark has no tables, no strikethrough and no task lists; GitHub Flavored Markdown adds all three; footnotes are in neither specification and exist only as an extension. So "does it keep tables?" is partly a question about the exporter and partly a question about which flavour it writes, and the two get conflated in every comparison you will read. Google's own help page describes the syntax it handles in Docs as headings at six levels, italics, bold, bold-and-italic, strikethrough and links (checked on support.google.com, 8 September 2026) — a short list, and a fair description of the ambitions of the native export.
 
-The third problem is images. A `.md` file is one text file. There is no folder beside it, no archive around it, and Markdown's image syntax is a path or a URL — it holds a reference, never the bytes. Any single-file Markdown export therefore has to either point at somewhere the image still lives, inline it as an encoded blob, or leave a gap. None of those three is what you wanted, which is why the image-heavy document is the case where the native export stops being the right answer. [Relative paths and what breaks when the file moves](/blog/images-and-links-that-still-work) is the general version of this problem, and it applies with full force the moment a Google Doc becomes a `.md` in a repository.
+The third problem is images. A `.md` file is one text file. There is no folder beside it, no archive around it, and Markdown's image syntax is a path or a URL — it holds a reference, never the bytes. Any single-file Markdown export therefore has to either point at somewhere the image still lives, inline it as an encoded blob, or leave a gap. None of those three is what you wanted, which is why the image-heavy document is the case where the native export stops being the right answer.
 
-## Quick comparison: the cheat sheet
+## The routes side by side
 
 | Route | Best for | What it keeps | What it drops | Price |
 | --- | --- | --- | --- | --- |
 | File → Download → Markdown (.md) | A text document, right now | Headings, lists, links, emphasis, strikethrough, simple tables | Images as files, comments, suggestions, page layout | Free with a Google account |
-| File → Download → Word (.docx), then convert | Images, complex tables, batches, anything scripted | Whatever the second converter keeps; images as real files | Comments and suggestions still gone | Free; converter may need an install |
+| File → Download → Word (.docx), then convert | Images, complex tables, batches, anything scripted | Whatever the second converter keeps; the images are in the `.docx` as real files | Comments and suggestions still gone | Free; converter may need an install |
 | File → Download → Web page (.html, zipped) | Documents where the images matter most | Full HTML structure plus an images folder | Nothing Markdown wanted, but you convert twice | Free with a Google account |
 | Docs to Markdown add-on | Converting part of a document | Footnotes, merged table cells, heading structure | Images become path placeholders you must fill | Free, Apache 2.0 |
 | Copy as Markdown (right-click) | A few paragraphs | Inline formatting and links | Everything not selected; images | Free, off by default |
@@ -45,76 +43,51 @@ Google Docs exports Markdown itself. The path is File → Download → Markdown 
 
 The same export is available to code. Google Docs files can be exported through the Drive API to nine MIME types — `.docx`, `.odt`, `.rtf`, `.pdf`, `text/plain`, `text/html`, zipped HTML, EPUB and `text/markdown` (checked on developers.google.com, 8 September 2026). That last one is the native export under a different door, which matters if you want the same result without a person clicking a menu.
 
-| Pros | Cons |
-| --- | --- |
-| No install, no add-on, no third party in the middle | Images are the weak point: a single `.md` has no folder to put them in |
-| The whole document in one action | Nothing is selectable — it is the document or nothing |
-| Round-trips: import a `.md` back into Docs and it becomes a Doc again | Comments and suggestions are absent, with no warning that they were there |
-| Scriptable through the Drive API with the `text/markdown` export type | No options at all: no flavour choice, no image directory, no front matter |
-| Free with the account you already have | Page layout, headers, footers and section breaks have nowhere to go |
+Import also works from Drive, through Open with → Google Docs, so the export round-trips: bring the `.md` back and it becomes a Doc again.
 
-**Price:** free with a Google account.
+What you get is the whole document in one action, as plain UTF-8 text, with no install, no add-on and no third party in the middle. What you do not get is any choice. There is no option for the flavour, an image directory or front matter, and it is the document or nothing: a selection goes through Copy as Markdown instead. Comments and suggestions are absent, with no warning that they were there, and page layout, headers, footers and section breaks have nowhere to go.
 
-**Technical details and features**
-
-- File → Download → Markdown (.md) for the whole document; the file is plain UTF-8 text
-- Right-click → Copy as Markdown for a selection, once Tools → Preferences → Enable Markdown is ticked
-- Right-click → Paste from Markdown converts Markdown on the clipboard into Docs formatting
-- File → Open → Upload, or Drive → Open with → Google Docs, imports a `.md` file as a Doc
-- The Drive API exposes the same conversion as the `text/markdown` export MIME type
-
-**Who is it for?** Anybody whose document is genuinely text. A meeting note, a spec, a blog draft, a README that was written in Docs because that is where the reviewers were. If you can scroll the whole document and see nothing but headings, paragraphs, lists, links and the occasional table, this is the route and everything below it is unnecessary work.
+This is the route for a document that is genuinely text. A meeting note, a spec, a blog draft, a README that was written in Docs because that is where the reviewers were. If you can scroll the whole document and see nothing but headings, paragraphs, lists, links and the occasional table, everything below this section is unnecessary work.
 
 ## Download as .docx, then convert the .docx
 
-The other route is to let Google produce a `.docx` and hand that to a converter built for the job. It sounds like the long way round and it is frequently better, for one reason: a `.docx` is a zip archive with a `media` folder in it, so the images survive the first leg of the journey as actual files. The second leg then has somewhere to put them.
+The other route is to let Google produce a `.docx` and hand that to a converter built for the job. It sounds like the long way round and it is frequently better, for one reason: a `.docx` is a zip archive with a `media` folder in it, so the images survive the first leg of the journey as actual files. The second leg then has something to work with.
 
-It also opens the door to every option the native export does not have. Pandoc's `.docx` reader takes `--extract-media` to write the embedded images out to a directory and rewrite the links to match, and `--track-changes` with `accept`, `reject` or `all` to decide what happens to revision marks — the only documented answer to tracked changes on this page. It is free and GPL licensed, written in Haskell, and it needs installing. A browser converter does the same first step with no install: read the `.docx` on your own machine and hand back Markdown, which is what [TransformPipe's Word to Markdown conversion](/word-to-markdown) does, and what the [wider field of `.docx` converters](/blog/best-word-to-markdown-converters) does with varying care.
+It also opens the door to every option the native export does not have. Pandoc's `.docx` reader takes `--extract-media` to write the embedded images out to a directory and rewrite the links to match, and `--track-changes` with `accept`, `reject` or `all` to decide what happens to revision marks. It is free and GPL licensed, written in Haskell, and it needs installing.
 
-| Pros | Cons |
-| --- | --- |
-| Images arrive as real files inside the archive, so a converter can extract them | Two conversions instead of one, and two chances to lose something |
-| Real options: image extraction, flavour selection, table handling | The `.docx` is an intermediate file you have to keep track of |
-| Scriptable and batchable — a directory of `.docx` files is a shell loop | Google's `.docx` writer has its own quirks to inherit |
-| Works with the tools your build already has | Comments and suggestions are still gone: Google dropped them at the download |
-| Choose your own converter, so you choose its trade-offs | More steps to explain to somebody who just wants the text |
+```bash
+pandoc --from docx --to gfm --extract-media=./media report.docx -o report.md
+```
 
-**Price:** free. Pandoc is free and GPL licensed; a browser-side converter costs nothing and needs no install.
+That writes the images out beside the text. Adding `--track-changes=accept` resolves revision marks to the accepted text rather than leaving markup in the prose.
 
-**Technical details and features**
+A browser converter needs no install. TransformPipe, this site's own tool, has a [Word to Markdown converter](/word-to-markdown) that reads a `.docx` of up to 50 MB in the browser without uploading it. It has no options, and it does not do what `--extract-media` does: pictures are embedded in the Markdown as `data:` URIs, up to about 1 MB each once encoded and 2 MB for the whole document, and one that does not fit becomes its alt text, or nothing if it had none. A merged cell is written once and the cells after it shift left, footnotes arrive as a numbered list at the end rather than as `[^1]` footnotes, comments are dropped, and tracked changes come out as if all had been accepted. For image files in a folder or a choice of flavour, use Pandoc.
+
+Whichever converter does the second leg, a few things hold:
 
 - File → Download → Microsoft Word (.docx) produces a standard Office Open XML archive
 - Headings survive as paragraphs carrying a `w:pStyle` reference, which is what converters look for
-- `pandoc --from docx --to gfm --extract-media=./media report.docx -o report.md` writes the images out beside the text
-- `--track-changes=accept` resolves revision marks to the accepted text rather than leaving markup in the prose
-- A `.docx` also opens in Word, LibreOffice and anything else, which makes it a useful checkpoint
+- It is two conversions instead of one, and two chances to lose something: the `.docx` is an intermediate file you have to keep track of, and Google's `.docx` writer has its own quirks to inherit
+- A directory of `.docx` files is a shell loop, so the route scripts and batches with the tools your build already has
+- A `.docx` also opens in Word, LibreOffice and anything else, which makes it a useful checkpoint: if the Markdown is wrong, you can open the `.docx` and see whether the problem was Google's export or your converter
 
-**Who is it for?** Anybody with images, anybody converting more than one document, and anybody who needs the output to satisfy a specific target — a docs site with a strict image directory, a repository with a linter, a wiki that only takes CommonMark. Also anybody who wants to inspect the intermediate: if the Markdown is wrong, you can open the `.docx` and see whether the problem was Google's export or your converter.
+This route suits anybody with images, anybody converting more than one document, and anybody who needs the output to satisfy a specific target — a docs site with a strict image directory, a repository with a linter, a wiki that only takes CommonMark.
 
 ## Download as zipped HTML when the images matter most
 
 File → Download → Web page (.html, zipped) gives you an archive containing the document as HTML and its images as separate files in a folder. This is the highest-fidelity export Google offers of the visible document, and it is the one to reach for when the pictures are the point — a design review, a runbook full of screenshots, a report with charts pasted in.
 
-You then have an HTML to Markdown problem, which is a well-solved one. The [HTML to Markdown converters](/blog/best-html-to-markdown-converters) all handle the structural elements; the work is in throwing away Google's inline styles, which are extensive, and in fixing up the image paths so they point at wherever the images ended up.
+You then have an HTML to Markdown problem, which is a well-solved one. The [HTML to Markdown libraries](/blog/turndown-and-html-to-markdown-libraries) all handle the structural elements; the work is in throwing away Google's inline styles, which are extensive, and in fixing up the image paths so they point at wherever the images ended up.
 
-| Pros | Cons |
-| --- | --- |
-| Images come out as files in a folder, named and complete | Google's HTML is heavy with inline styles and generated class names |
-| HTML has an element for nearly everything Docs can express | Two conversions, and the second one needs configuring |
-| Tables arrive as real `<table>` markup, merged cells included | Image filenames are Google's, not yours, and the paths need rewriting |
-| Easy to inspect: open the HTML in a browser and see exactly what you have | The zip is a container to unpack, which is one more step in a script |
+What is in the archive:
 
-**Price:** free with a Google account.
-
-**Technical details and features**
-
-- The archive contains one `.html` file and an images directory
-- Available through the Drive API as the zipped-HTML export type as well as from the menu
+- One `.html` file and an images directory; the same export is available through the Drive API as the zipped-HTML type
 - Heading elements are real `<h1>`–`<h6>` tags, so heading structure converts cleanly
-- Tables are HTML tables, which means `colspan` and `rowspan` survive as far as the HTML — [what happens to them next](/blog/markdown-tables-that-survive-conversion) depends entirely on the Markdown flavour you are writing into
-- Style attributes are inline on nearly every element and are safe to discard wholesale
+- Tables are real `<table>` markup, which means `colspan` and `rowspan` survive as far as the HTML; whether a merged cell survives the next step depends on the converter and on the Markdown flavour you are writing into
+- Style attributes are inline on nearly every element, along with generated class names, and are safe to discard wholesale
+- Image filenames are Google's, not yours, and the paths need rewriting
 
-**Who is it for?** Screenshot-heavy documents, and anybody who wants to see what Google thinks the document contains before deciding what to keep. The HTML is verbose and it is honest: what is in the file is what was in the document.
+It is two conversions again, the second one needs configuring, and the zip is a container to unpack, which is one more step in a script. In return the intermediate is easy to inspect: open the HTML in a browser and what is in the file is what was in the document. That makes this the route for screenshot-heavy documents, and for anybody who wants to see what Google thinks the document contains before deciding what to keep.
 
 ## The routes that are not File → Download
 
@@ -124,18 +97,11 @@ Three ways out that never touch the download menu. They exist because sometimes 
 
 Docs to Markdown, known by its repository name gd2md-html, is a Google Docs add-on that opens as a sidebar and converts the document — or just the selection — to Markdown or HTML. It is free and Apache 2.0 licensed, installed from the Google Workspace Marketplace, and it asks for two permissions only: access to the current document, and permission to create a sidebar (checked on github.com/evbacher/gd2md-html, 8 September 2026).
 
-It is more careful about document structure than the native export, and unusually honest about its limits. Footnotes convert to standard Markdown footnotes. Tables convert to HTML tables even in the Markdown output, which is how it keeps merged rows and columns; a single-cell table becomes a code block. Images become placeholder paths of the form `images/image1.png`, and the documentation tells you plainly that you must move the images to your server and change the paths — and warns that the order of images in the zip is not always the order they appear in the document, so check every one. Equations raise a red warning suggesting MathJax or LaTeX if your publishing platform supports it. And, as with every `.docx` and Docs converter, headings only convert if they are real heading styles: text that is merely bold and large converts as a normal paragraph.
+It is more careful about document structure than the native export, and its documentation states its limits. Footnotes convert to standard Markdown footnotes. Tables convert to HTML tables even in the Markdown output, which is how it keeps merged rows and columns; a single-cell table becomes a code block. Images become placeholder paths of the form `images/image1.png`, and the documentation tells you plainly that you must move the images to your server and change the paths — and warns that the order of images in the zip is not always the order they appear in the document, so check every one. Equations raise a red warning suggesting MathJax or LaTeX if your publishing platform supports it. And, as with every `.docx` and Docs converter, headings only convert if they are real heading styles: text that is merely bold and large converts as a normal paragraph.
 
-| Pros | Cons |
-| --- | --- |
-| Converts a selection, which File → Download cannot | Google Docs only, and you have to install it |
-| Footnotes and merged table cells survive | Merged cells survive as HTML inside your Markdown, which not every renderer accepts |
-| Warns you about what it could not convert instead of failing quietly | Images are placeholders: you still have to supply the files |
-| Free and open source, with a narrow permission scope | One document at a time, in a sidebar |
+The merged cells survive as HTML inside your Markdown, which not every renderer accepts. A selection that includes a table has to include all of it, or the add-on will not see the containing table element. And it works on one document at a time, in a sidebar, in Google Docs only.
 
-**Price:** free, Apache 2.0 licensed.
-
-**Who is it for?** People publishing out of Docs regularly, especially into a platform that wants footnotes. Also anybody who needs one section of a long document rather than the whole thing — that alone is a reason to install it.
+It suits people publishing out of Docs regularly, especially into a platform that wants footnotes, and anybody who needs one section of a long document rather than the whole thing — that alone is a reason to install it.
 
 ### Copy and paste, through the HTML clipboard
 
@@ -143,16 +109,9 @@ Copying from a Google Doc puts two things on the clipboard: plain text and an HT
 
 This works far better than it should, and it is the fastest route in existence for a few paragraphs. Where it breaks is predictable. Editors differ enormously in what their paste handlers understand: some convert headings, lists and links and drop everything else; some paste the plain-text flavour and lose all structure; some paste raw HTML into your Markdown file. Images never come across as files — at best you get a reference to a Google URL that only works while you are signed in, and at worst nothing. And Google's HTML puts inline styles on almost everything, so a naive handler produces Markdown littered with `<span>` tags.
 
-| Pros | Cons |
-| --- | --- |
-| Instant, with no download and no install | Behaviour depends entirely on the target editor |
-| Keeps inline formatting and links surprisingly well | Images do not come across as files, ever |
-| Works on a selection of any size, including one paragraph | Long documents are tedious and easy to get wrong |
-| Copy as Markdown does the conversion in Docs itself, if enabled | Google's inline styles leak through weak paste handlers |
+Copy as Markdown does the conversion in Docs itself and takes the editor out of the question, once Tools → Preferences → Enable Markdown is ticked.
 
-**Price:** free. Copy as Markdown needs Tools → Preferences → Enable Markdown ticked first.
-
-**Who is it for?** Anybody moving a section, not a document. If you are pasting more than a few screens' worth, you are doing by hand what File → Download does in one action.
+This is for moving a section, not a document. If you are pasting more than a few screens' worth, you are doing by hand what File → Download does in one action.
 
 ### The Docs and Drive APIs, for many documents
 
@@ -160,16 +119,9 @@ If the answer has to run without a person, there are two levels. The low-effort 
 
 The high-effort one is the Docs API, which hands you the document as structured JSON — a body of structural elements, paragraphs carrying named styles, tables as rows of cells, lists resolved against list properties. You then write the Markdown yourself, which means you decide what a page break becomes, what happens to a smart chip, whether a suggestion is accepted or rejected, and where the images go. It is real work, and it is the only route where the losses are your choices rather than somebody else's defaults.
 
-| Pros | Cons |
-| --- | --- |
-| Runs on a schedule, over any number of documents | You are writing and maintaining a converter |
-| The Docs API exposes suggestion state, so you can choose accept or reject | OAuth scopes, quotas and credentials to manage |
-| You control the image strategy completely | Every Docs feature you forget about is a silent bug |
-| Comments are reachable through the Drive API, into a separate file | Nothing about this is quick |
+The Docs API exposes suggestion state, so accepting or rejecting is your decision, and comments are reachable through the Drive API, to be written into a separate file. Against that, you are writing and maintaining a converter, with OAuth scopes, quotas and credentials to manage, and every Docs feature you forget about is a silent bug.
 
-**Price:** free; API quotas apply.
-
-**Who is it for?** Teams whose documentation genuinely lives in Docs and has to appear in a repository or a site continuously. If that is a one-off migration of thirty documents, the `.docx` route and a shell loop will beat writing this by a wide margin.
+This is for teams whose documentation genuinely lives in Docs and has to appear in a repository or a site continuously. If it is a one-off migration of thirty documents, the `.docx` route and a shell loop will beat writing this by a wide margin.
 
 ## What Google Docs has and Markdown has no syntax for
 
@@ -198,45 +150,13 @@ Three of those deserve saying out loud.
 
 **Internal links break in a way you will not notice.** Heading anchors in Markdown are generated by whatever renders the file, using its own slug rules, and those rules differ between GitHub, a static site generator and a browser-side converter. A cross-reference that worked in Docs becomes a link to an anchor that does not exist, and a broken in-page link fails silently: the page just does not move. Check every internal link after a conversion, or drop them and use section titles in the prose instead.
 
-## How to choose
+## What to settle before you export
 
 1. **Look at the document before you pick a route.** Scroll it end to end and count images, tables with merged cells, footnotes, and anything drawn rather than typed. Zero of all four means the native export is right and anything else is wasted effort; one or more of them means the `.docx` or zipped-HTML route, because the native export has nowhere to put them.
 2. **Deal with the review layer first.** Resolve the comments, accept or reject the suggestions, and take the document out of suggesting mode. Do it after the export and you are reconciling two documents by hand; do it before and the export is simply correct.
-3. **Decide where the images will live before you convert.** A Markdown file holds references, not pictures, so you need a directory and a path convention. Pandoc's `--extract-media` picks one for you; the add-on gives you `images/image1.png` placeholders to fill; the native export gives you neither, which is why the image-heavy document goes out as `.docx` or zipped HTML.
+3. **Decide where the images will live before you convert.** A Markdown file holds references, not pictures, so you need a directory and a path convention. Pandoc's `--extract-media` picks one for you; the add-on gives you `images/image1.png` placeholders to fill; the native export gives you neither.
 4. **Match the flavour to the destination.** If the target renders CommonMark and nothing else, your tables and strikethrough will not appear, no matter how well they converted. Establish what the receiving platform supports, then convert into that, not into whatever the tool writes by default.
-5. **Convert one representative document and read all of it.** Not the first screen — the appendix, the tables, the footnotes, the internal links. Ten minutes on the worst document you have tells you more than any comparison, this one included, and it is the only way to catch the things that failed quietly.
+5. **Convert one representative document and read all of it.** Not the first screen — the appendix, the tables, the footnotes, the internal links. It is the only way to catch the things that failed quietly.
 6. **Ask whether the document should stay in Docs.** If it is reviewed by people who will never open a pull request, exporting it to Markdown once a month is a treadmill. Convert what needs to live in the repository and leave the rest where the reviewers are.
 
-## Conclusion
-
-Getting Markdown out of Google Docs is now a solved problem for text and an unsolved one for everything else. File → Download → Markdown (.md) is free, native and correct for a document made of headings, paragraphs, lists and links; for images, merged tables and footnotes, download the `.docx` or the zipped HTML and convert that with a tool that has options — Pandoc if you want a script, a browser-side [Word to Markdown conversion](/word-to-markdown) if you want it done now without the file leaving your machine. And treat the comments, suggestions, page breaks, headers, footers and drawings as things you deal with in Docs before you export, because no converter can carry them and the ones that claim to are describing something else. The same warning holds for every hosted editor: [what an export from Notion, Obsidian or Confluence keeps](/blog/markdown-from-notion-obsidian-and-confluence) is the same question with different answers.
-
-## FAQ
-
-### Can Google Docs export Markdown natively?
-
-Yes. File → Download → Markdown (.md) writes a `.md` file, and File → Open imports one back as a Doc; both are on by default (checked on workspaceupdates.googleblog.com, 8 September 2026). Copy as Markdown and Paste from Markdown are also available on the right-click menu, but they are off until you tick Tools → Preferences → Enable Markdown.
-
-### Why are my images missing from the exported Markdown?
-
-Because a `.md` file is a single text file with no folder beside it, and Markdown's image syntax holds a path, not the picture. To get the images as real files, download the document as `.docx` and convert it with something that extracts media, or download it as zipped HTML, which arrives with an images directory in the archive.
-
-### Do comments and suggestions come across?
-
-No, on any route. Comments and replies are stored as separate Drive resources rather than as document content, so an export of the body text cannot include them; suggestions are a parallel layer that the export flattens to one reading. Resolve the comments and accept or reject the suggestions before you export.
-
-### Is it better to download as .docx and convert, or use the Markdown export?
-
-Use the Markdown export for a text document — it is one action and there is no second tool to get wrong. Use the `.docx` route when you need images extracted to a folder, control over the output flavour, tracked changes handled explicitly, or the same conversion repeated over many files in a script.
-
-### How do I convert only part of a Google Doc?
-
-Two ways. Select the text and use Copy as Markdown, having enabled Markdown in Tools → Preferences, then paste it wherever it is going. Or install the Docs to Markdown add-on, which converts a selection from a sidebar — and note its own warning that a table must be selected in full or the add-on will not see the containing table element.
-
-### Why did my headings come out as plain paragraphs?
-
-Because they were never headings. If somebody made a line bold and 18pt instead of applying the Heading 1 style, there is no heading in the document for a converter to find, and the Docs to Markdown add-on says exactly this in its own documentation. Apply real heading styles in Docs, then export again.
-
-### Can I automate Google Docs to Markdown for many documents?
-
-Yes, at two levels of effort. The Drive API can export any Doc directly to the `text/markdown` type, which gives you the native export in a script (checked on developers.google.com, 8 September 2026). For control over images, suggestions and Docs-specific features, read the document through the Docs API as structured JSON and generate the Markdown yourself — considerably more work, and the only route where you choose the losses.
+A wiki raises the same questions with different exports: [converting a Confluence page to Markdown](/blog/convert-confluence-page-to-markdown) goes through them.

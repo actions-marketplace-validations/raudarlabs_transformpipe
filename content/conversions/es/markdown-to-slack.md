@@ -29,7 +29,7 @@ Cada columna de una tabla se rellena hasta su celda más ancha, con una línea d
 - **Los enlaces a encabezados del propio documento** conservan sus palabras y pierden la dirección, porque un mensaje no tiene encabezados a los que saltar.
 - **El lenguaje de un bloque de código**, para el que los bloques de código de Slack no tienen sitio.
 - **Subíndices y superíndices**: `H~2~O` llega como H2O.
-- **Las imágenes sin dirección web** pasan a ser `_[description]_`, o `_[picture]_` si no tienen descripción; más detalles en [imágenes y enlaces que siguen funcionando](/blog/images-and-links-that-still-work).
+- **Las imágenes sin dirección web** pasan a ser `_[description]_`, o `_[picture]_` si no tienen descripción.
 - **El front matter** se elimina, los **wikienlaces** conservan sus palabras y **el HTML en bruto** conserva solo su texto.
 - **Los diagramas y las fórmulas** llegan como código fuente, con letra de código.
 

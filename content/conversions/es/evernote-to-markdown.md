@@ -88,7 +88,7 @@ Con este conversor, no. Cada nota se convierte en una sección de un único docu
 
 ### ¿Qué pasa con las imágenes y los adjuntos?
 
-Las imágenes se incrustan como URI de datos, así que el documento no necesita ninguna carpeta al lado. Cualquier otro adjunto se reduce a su nombre en cursiva. [Adónde van las imágenes cuando exportas un documento](/blog/pictures-in-a-document-export) explica lo que cuesta incrustarlas.
+Las imágenes se incrustan como URI de datos, así que el documento no necesita ninguna carpeta al lado. Cualquier otro adjunto se reduce a su nombre en cursiva.
 
 ### ¿Y el texto cifrado?
 

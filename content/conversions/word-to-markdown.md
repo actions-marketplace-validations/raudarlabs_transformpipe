@@ -28,6 +28,8 @@ A `.docx` is read for what each part of it is, not for how it looks on the page.
 - **Working footnotes.** The `[1]` and `↑` links point at anchors the Markdown lacks; these are not Markdown `[^1]` footnotes.
 - **A working table of contents.** Its entries arrive as links with page numbers, to bookmarks that are gone.
 
+The appearance and the page furniture are not a fault in the reading. Markdown has no syntax for a typeface, a size, a colour, a margin or a page, so there is nowhere to put them.
+
 ## An example
 
 A `.docx` with a Title-style line, a Heading 1, a paragraph with bold, italic, a footnote and a link, a nested list, a table and a photograph becomes this, the picture's base64 shortened:
@@ -55,6 +57,32 @@ The north gutter is **blocked** and two tiles are *cracked*.[\[1\]](#footnote-1)
 
 "Roof survey" stays a plain paragraph because it was in the Title style.
 
+## When headings and lists arrive as paragraphs
+
+In a `.docx` a paragraph does not say what it is. It names a style, or points at a definition kept elsewhere in the file, and the converter follows that reference. So two documents that look the same in Word can convert differently.
+
+- **A heading made by hand.** A line set large and bold from the toolbar names no heading style. The size is dropped and the line arrives as a bold paragraph. Give it Heading 1 to Heading 6 in Word and convert again.
+- **A list with no definition.** A list item is a paragraph that points at a numbering definition in `word/numbering.xml`, and the definition says whether each level is bulleted or numbered. When the file does not hold the definition a paragraph points at, nothing marks that paragraph as a list item: it arrives as an ordinary paragraph, and no warning is shown. Open the document in Word or LibreOffice, apply the list formatting again, save, and convert the saved copy.
+
+## What to settle in Word before converting
+
+What is dropped cannot be read back out of the Markdown, so these are worth a few minutes in Word first, while you can still see them.
+
+| In the Word file | What arrives | What to do |
+| --- | --- | --- |
+| Colour or highlighting that carries meaning, such as red for "not yet agreed" | The words, with nothing to tell them apart | Write the meaning into the text, "(not agreed)", before converting |
+| A header or footer line that matters: "Confidential", a version, a review date | Nothing | Copy it into the body |
+| A DRAFT watermark | Nothing | Say "Draft" in the first line |
+| A caption with an automatic number | An ordinary paragraph. The number is no longer worked out: it is the last one Word showed, or it is missing | Set the caption in italics under its picture afterwards, and drop the number or correct it by hand |
+| A cross-reference such as "see section 4.2 on page 11" | The text Word last showed, or a gap where it was | Name the section in words and take out the page number |
+| A table of contents | Links with page numbers that lead nowhere | Delete it |
+| A text box or pull quote | Its words, after the paragraph it was anchored to | Check that it reads in order there, and move it if not |
+| A chart or a SmartArt diagram | Nothing | Save it from Word as an image and insert that picture in its place |
+| A table with merged cells | Cells shifted left along the row | Count the columns in the result against Word and mend the row by hand |
+| Comments and tracked changes that record a review | No comments, and the changes as if all were accepted | Keep a marked-up copy, as a PDF or as the `.docx` itself |
+
+Keep the `.docx` afterwards. Which words were red, what the footer said and who deleted what are only in that file.
+
 ## Limits
 
 - `.docx` only, up to 50 MB. Several files dropped together count together and become one document, separated by rules.
@@ -67,7 +95,7 @@ The north gutter is **blocked** and two tiles are *cracked*.[\[1\]](#footnote-1)
 
 ### How do I convert a Word document (.docx) to Markdown (.md)?
 
-Drop the `.docx` here, check the preview and press Download .md. [How to convert DOCX to Markdown](/blog/convert-docx-to-markdown) compares this with Pandoc and with mammoth in your own code.
+Drop the `.docx` here, check the preview and press Download .md. The file is read in your browser, not uploaded.
 
 ### Can it convert an old .doc file?
 
@@ -87,4 +115,4 @@ Comments are dropped. Tracked changes come out as if all were accepted: inserted
 
 ### Which formatting is worth keeping?
 
-Less than it looks. [What not to keep from a .docx](/blog/what-not-to-keep-from-a-docx) goes through what Markdown cannot say and which losses matter.
+Less than it looks. Fonts, sizes, margins and page breaks describe a printed page, and the Markdown is no worse without them. What deserves work is whatever carried meaning without words: a colour code, a footer that says Confidential, a caption's number, a cross-reference, a review held in comments.

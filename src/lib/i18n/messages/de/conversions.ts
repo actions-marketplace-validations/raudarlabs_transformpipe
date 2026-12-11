@@ -60,7 +60,7 @@ export const conversions: Content['conversions'] = {
     short: 'CSV → MD',
     title: 'CSV in eine Markdown-Tabelle',
     blurb:
-      'Eine CSV oder TSV hochladen und eine Markdown-Tabelle bekommen, mit der ersten Zeile als Kopf und ausgerichteten Spalten.',
+      'Eine CSV oder TSV hochladen und eine Markdown-Tabelle bekommen, mit der ersten Zeile als Kopf.',
     hint: 'Eine .csv oder .tsv hochladen. Felder in Anführungszeichen, Kommas darin und Zeilenumbrüche in Zellen werden alle beherrscht.',
     seo: {
       title: 'CSV in Markdown-Tabelle umwandeln — TransformPipe',
@@ -87,11 +87,11 @@ export const conversions: Content['conversions'] = {
     title: 'Notion-Export in Markdown',
     blurb:
       'Die .zip aus Notions „Export as Markdown & CSV“ hochladen und jede Seite als eigenes Dokument erhalten, in Ordnern so verschachtelt wie in Notion — Datenbanken als Tabellen. Oder alles als ein Dokument.',
-    hint: 'Die .zip aus Notion hochladen. Jede Seite wird ein Abschnitt mit eigener Überschrift, in der ursprünglichen Reihenfolge; eine Datenbank wird eine Tabelle.',
+    hint: 'Die .zip aus Notion hochladen. Jede Seite wird ein eigenes Dokument, in Ordnern, oder ein Abschnitt eines einzigen Dokuments; eine Datenbank wird eine Tabelle.',
     seo: {
       title: 'Notion-Export in Markdown umwandeln — TransformPipe',
       description:
-        'Eine .zip aus Notions „Export as Markdown & CSV“ in ein Markdown-Dokument umwandeln, Seiten der Reihe nach mit Inhaltsverzeichnis. Läuft im Browser; nichts wird hochgeladen.',
+        'Eine .zip aus Notions „Export as Markdown & CSV“ in Markdown umwandeln: ein Dokument je Seite, in Ordnern, oder ein einziges Dokument. Läuft im Browser; nichts wird hochgeladen.',
     },
   },
   'confluence-to-markdown': {
@@ -100,11 +100,11 @@ export const conversions: Content['conversions'] = {
     title: 'Confluence-Export in Markdown',
     blurb:
       'Die .zip aus dem „Export → HTML“ eines Confluence-Space hochladen und jede Seite als eigenes Markdown erhalten, in Ordnern nach dem Seitenbaum des Space, Links zwischen den Seiten funktionieren weiter. Oder alles als ein Dokument.',
-    hint: 'Die .zip eines Confluence-Space-Exports hochladen. Jede Seite wird ein Abschnitt mit eigener Überschrift, in der ursprünglichen Reihenfolge.',
+    hint: 'Die .zip eines Confluence-Space-Exports hochladen. Jede Seite wird ein eigenes Dokument, in Ordnern, oder ein Abschnitt eines einzigen Dokuments.',
     seo: {
       title: 'Confluence-Export in Markdown umwandeln — TransformPipe',
       description:
-        'Eine .zip aus einem Confluence-HTML-Export in ein Markdown-Dokument umwandeln, Seiten der Reihe nach mit Inhaltsverzeichnis. Läuft im Browser; nichts wird hochgeladen.',
+        'Eine .zip aus einem Confluence-HTML-Export in Markdown umwandeln: ein Dokument je Seite, in Ordnern, oder ein einziges Dokument. Läuft im Browser; nichts wird hochgeladen.',
     },
   },
   'obsidian-to-markdown': {
@@ -113,11 +113,11 @@ export const conversions: Content['conversions'] = {
     title: 'Obsidian-Vault in Markdown',
     blurb:
       'Einen gezippten Obsidian-Vault hochladen und jede Notiz als eigenes Dokument erhalten, in den Ordnern des Vaults, Wikilinks als reiner Text. Oder alles als ein Dokument.',
-    hint: 'Die .zip eines Obsidian-Vault-Ordners hochladen. Jede Notiz wird ein Abschnitt mit eigener Überschrift, in der ursprünglichen Reihenfolge.',
+    hint: 'Die .zip eines Obsidian-Vault-Ordners hochladen. Jede Notiz wird ein eigenes Dokument, in den Ordnern des Vaults, oder ein Abschnitt eines einzigen Dokuments.',
     seo: {
       title: 'Obsidian-Vault in Markdown umwandeln — TransformPipe',
       description:
-        'Einen gezippten Obsidian-Vault in ein Markdown-Dokument umwandeln, Notizen der Reihe nach mit Inhaltsverzeichnis, Wikilinks als Text erhalten. Läuft im Browser; nichts wird hochgeladen.',
+        'Einen gezippten Obsidian-Vault in Markdown umwandeln: ein Dokument je Notiz oder ein einziges Dokument, Wikilinks als Text erhalten. Läuft im Browser; nichts wird hochgeladen.',
     },
   },
   'text-to-markdown': {
@@ -139,7 +139,7 @@ export const conversions: Content['conversions'] = {
     title: 'PowerPoint in Markdown',
     blurb:
       'Eine .pptx hochladen und pro Folie einen Abschnitt erhalten, in der Reihenfolge der Präsentation — samt Notizen, also der Hälfte eines Foliensatzes, die außerhalb des Raums niemand zu lesen bekommt.',
-    hint: 'Eine .pptx hochladen. Jede Folie wird ein Abschnitt unter ihrem eigenen Titel, Aufzählungen bleiben Aufzählungen und Tabellen bleiben Tabellen — die Notizen kommen zu jeder Folie mit.',
+    hint: 'Eine .pptx hochladen. Jede Folie wird ein Abschnitt unter ihrem eigenen Titel, auf der Folie gesetzte Aufzählungen bleiben Aufzählungen und Tabellen bleiben Tabellen — die Notizen kommen zu jeder Folie mit.',
     seo: {
       title: 'PowerPoint in Markdown umwandeln — TransformPipe',
       description:
@@ -165,7 +165,7 @@ export const conversions: Content['conversions'] = {
     title: 'Eine OpenDocument-Datei in Markdown',
     blurb:
       'Eine .odt hochladen — das Format von LibreOffice, OpenOffice und eines Google-Docs-Downloads — und Markdown mit ihren Überschriften, Listen, Tabellen, Fußnoten und Bildern erhalten.',
-    hint: 'Eine .odt hochladen. Dieses Format nennt seine Überschriftenebenen selbst, es wird also nichts geraten: Listen behalten ihre Verschachtelung, Tabellen bleiben Tabellen, Fußnoten bleiben Fußnoten.',
+    hint: 'Eine .odt hochladen. Dieses Format nennt seine Überschriftenebenen selbst, es wird also nichts geraten: Aufzählungslisten behalten ihre Verschachtelung, Tabellen bleiben Tabellen, Fußnoten bleiben Fußnoten.',
     seo: {
       title: 'ODT in Markdown umwandeln — TransformPipe',
       description:

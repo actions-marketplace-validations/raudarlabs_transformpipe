@@ -67,7 +67,7 @@ The north gutter is **blocked** and two tiles are *cracked*.[\[1\]](#footnote-1)
 
 ### Wie wandle ich ein Word-Dokument (.docx) in Markdown (.md) um?
 
-Legen Sie die `.docx` hier ab, prüfen Sie die Vorschau und klicken Sie auf „.md herunterladen“. [DOCX in Markdown umwandeln](/blog/convert-docx-to-markdown) vergleicht diesen Weg mit Pandoc und mit mammoth im eigenen Code.
+Legen Sie die `.docx` hier ab, prüfen Sie die Vorschau und klicken Sie auf „.md herunterladen“.
 
 ### Lässt sich eine alte .doc-Datei umwandeln?
 
@@ -87,4 +87,4 @@ Kommentare fallen weg. Verfolgte Änderungen kommen heraus, als wären sie alle 
 
 ### Welche Formatierung lohnt es sich zu behalten?
 
-Weniger, als es scheint. [Was von einer .docx nicht bleibt](/blog/what-not-to-keep-from-a-docx) geht durch, was Markdown nicht ausdrücken kann und welche Verluste wirklich zählen.
+Weniger, als es scheint.

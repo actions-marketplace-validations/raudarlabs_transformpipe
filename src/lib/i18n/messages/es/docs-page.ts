@@ -22,7 +22,7 @@ export const docsPage = {
 
   'docs.title': 'Todo lo que hace TransformPipe',
   'docs.lede':
-    'Entran quince formatos, de Word, PowerPoint y Excel a una exportación entera de Notion, Confluence u Obsidian — sale un documento en HTML, Markdown, texto plano o impreso. Desde esta página, desde un terminal, desde un pull request o desde un asistente. Esto es todo; nada de lo que hay aquí depende de un plan de pago.',
+    'Entran quince formatos, de Word, PowerPoint y Excel a una exportación entera de Notion, Confluence u Obsidian — sale un documento en HTML, Markdown, texto plano, Word, Confluence, Jira, Slack, EPUB o impreso. Desde esta página, desde un terminal, desde un pull request o desde un asistente. Esto es todo; nada de lo que hay aquí depende de un plan de pago.',
 
   /* Debajo de cada captura, después del pie. */
   'docs.shot.enlarge': '— clic para ampliar',
@@ -33,7 +33,7 @@ export const docsPage = {
   'docs.start.signedOut':
     'Suelta un archivo en el conversor y ya tienes el documento convertido y su descarga. Sin la sesión iniciada no se guarda nada y ninguna parte del archivo se envía a ningún sitio — la conversión ocurre en este navegador, en tu propia máquina.',
   'docs.start.signedIn':
-    'Inicia sesión con Google y esos mismos documentos te siguen de un dispositivo a otro, se pueden compartir por enlace o por dirección, y un script puede llegar a ellos con una clave API. Lo que hubieras convertido antes de iniciar sesión pasa a la cuenta por el camino.',
+    'Inicia sesión con Google, o con una dirección de correo y una contraseña, y los documentos que guardes te siguen de un dispositivo a otro, se pueden compartir por enlace o por dirección, y un script puede llegar a ellos con una clave API. Lo que hubieras convertido antes de iniciar sesión se queda en el historial de este navegador hasta que lo guardes.',
 
   /** `{menu}` es la entrada Conversor de la propia cabecera, en negrita. */
   'docs.converting.intro':
@@ -60,7 +60,7 @@ export const docsPage = {
   'docs.converting.source.emphasis': 'a',
   /** `{html}` y `{md}` son las dos extensiones. */
   'docs.converting.download':
-    'El botón de descarga lleva el formato que produjo la conversión —{html} en la página de Markdown, {md} en las demás— y la flecha que hay al lado guarda el resto: Markdown, HTML, texto plano e impresión. Imprimir construye el archivo exportado en un marco aparte y abre el diálogo del navegador, así que un PDF es el documento y no una captura de la aplicación que lo rodea; en papel la exportación pasa a una paleta clara, sea cual sea el tema de la aplicación.',
+    'El botón de descarga lleva el formato que produjo la conversión —{html} en la página de Markdown, {md} en las páginas que convierten a Markdown, y Word, Confluence, Jira, Slack o EPUB en las páginas que llevan su nombre— y la flecha que hay al lado guarda el resto: Markdown, Markdown para Obsidian, HTML, texto plano, Word, Confluence, Jira, Slack, EPUB e impresión. Imprimir construye el archivo exportado en un marco aparte y abre el diálogo del navegador, así que un PDF es el documento y no una captura de la aplicación que lo rodea; en papel la exportación pasa a una paleta clara, sea cual sea el tema de la aplicación.',
   'docs.converting.shot.source.alt':
     'La pestaña de código HTML con el documento autónomo',
   'docs.converting.shot.source.caption':
@@ -95,10 +95,10 @@ export const docsPage = {
    * de una fila — los códigos de formato se quedan en la página.
    */
   'docs.history.chips':
-    'Los filtros separan según de dónde viene cada documento: {all} al principio, luego uno por cada conversión que tenga filas de verdad, y {shared} para los archivos que te ha enviado alguien. La etiqueta de la fila dice lo mismo —{badge} en un archivo de Word—, así que una lista de treinta documentos sigue dejando claro cuál es cuál.',
+    'El menú de formatos junto a la búsqueda separa según de dónde viene cada documento: {all} al principio, luego una entrada por cada conversión que tenga filas de verdad, cada una con su recuento, y al lado el botón {shared} para los archivos que te ha enviado alguien. La etiqueta de la fila dice lo mismo —{badge} en un archivo de Word—, así que una lista de treinta documentos sigue dejando claro cuál es cuál.',
   'docs.history.chip.all': 'Todos los formatos',
   'docs.history.downloading':
-    'Descargar es un menú y no un filtro: solo se guarda el Markdown, y el HTML y el texto plano se construyen al momento, así que una misma fila puede entregar cualquiera de los tres sin guardar tres copias.',
+    'Descargar es un menú y no un filtro: solo se guarda el Markdown, y el HTML, el texto plano, el archivo de Word y las versiones para Confluence, Jira, Slack y EPUB se construyen al momento, así que una misma fila puede entregar cualquiera de ellos sin guardar una copia de cada uno.',
   'docs.history.selection':
     'Marca filas y aparece la barra de selección: unirlas en un solo documento, descargarlas o eliminarlas. Al unirlas se respeta el orden de la lista. Mayús marca todas las filas entre dos, como en un explorador de archivos, y Cmd o Ctrl sobre una fila marca solo esa.',
   'docs.history.folders':
@@ -108,7 +108,7 @@ export const docsPage = {
   'docs.history.trash':
     'Borrar pasa un documento a la {trash}, debajo de las carpetas, donde espera 14 días sin contar en tu almacenamiento. El aviso que lo dice tiene {undo}; en la {trash} puedes buscar, marcar varios y restaurarlos con su carpeta, su compartición y sus versiones, o borrarlos para siempre. Lo que borra un asistente, la API o la CLI también llega ahí.',
   'docs.history.folders.imports':
-    'Una exportación de Confluence, Notion u Obsidian llega en su propia carpeta: cada página es un documento, cada sección una carpeta, se mantiene el orden de la exportación y los enlaces entre páginas apuntan a las páginas guardadas.',
+    'Una exportación de Confluence, Notion u Obsidian llega en su propia carpeta: cada página es un documento, cada sección una carpeta, y se mantiene el orden de la exportación. En una exportación de Confluence, los enlaces entre páginas apuntan a las páginas guardadas; en una de Notion u Obsidian queda su texto.',
   'docs.history.shot.selection.alt':
     'Dos filas seleccionadas, con la barra de acciones en bloque',
   'docs.history.shot.selection.caption': 'Unir, descargar y eliminar en bloque.',
@@ -133,7 +133,7 @@ export const docsPage = {
   'docs.sharing.shot.password.caption':
     'Lo primero que ve el lector.',
   'docs.sharing.views':
-    'El diálogo dice cuántas veces se ha abierto el enlace, y la pestaña {views} junto a Comprobar lista cada apertura, la más reciente primero, indicando si fue la página compartida o la app. Cuenta aperturas, no personas, las tuyas incluidas, y un enlace que cualquiera puede abrir no registra nada sobre quién lo abrió. Para un enlace con personas concretas dice además cuál fue — cada dirección con sus aperturas, o que aún no lo ha abierto — y la página que leen les dice que el propietario puede verlo.',
+    'El diálogo dice cuántas veces se ha abierto el enlace, y la pestaña {views} junto a Comprobar lista las últimas 200 aperturas, la más reciente primero, indicando si fue la página compartida o la app. Cuenta aperturas, no personas, las tuyas incluidas, y un enlace que cualquiera puede abrir no registra nada sobre quién lo abrió. Para un enlace con personas concretas dice además cuál fue — cada dirección con sus aperturas, o que aún no lo ha abierto — y la página que leen les dice que el propietario puede verlo.',
   'docs.sharing.shot.views.alt':
     'La pestaña Vistas mostrando cuál de dos personas nombradas abrió un documento, y cuándo',
   'docs.sharing.shot.views.caption':
@@ -176,7 +176,7 @@ export const docsPage = {
    * las explicaciones de al lado. Los marcadores son parámetros de consulta y formas de JSON.
    */
   'docs.api.post':
-    'Markdown en el cuerpo ({name}) o JSON {json}. {share} lo publica en la misma llamada. {kindHtml}, {kindCsv}, {kindJson} o {word} convierten antes el cuerpo, así que una página, una hoja de cálculo, la respuesta de una API o un {docx} se pueden enviar tal cual. Cada conversión tiene su propio kind — quince en total, con el nombre de la página a la que pertenece — y un archivo que son bytes y no texto se envía como cuerpo.',
+    'Markdown en el cuerpo ({name}) o JSON {json}. {share} lo publica en la misma llamada. {kindHtml}, {kindCsv}, {kindJson} o {word} convierten antes el cuerpo, así que una página, una hoja de cálculo, la respuesta de una API o un {docx} se pueden enviar tal cual. Cada conversión tiene su propio kind — veinte en total, con el nombre de la página a la que pertenece — y un archivo que son bytes y no texto se envía como cuerpo.',
   'docs.api.list':
     'Los 5000 más recientes, con tamaños, recuentos, estado de lo compartido y la carpeta de cada uno. ?folder=<id> lo limita a una carpeta y todas las que tiene debajo; ?folder=none, a los documentos sin carpeta.',
   'docs.api.one': 'Los metadatos y el Markdown de origen.',
@@ -239,7 +239,7 @@ export const docsPage = {
   'docs.assistant.auth':
     'No hay ninguna clave que pegar. La primera llamada vuelve sin autorizar, tu asistente sigue ese camino hasta una página de aquí, e inicias sesión con la misma cuenta que ya usas y apruebas un cliente con nombre — por eso la página te dice en nombre de qué dirección va a actuar. Lo que obtiene es un token nuestro, válido para tus documentos y para nada más: no para tu cuenta, ni para tu inicio de sesión, ni para tus claves API. Desconéctalo desde el menú de la cuenta, en Conector MCP, y deja de funcionar en la llamada siguiente.',
   'docs.assistant.tools':
-    'Las herramientas son el mismo código de la API de arriba, llamado en el mismo proceso, así que una conversación y un script obtienen la misma respuesta. Seis casos exigen un `confirm: true` explícito, porque revelan algo, cambian lo que otros leen o destruyen: guardar o compartir un documento con un enlace público o con personas concretas, compartir una carpeta del mismo modo, guardar un documento o mover una carpeta a una carpeta compartida, actualizar uno que ya está compartido, eliminar un documento, que quita exactamente uno y para siempre, y eliminar una carpeta, que conserva lo que contenía salvo que se pida borrarlo también. Sin esa confirmación la llamada se rechaza y nada cambia.',
+    'Las herramientas son el mismo código de la API de arriba, llamado en el mismo proceso, así que una conversación y un script obtienen la misma respuesta. Seis casos exigen un `confirm: true` explícito, porque revelan algo, cambian lo que otros leen o destruyen: guardar o compartir un documento con un enlace público o con personas concretas, compartir una carpeta del mismo modo, guardar un documento o mover una carpeta a una carpeta compartida, actualizar uno que ya está compartido, eliminar un documento, que envía exactamente uno a la papelera durante 14 días, y eliminar una carpeta, que conserva lo que contenía salvo que se pida enviarlo también a la papelera. Sin esa confirmación la llamada se rechaza y nada cambia.',
   'docs.assistant.cards':
     'Un asistente que sabe dibujarlas recibe tarjetas en vez de párrafos. Un documento guardado o abierto llega como una tarjeta con sus cifras, sus primeras líneas y un botón que lo abre aquí; preguntar qué hay en la cuenta dibuja una lista cuyas filas abren un documento. Las carpetas y el uso de la cuenta se dibujan como una sola tarjeta — el almacenamiento y los documentos frente a sus límites y, debajo, el árbol de carpetas, cada una de las cuales se abre aquí; crear, renombrar, mover, compartir o eliminar una carpeta, o guardar documentos en ella, dibuja esa carpeta con lo que contiene y quién puede leerla; un resumen o una conversión se dibuja como tarjeta de documento, y una pregunta sobre TransformPipe muestra las secciones de la documentación de las que salió la respuesta, cada una un botón a su sitio en esta página. Compartir muestra quién puede abrir el documento y cuántas veces se ha abierto, con un botón para el enlace compartido; una actualización muestra las líneas que cambió; el historial es una línea de tiempo en la que cada texto anterior se lee con un botón; y una llamada rechazada por falta de confirmación vuelve como una tarjeta con un botón que la confirma. La respuesta en texto sigue igual debajo: un cliente que no dibuja nada no pierde nada.',
 
@@ -247,7 +247,7 @@ export const docsPage = {
   'docs.embed.intro':
     'Un iframe. Ningún script que cargar, nada que instalar y ninguna cuenta: la incrustación es anónima a propósito, porque una página de otro dominio capaz de alcanzar los documentos de alguien sería un cambio peor de lo que vale la comodidad.',
   'docs.embed.params':
-    '{conversion} elige cuál de las cinco, {theme} deja que la página anfitriona escoja la paleta en lugar de seguir al sistema del visitante, y el prefijo de idioma funciona como en todas partes — {locale}.',
+    '{conversion} elige cuál de las veinte conversiones, {theme} deja que la página anfitriona escoja la paleta en lugar de seguir al sistema del visitante, y el prefijo de idioma funciona como en todas partes — {locale}.',
   'docs.embed.messages':
     'El resultado sale por {post}: {ready} al cargar, luego {converted} con el nombre, el Markdown, el HTML y los recuentos, o {error}. Cada mensaje lleva {source}, porque una página que escucha en {window} oye a todos sus marcos y a sus propios scripts — y comprueba {origin} contra este sitio, que es la parte que nadie puede hacer por ti.',
   'docs.embed.frames':

@@ -84,7 +84,7 @@ Un link a una nota diventa le sue parole: il testo dopo la barra verticale, se c
 
 ### Le mie immagini vengono conservate?
 
-Sì, se il file è nello .zip, rientra nella quota e, se incorporato, non ha spazi nel nome. Un incorporamento viene trovato per nome, un’immagine Markdown per percorso e poi per nome. [Convertire un vault di Obsidian](/blog/convert-obsidian-vault-to-markdown) tratta il resto della sintassi di Obsidian.
+Sì, se il file è nello .zip, rientra nella quota e, se incorporato, non ha spazi nel nome. Un incorporamento viene trovato per nome, un’immagine Markdown per percorso e poi per nome.
 
 ### Proprietà e tag vengono conservati?
 

@@ -29,7 +29,7 @@ export const docs: Content['docs'] = {
   history: {
     title: 'Historial',
     summary:
-      'Carpetas en un árbol junto a la lista, con arrastrar y soltar y un menú contextual; búsqueda, columnas ordenables y un chip por conversión. Las filas se pueden combinar, mover, descargar en cualquier formato o eliminar en bloque.',
+      'Carpetas en un árbol junto a la lista, con arrastrar y soltar y un menú contextual; búsqueda, columnas ordenables y un menú de conversiones. Las filas se pueden combinar, mover, descargar en cualquier formato o eliminar en bloque.',
   },
   folders: {
     title: 'Carpetas',
@@ -39,17 +39,17 @@ export const docs: Content['docs'] = {
   sharing: {
     title: 'Compartir',
     summary:
-      'Un enlace que cualquiera puede abrir, o direcciones concretas que piden al lector iniciar sesión, para un documento o una carpeta entera que el lector puede guardar en su cuenta. Revocar elimina el token, así que un enlace ya enviado deja de funcionar. Un enlace puede caducar en una fecha o pedir contraseña, y la pestaña Vistas lista cada apertura.',
+      'Un enlace que cualquiera puede abrir, o direcciones concretas que piden al lector iniciar sesión, para un documento o una carpeta entera que el lector puede guardar en su cuenta. Revocar elimina el token, así que un enlace ya enviado deja de funcionar. Un enlace puede caducar en una fecha o pedir contraseña, y la pestaña Vistas lista las aperturas recientes.',
   },
   account: {
     title: 'Cuenta',
     summary:
-      'El inicio de sesión con Google, el tema y las claves API — que se muestran una vez, se guardan como hash y no pueden llegar a la cuenta ni a las claves mismas.',
+      'El inicio de sesión con Google o con una dirección de correo, el tema y las claves API — que se muestran una vez, se guardan como hash y no pueden llegar a la cuenta ni a las claves mismas.',
   },
   api: {
     title: 'API',
     summary:
-      'Todos los endpoints bajo /api/v1, qué devuelve cada uno y qué significan los estados de error.',
+      'Los endpoints bajo /api/v1, qué devuelve cada uno y qué significan los estados de error.',
   },
   webhooks: {
     title: 'Webhooks',
@@ -64,7 +64,7 @@ export const docs: Content['docs'] = {
   action: {
     title: 'GitHub Action',
     summary:
-      'Publica el Markdown que ha cambiado un pull request y comenta los enlaces en él. Todas sus entradas y los dos permisos que necesita.',
+      'Publica el Markdown que ha cambiado un pull request y comenta los enlaces en él. Sus entradas y los dos permisos que necesita.',
   },
   assistant: {
     title: 'MCP',

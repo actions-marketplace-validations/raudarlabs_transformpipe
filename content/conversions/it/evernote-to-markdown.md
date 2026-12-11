@@ -88,7 +88,7 @@ Non con questo convertitore. Ogni nota diventa una sezione di un unico documento
 
 ### Cosa succede alle immagini e agli allegati?
 
-Le immagini vengono incorporate come URI data, quindi il documento non ha bisogno di una cartella accanto. Ogni altro allegato si riduce al suo nome in corsivo. [Dove finiscono le immagini quando esporti un documento](/blog/pictures-in-a-document-export) spiega quanto costa incorporarle.
+Le immagini vengono incorporate come URI data, quindi il documento non ha bisogno di una cartella accanto. Ogni altro allegato si riduce al suo nome in corsivo.
 
 ### E il testo cifrato?
 

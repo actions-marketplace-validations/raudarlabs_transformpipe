@@ -55,7 +55,7 @@ Altro sulle macro in [convertire una pagina Confluence in Markdown](/blog/conver
 
 ### È un’app o un plugin di Confluence?
 
-No. In Confluence non si installa nulla e niente si collega a Confluence: si esporta lo spazio in HTML e si trascina qui lo .zip. [Le opzioni gratuite a confronto](/blog/free-confluence-to-markdown-converter) esamina anche le app del Marketplace.
+No. In Confluence non si installa nulla e niente si collega a Confluence: si esporta lo spazio in HTML e si trascina qui lo .zip. [Le opzioni gratuite a confronto](/blog/convert-confluence-page-to-markdown) esamina anche le app del Marketplace.
 
 ### Funziona con gli export di Confluence Cloud e Data Center?
 

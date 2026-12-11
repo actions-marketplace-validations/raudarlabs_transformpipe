@@ -110,7 +110,7 @@ Yes: tables, task lists, `~~strikethrough~~`, fenced code and bare links are rea
 
 ### Is my Markdown uploaded?
 
-No. It is converted in your browser and kept in this browser's storage; it reaches a server only if you sign in and press Save. [How to convert Markdown to HTML online](/blog/convert-markdown-to-html-online) shows how to check that for any converter.
+No. It is converted in your browser and kept in this browser's storage; it reaches a server only if you sign in and press Save.
 
 ### Can I use my own CSS?
 

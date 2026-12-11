@@ -1,20 +1,18 @@
 ---
 title: "Turndown vs five HTML-to-Markdown libraries: what each loses"
 description: "Six libraries side by side on tables, nested lists, code blocks and whitespace, with Turndown's addRule, keep and remove shown on the HTML that needs them."
-date: 2026-08-21
+date: 2026-09-09
 tag: Code
 keywords: html to markdown library, turndown, turndown addrule, node-html-markdown, html-to-md, html2text python, pandoc html to markdown
 ---
 
 The HTML you have to convert is never the HTML in the README. It has a `<div class="callout">` that means something, a code block made of two hundred `<span>` elements, a table with a merged header cell, and an empty paragraph every third element because a CMS put it there. Every library on this page will convert that page into Markdown. They will produce five different files, and the differences are not cosmetic.
 
-### TL;DR
+Pick by the shape of the input and where the code runs. In JavaScript that is Turndown with `turndown-plugin-gfm` when you need a rule per element, node-html-markdown where there is no DOM, and html-to-md when the converter has to be small. In Python it is html2text when the output is for reading. Pandoc as a subprocess is the answer when Markdown is not the last format the document has to become.
 
-Pick by the shape of the input and where the code runs. **Turndown** is the default for JavaScript because its rules are replaceable per element, which is the only thing that makes unusual HTML tractable — but tables need `turndown-plugin-gfm`. **node-html-markdown** carries its own parser (`node-html-parser`), so it runs where there is no DOM and handles tables without a plugin. **html-to-md** is the small, dependency-free option, and its `skipTags` default already drops page furniture. **html2text** is the Python answer when the output is for reading rather than round-tripping. **Pandoc** as a subprocess is the answer when Markdown is not the last format the document has to become.
+The mistake to avoid is not a missing feature. It is the assumption that these libraries are interchangeable, so the choice can be made late and changed cheaply. It cannot: configuration in this space is code, not flags, and the code is different per library. A rule that maps `<div class="warning">` onto a blockquote is thirty lines against Turndown's API and thirty different lines against node-html-markdown's.
 
-The failure that catches people is not a missing feature. It is the assumption that these libraries are interchangeable, so the choice can be made late and changed cheaply. It cannot: configuration in this space is code, not flags, and the code is different per library. A rule that maps `<div class="warning">` onto a blockquote is thirty lines against Turndown's API and thirty different lines against node-html-markdown's.
-
-The second thing worth knowing before you install anything is which of these libraries needs a DOM. Turndown works through one — in Node it brings `@mixmark-io/domino` as a dependency to supply it. That is convenient and it is also a constraint on where the code can run and how much memory a large document costs. The parser-owning libraries make the opposite trade. If you are choosing between tools rather than libraries, [the wider comparison of HTML to Markdown converters](/blog/best-html-to-markdown-converters) covers the extensions, the CLIs and the hosted options; this piece is about the code you import.
+The second thing worth knowing before you install anything is which of these libraries needs a DOM. Turndown works through one — in Node it brings `@mixmark-io/domino` as a dependency to supply it. That is convenient and it is also a constraint on where the code can run and how much memory a large document costs. The parser-owning libraries make the opposite trade.
 
 ## Six libraries, and what each one is
 
@@ -22,12 +20,12 @@ Four of these are libraries you call, one is a Python package with a CLI attache
 
 | Library | Language | Best for | Key capability | Licence |
 | --- | --- | --- | --- | --- |
-| Turndown | JavaScript | Per-element control over odd HTML | `addRule`, `keep`, `remove`, and three replacement options | Free, MIT |
-| turndown-plugin-gfm | JavaScript | Tables, strikethrough and task lists in Turndown | `gfm`, `tables`, `strikethrough`, `taskListItems` | Free, MIT |
-| node-html-markdown | TypeScript | Volume, and environments with no DOM | Bundles `node-html-parser`; a translator per element | Free, MIT |
-| html-to-md | JavaScript | A converter that is a detail in a bundle | Zero dependencies; `skipTags` and `aliasTags` | Free, MIT |
-| html2text | Python | Readable text output from a script or a shell | CLI and library; `--backquote-code-style`, `--body-width` | Free, GPLv3 |
-| Pandoc | Haskell binary | HTML that has to become more than Markdown | `-f html -t gfm`, reads standard input | Free, GPL |
+| Turndown | JavaScript | Per-element control over odd HTML | `addRule`, `keep`, `remove`, and three replacement options | MIT |
+| turndown-plugin-gfm | JavaScript | Tables, strikethrough and task lists in Turndown | `gfm`, `tables`, `strikethrough`, `taskListItems` | MIT |
+| node-html-markdown | TypeScript | Volume, and environments with no DOM | Bundles `node-html-parser`; a translator per element | MIT |
+| html-to-md | JavaScript | A converter that is a detail in a bundle | Zero dependencies; `skipTags` and `aliasTags` | MIT |
+| html2text | Python | Readable text output from a script or a shell | CLI and library; `--backquote-code-style`, `--body-width` | GPLv3 |
+| Pandoc | Haskell binary | HTML that has to become more than Markdown | `-f html -t gfm`, reads standard input | GPL |
 
 Two of the six are not really competing. `turndown-plugin-gfm` is part of Turndown for any realistic input, because HTML without tables is rare enough that treating table support as optional is a decision you will reverse. Pandoc is not a library at all in this context; it is a process, and the cost of using it is measured in process launches rather than in bundle bytes.
 
@@ -119,7 +117,7 @@ turndown.remove(['script', 'style', 'noscript', 'nav', 'footer']);
 
 `keep` means "put the original HTML in the Markdown". Block-level kept elements are separated from the surrounding content by blank lines, so the output is still valid Markdown structurally. What it is not is portable: raw HTML in a Markdown file survives only if the next renderer allows raw HTML, and is escaped into visible tag soup if it does not. Keeping an `<iframe>` is a bet on the destination.
 
-`remove` means the element and its contents are gone. Nothing is removed by default — that is the part worth writing on a sticky note. Turndown does not strip `<script>` for you. Feed it a saved web page and the script contents arrive in your Markdown as text, which is not a security problem in itself but is certainly an output problem, and it is the reason a lot of "why is there JavaScript in my Markdown" bug reports exist. If the HTML came from somewhere you do not control, removing script and style is the minimum, and [what sanitising actually has to cover](/blog/sanitising-markdown-safely) is worth reading before you trust the result of a conversion either way.
+`remove` means the element and its contents are gone. Nothing is removed by default — that is the part worth writing on a sticky note. Turndown does not strip `<script>` for you. Feed it a saved web page and the script contents arrive in your Markdown as text, which is not a security problem in itself but is certainly an output problem, and it is the reason a lot of "why is there JavaScript in my Markdown" bug reports exist. If the HTML came from somewhere you do not control, removing script and style is the minimum.
 
 The customisation hook for `keep` is `keepReplacement`, a replacement function like any other, so you can decide that a kept element is wrapped, indented or annotated rather than emitted verbatim.
 
@@ -159,7 +157,7 @@ turndown.use(gfm);
 
 `use` accepts a plugin or an array of them, and returns the service, so it chains with `addRule`. The selective form matters more than it looks: `tables` is the expensive rule in the set, and if you know the input has no tables — chat messages, comment bodies, editor paste handlers — leaving it out removes a whole class of edge case from the output.
 
-What the plugin cannot do is invent expressiveness Markdown lacks. GFM tables are a flat grid of plain cells: no `rowspan`, no `colspan`, no block content, no table inside a cell. [What actually survives when a table crosses formats](/blog/markdown-tables-that-survive-conversion) is the shape of the problem, and it applies to every library here equally.
+What the plugin cannot do is invent expressiveness Markdown lacks. GFM tables are a flat grid of plain cells: no `rowspan`, no `colspan`, no block content, no table inside a cell. That limit applies to every library here equally.
 
 ### Escaping, and the one override to be careful with
 
@@ -174,11 +172,11 @@ turndown.escape = (text) => text;
 
 That produces clean-looking Markdown that means something different from the HTML you started with. Underscores become emphasis, leading hyphens become list items, a line starting with `#` becomes a heading. If the Markdown is going straight into a diff for a human to read and never back through a renderer, it can be defensible. If it is going to be rendered, it is data corruption with a tidy appearance. The narrower fix — subtracting one character class from the default escaping rather than all of them — is almost always the right size of change.
 
-**Who Turndown is for.** JavaScript developers who need to control the output per element: editor paste handlers, browser extensions, importers reading a legacy CMS. Its ubiquity is a genuine feature, because when a page converts badly somebody has usually already published the rule.
+Turndown suits JavaScript code that has to control the output per element: editor paste handlers, browser extensions, importers reading a legacy CMS. Its ubiquity is a feature too, because when a page converts badly somebody has usually already published the rule.
 
 ## node-html-markdown: no DOM, one translator per element
 
-node-html-markdown is a TypeScript converter whose stated purpose is throughput. It depends on `node-html-parser` and uses the native `DOMParser` when one is available, controlled by the `preferNativeParser` option. That is the whole architectural difference from Turndown, and it decides three things: it runs in a worker or a serverless function with no DOM shim, its memory profile on a large document is a parse tree rather than a full DOM, and its extension API is its own rather than Turndown's.
+node-html-markdown is a TypeScript converter whose stated purpose is throughput. It parses with `node-html-parser`, which it carries as a dependency; the `preferNativeParser` option, off by default, makes it try the browser's native `DOMParser` first. That is the whole architectural difference from Turndown, and it decides three things: it runs in a worker or a serverless function with no DOM shim, its memory profile on a large document is a parse tree rather than a full DOM, and its extension API is its own rather than Turndown's.
 
 ```js
 import { NodeHtmlMarkdown } from 'node-html-markdown';
@@ -216,7 +214,7 @@ That last pair is where the API earns its keep. `postprocess` can return `PostPr
 
 The two options worth setting deliberately are `maxConsecutiveNewlines`, which is the whitespace control the other JavaScript libraries do not expose directly, and `keepDataImages`. A page with inlined base64 images will otherwise produce a Markdown file where a single image line is longer than the rest of the document combined.
 
-**Who it is for.** Bulk conversion, and any runtime without a DOM: a worker, an edge function, a queue consumer chewing through a crawl. It is also what this site's own converter runs on, for exactly that reason — the same code path in a browser tab and on a server.
+node-html-markdown suits bulk conversion and any runtime without a DOM: a worker, an edge function, a queue consumer chewing through a crawl. TransformPipe, this site's own tool, runs its [HTML to Markdown conversion](/html-to-markdown) on it for that reason: the same code path in a browser tab and on a server. It leaves `preferNativeParser` at `false`, so both sides parse with `node-html-parser`, and it adds one translator of its own, for checkbox inputs, because the library handles tables and strikethrough itself and task lists it does not.
 
 ## html-to-md: the small one, and the options that do the work
 
@@ -240,7 +238,7 @@ The defaults are unusually opinionated in a way that saves work: `skipTags` alre
 
 The third argument to `html2md` decides whether your arrays replace the built-in defaults outright rather than being merged with them. That is a bigger switch than it looks: pass `skipTags: ['div']` without it and you may still be relying on nine other defaults you never read.
 
-**Who it is for.** Front-end code where bundle size is a real constraint, and HTML that is reasonably well behaved. It is explicitly not the tool for badly nested or malformed markup — the library's own guidance is that it expects valid HTML, and it does not have a DOM parser standing behind it to repair the mess.
+html-to-md suits front-end code where bundle size is a real constraint, and HTML that is reasonably well behaved. It is explicitly not the tool for badly nested or malformed markup — the library's own guidance is that it expects valid HTML, and it does not have a DOM parser standing behind it to repair the mess.
 
 ## Outside JavaScript: html2text and Pandoc
 
@@ -270,13 +268,13 @@ Three flags carry most of the difference between output you can use and output y
 
 `--body-width` sets the number of characters per output line and takes `0` for no wrap. This is the flag that decides whether the Markdown is diffable. Hard-wrapped prose means a one-word edit rewraps a paragraph and the diff shows five changed lines. Set it to zero for anything going into version control.
 
-For tables there are three separate positions: `--pad-tables` pads cells to equal column width, `--bypass-tables` formats tables in HTML rather than Markdown syntax, and `--ignore-tables` ignores the table-related tags while keeping the rows. The last one is worth knowing about because it is the honest answer for tables that are being used for layout rather than data — you keep the content and abandon the grid.
+For tables there are three separate positions: `--pad-tables` pads cells to equal column width, `--bypass-tables` formats tables in HTML rather than Markdown syntax, and `--ignore-tables` ignores the table-related tags while keeping the rows. The last one is the answer for tables that are being used for layout rather than data — you keep the content and abandon the grid.
 
 Two more are worth a line. `--reference-links` uses reference-style links instead of inline ones, and `--protect-links` surrounds links with angle brackets so line wrapping cannot break them. `--escape-all` escapes all special characters: less readable, and it avoids the corner-case formatting failures.
 
 The licence is the thing to check first, not last. html2text is GPLv3, which some projects cannot take.
 
-**Who it is for.** Python code producing text for people or for an index: digests, notification bodies, email plain-text parts, a corpus for a search engine. If you need a faithful structural copy rather than a readable one, it is the wrong end of the trade.
+html2text suits Python code producing text for people or for an index: digests, notification bodies, email plain-text parts, a corpus for a search engine. If you need a faithful structural copy rather than a readable one, it is the wrong end of the trade.
 
 ### Pandoc as a subprocess
 
@@ -319,7 +317,7 @@ Four things about this pattern are worth being deliberate about.
 
 **The process is the cost.** One conversion is free. Ten thousand conversions is ten thousand process launches, each with its own startup, and that is the point at which an in-process library wins regardless of how good Pandoc's output is. Batch the work into fewer calls or use a library.
 
-**`maxBuffer` and the pipe are real limits.** A large document returned through a pipe has to fit in the buffer you allowed. The default in Node is not generous, and the failure mode is a truncated document rather than an exception you would notice in testing.
+**`maxBuffer` and the pipe are real limits.** A large document returned through a pipe has to fit in the buffer you allowed, which is why the Node sample above sets `maxBuffer` rather than relying on the default.
 
 **Never build the command as a string.** Passing an array, as above, means the HTML travels on standard input and no shell interprets any of it. Building `pandoc ... "${html}"` with interpolation is a command injection waiting for the first document containing a backtick.
 
@@ -327,7 +325,7 @@ Four things about this pattern are worth being deliberate about.
 
 The reason to accept all that is `-t gfm` and everything downstream of it. Pandoc reads HTML and writes to a long list of other formats, so the same pipeline that produces Markdown can produce DOCX, LaTeX or EPUB from the identical source, and `--sandbox` restricts filesystem access when the input is not yours. `--wrap=none` matters for the same reason `--body-width=0` does in html2text.
 
-**Who it is for.** Build pipelines, scheduled jobs, and any project where Markdown is one output among several. Not for a per-request conversion in a web service.
+Pandoc suits build pipelines, scheduled jobs, and any project where Markdown is one output among several. It is not for a per-request conversion in a web service.
 
 ## Tables, code blocks, nested lists and whitespace
 
@@ -339,24 +337,46 @@ This is the comparison that decides real projects, and it is not the one library
 | Code blocks | `codeBlockStyle: 'fenced'`, language read from a `language-*` class | `codeBlockStyle`, plus code-block-specific translators | `pre` and `code` in the supported-tag list | Indented by default; `--backquote-code-style` for fences | Fenced, with the language when the class says so |
 | Nested lists | Indents nested content, including the marker offset | Handled by the list translators | `ul`, `ol`, `li` supported | Handled, with wrapping controlled by `--wrap-list-items` | Handled |
 | Whitespace | Collapsed; `preformattedCode` for `code` | `maxConsecutiveNewlines`, `preserveWhitespace` per translator | Not directly exposed | `--body-width`, `--single-line-break` | `--wrap=none` |
-| Runs in a browser | Yes, and accepts a live DOM node | Yes, native `DOMParser` when available | Yes, through a bundler | No | No |
+| Runs in a browser | Yes, and accepts a live DOM node | Yes; native `DOMParser` only with `preferNativeParser` | Yes, through a bundler | No | No |
 | Parser | A DOM (`@mixmark-io/domino` in Node) | `node-html-parser` | Its own, dependency-free | Python's own | Pandoc's HTML reader |
 
 Four notes on reading that table.
 
 **Tables are a plugin decision, not a feature checkbox.** Turndown without `turndown-plugin-gfm` does not silently degrade a table into something readable — you get the cell text run together with the surrounding prose, which looks like the converter losing your data because that is what it is. This is the single most common Turndown surprise and it is entirely avoidable in one line.
 
-**Code blocks depend on the class name, not the tag.** Every syntax highlighter emits a code block as `<pre><code class="language-python">` wrapped around a nest of per-token `<span>` elements. A converter that reads the class gives you an annotated fence and highlighting at the other end; one that does not gives you a bare fence and a loss you will only notice when the page is published. [What a code block needs to survive conversion](/blog/code-blocks-in-markdown) is a short list, and the language class is the top of it.
+**Code blocks depend on the class name, not the tag.** Every syntax highlighter emits a code block as `<pre><code class="language-python">` wrapped around a nest of per-token `<span>` elements. A converter that reads the class gives you an annotated fence and highlighting at the other end; one that does not gives you a bare fence and a loss you will only notice when the page is published. What the language on a fence does once the Markdown is rendered is covered in [code blocks in Markdown](/blog/code-blocks-in-markdown).
 
 **Nested list indentation is where files stop being portable.** Markdown parsers disagree about how much indentation makes a child list rather than a code block, and a converter that indents nested content by a different amount than your renderer expects produces a document that looks right in one place and wrong in another. Convert a three-level list and open the result in the renderer that will actually publish it.
 
 **Whitespace is a diff problem before it is an appearance problem.** All five will produce something a browser renders identically. Only some of them produce something where a one-sentence edit shows up as a one-line diff. If the Markdown is going into a repository, whitespace control — `--wrap=none`, `--body-width=0`, `maxConsecutiveNewlines` — is not cosmetic configuration.
 
+## Finding the article is a separate job from translating it
+
+HTML to Markdown has two stages. The first is extraction: deciding which part of the document is the document. The second is translation: turning the elements you kept into Markdown syntax. Every library in this article does the second, and none of them has an extraction stage.
+
+A library converts what you give it, and a saved page is mostly not the article. Hand any of them a saved news page and you get the masthead, the navigation, the cookie notice, the subscription prompt, the related-articles list and a footer of sixty links, faithfully translated into Markdown, with the article somewhere in the middle. The conversion is correct and the output is useless. `remove` and `skipTags` help; they are not a content extractor.
+
+Extractors exist for this. Readability is the best known, and it is the machinery behind Firefox's Reader View: it takes a page and returns the article as cleaned HTML, which still needs a converter after it. It needs a DOM document to work on, so in Node it is paired with JSDOM; in a browser extension the live document is already there. The browser extensions that clip pages to Markdown are an extractor and a converter joined together, which is why they do better on a real web page than a bare library does. This site's [browser extension](/extension) is built that way: Readability picks out the article, and the node-html-markdown converter described above translates what is left.
+
+What skipping extraction costs depends on who reads the result. A person will not read it, and will blame the converter rather than the missing step. A search index or a model has just stored the same navigation menu once per page, which crowds out the content you meant to store. And across many pages the problem arrives at scale: a thousand documents, each starting with the same forty lines. The fix is always up front — an extractor before the converter, a tool that removes the structural furniture, or a selector that names the element you want. Deciding that afterwards means converting everything twice.
+
+## What HTML does not survive as Markdown
+
+Every library here will produce Markdown from your HTML. None can produce Markdown that means the same thing, because Markdown does not have the vocabulary. For each construct it has no words for, a converter has three options. It can drop the construct, which loses information silently. It can emit raw HTML, which keeps the information and makes the Markdown less portable, since the next tool down the line may escape it. Or it can approximate: a nested table becomes a flattened one, a styled `<span>` becomes plain text. Knowing which of the three your library picks is more useful than a feature list, because it is the difference between a file you can read and a file you have to repair.
+
+**Layout.** Markdown has no columns, no floats, no widths and no order other than the order of the text. A two-column comparison laid out with a grid becomes one column after another: everything from the left, then everything from the right. The words are all there and the relationship between them is gone. If the layout was carrying the meaning — a before-and-after, a side-by-side of two options — no converter option brings it back.
+
+**Classes, ids and inline styles.** These vanish, and they should: Markdown has no styling. But they are frequently the only thing marking a callout, a warning, a deprecated note or a pull quote. The `addRule` example with `<div class="warning">` earlier in this article is the available fix, and it is a rule per class, written by you, per site.
+
+**Nested tables and spanning cells.** GFM tables have no `rowspan` and no `colspan`, and a table nested in a cell has no representation at all. Converters variously flatten it, drop it, or leave raw `<table>` HTML in the middle of your Markdown.
+
+**Anything interactive.** Forms, buttons, `<details>` elements, tabs, accordions, embedded players, canvas, SVG. Markdown can hold a link to a thing but cannot hold the thing. Converters differ on whether they drop these or emit raw HTML, and raw HTML carries the same bet on the destination that `keep` does.
+
+**Relative URLs.** This one is quiet and it breaks things weeks later. A page written with `src="/img/diagram.png"` converts to Markdown with exactly that path, and that path now resolves against wherever the Markdown ends up, which is not the original site. Some tools rewrite relative URLs to absolute ones using the page's address; a bare library converting a file on disk has no address to work from. Check the first three links in any converted page.
+
 ## Where the obvious library answer fails
 
 The obvious answer in JavaScript is Turndown, and it is the right default. Here is where it, and the whole category, stops being enough.
-
-**A library converts what you give it, and a saved page is mostly not the article.** None of these tools has an extraction stage. Hand any of them a saved news page and you get the masthead, the navigation, the cookie notice, the subscription prompt, the related-articles list and a footer of sixty links, faithfully translated into Markdown, with the article somewhere in the middle. `remove` and `skipTags` help; they are not a content extractor. If the input is whole pages, you need something that finds the article first, and [saving a web page as Markdown](/blog/save-a-web-page-as-markdown) is a different job with different tools.
 
 **Configuration is code, and code is a maintenance cost.** Thirty rules mapping a site's class names onto Markdown constructs is a small program. It works until the site is redesigned, at which point the class names change and your converter silently stops recognising callouts. Nobody notices, because the output is still valid Markdown. Rule sets tied to somebody else's markup have an expiry date that is not written down anywhere.
 
@@ -366,47 +386,13 @@ The obvious answer in JavaScript is Turndown, and it is the right default. Here 
 
 **Nothing here sanitises.** Turndown removes no elements by default. A converter's job is translation, not safety, and Markdown that carries raw HTML through — because you used `keep`, or because the library emits raw HTML for what Markdown cannot express — is Markdown that can carry a `<script>` tag to the next renderer. The cost of getting this wrong is not a bad-looking file.
 
-**And the round trip is not a round trip.** Converting HTML to Markdown and back does not return the HTML you started with, in any of these libraries, ever. Layout, classes, ids, inline styles, spanning cells, forms and embeds have no Markdown representation. If somebody is expecting HTML in and equivalent HTML out, correct that expectation before writing code, because no configuration reaches it.
+**And the round trip is not a round trip.** Converting HTML to Markdown and back does not return the HTML you started with, in any of these libraries, ever. The layout, the classes and styles, the spanning cells and the interactive elements of the previous section are gone after the first step. If somebody is expecting HTML in and equivalent HTML out, correct that expectation before writing code, because no configuration reaches it.
 
-## How to choose a library
+## Six things to settle before you commit to a library
 
 1. **Start with where the code runs, because that eliminates options before any feature does.** A worker or an edge function with no DOM rules out the DOM-based path; a browser bundle with a size budget rules out anything that pulls a parser tree behind it; a build script rules nothing out and can shell to Pandoc.
-2. **Decide whether you need per-element rules, and be honest about it.** If the HTML is generated by one system you control, the defaults are probably enough and Turndown's rules API is complexity you will not use. If the HTML comes from many sources with meaningful class names, that API is the entire reason to choose it.
+2. **Decide whether you need per-element rules.** If the HTML is generated by one system you control, the defaults are probably enough and Turndown's rules API is complexity you will not use. If the HTML comes from many sources with meaningful class names, that API is the entire reason to choose it.
 3. **Convert your worst document before you commit, not your simplest.** Pick the page with a table, a highlighted code block, a three-level list and a callout. Whatever keeps those four keeps nearly everything else, and you will know in ten minutes rather than after two hundred documents.
 4. **Set the wrapping and whitespace options on day one.** `--wrap=none`, `--body-width=0`, `maxConsecutiveNewlines`: choosing these after the corpus is converted means converting it twice, because rewrapping changes every line of every file and buries the real changes.
 5. **Check the licence against your project before you check the features.** html2text is GPLv3 and Pandoc is GPL; Turndown, node-html-markdown and html-to-md are MIT. For a library you are shipping inside a product, that difference decides the shortlist regardless of output quality.
 6. **Write down what happens to what Markdown cannot express.** Dropped, kept as raw HTML, or approximated by a rule you wrote — pick deliberately per element class. Left undecided, the library picks for you, and it picks differently in each of the five.
-
-## Conclusion
-
-There is no best HTML to Markdown library, only a shortest distance between your input and the file you need. In JavaScript, start with Turndown and the GFM plugin, and reach for its rules API only when a class name is carrying meaning; move to node-html-markdown when there is no DOM or the volume is real; choose html-to-md when the converter is a detail in a bundle. In Python, html2text if the output is for reading and its GPLv3 licence is acceptable. Shell to Pandoc when Markdown is not the last format the document becomes. And when the job is one file rather than a pipeline, a library is the wrong shape of answer entirely — [TransformPipe's HTML to Markdown conversion](/html-to-markdown) runs in the browser with nothing uploaded and nothing installed, which is a faster route to the same Markdown than any `npm install`.
-
-## FAQ
-
-### What is the best HTML to Markdown library for JavaScript?
-
-Turndown, for most projects: it runs in the browser and in Node, and its rules API lets you override the handler for any element without forking the library. Add `turndown-plugin-gfm` unless you are certain the input has no tables. Choose node-html-markdown instead when there is no DOM available or you are converting in bulk.
-
-### Does Turndown support tables?
-
-Not in the core, which implements CommonMark, and CommonMark has no tables. `turndown-plugin-gfm` adds them, along with strikethrough and task list items; `turndownService.use(gfm)` enables all three, or you can import `tables` on its own. Without the plugin, a table's cell text is run together with the surrounding prose.
-
-### How do I make Turndown ignore an element?
-
-`remove(filter)` deletes the element and its contents, and takes a tag name, an array of tag names or a filter function. Nothing is removed by default, so `remove(['script', 'style', 'noscript'])` is worth adding to any converter that handles HTML you did not write. Use `keep(filter)` instead when you want the original HTML in the output rather than nothing.
-
-### What does blankReplacement do in Turndown?
-
-It decides what happens to nodes that contain only whitespace — the empty paragraphs a content management system leaves behind. The blank rule runs before every other rule, including yours, so an empty element never reaches a rule you wrote. Setting `blankReplacement: () => ''` removes those gaps, at the cost of losing block separation where an empty node was the only thing providing it.
-
-### Which HTML to Markdown libraries run in a browser?
-
-Turndown, node-html-markdown and html-to-md all do. Turndown will accept a live DOM element rather than a string, which is why browser extensions use it. html2text is Python and Pandoc is a binary, so neither runs client-side; converting in the browser without a build step means one of the JavaScript three, or [a converter page that already bundles one](/blog/best-html-to-markdown-converters).
-
-### What does --backquote-code-style do in html2text?
-
-It makes multi-line code blocks use triple-backquote fences instead of indentation. Without it you get indented blocks, which cannot carry a language annotation, or `[code]` markers if you passed `--mark-code`. Pair it with `--body-width=0` so the code is not hard-wrapped at the default line length.
-
-### Is it worth calling Pandoc from code instead of using a library?
-
-Yes when Markdown is not the only output — the same call can produce DOCX, LaTeX or EPUB from the same HTML — and no when you are converting per request. Each conversion is a process launch, so throughput is poor compared with an in-process library. Pass arguments as an array and the HTML on standard input, never as an interpolated shell string.

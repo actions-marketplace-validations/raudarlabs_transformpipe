@@ -46,7 +46,25 @@ const filesIn = (locale) => {
  * from. An article that carries it and has not changed is a false claim to a crawler, so it is not
  * a field to add by default.
  */
-const OPTIONAL_KEYS = ['updated'];
+const OPTIONAL_KEYS = ['updated', 'tested'];
+
+/*
+ * The day the blog's first article was committed. An article dated before it claims to be older
+ * than the site: fifty of the seventy first articles did, and it is one of the things the reset of
+ * 10 December 2026 removed (content/content-audit-2026-11-16.md).
+ */
+const FIRST_ARTICLE = '2026-09-08';
+
+/*
+ * The skeleton every one of those seventy articles was built on, refused by name.
+ *
+ * TL;DR in 70 of 70, FAQ in 63, Conclusion in 57, "How to choose" in 36, "Quick comparison: the
+ * cheat sheet" in 29, and under each tool the same card: Pros, Cons, Price, Technical details, Who
+ * should use it. A reader sees a form filled in, and so does a search engine comparing seventy
+ * pages. An article has the sections its subject needs, named for what is in them.
+ */
+const TEMPLATE_HEADING = /^#{2,4} (TL;DR|FAQ|Frequently asked questions|Conclusion|How to choose\b.*|Quick comparison\b.*)\s*$/im;
+const TEMPLATE_CARD = /^\*\*(Pros|Cons|Price|Technical details|Who should use it\??|Who is it for\??):?\*\*/im;
 
 /*
  * Everything inside a fence is a sample, not prose: a shell comment is not a heading.
@@ -131,6 +149,18 @@ for (const locale of LOCALES) {
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date ?? '')) {
       problems.push(`${name}: date "${data.date}" is not YYYY-MM-DD`);
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(data.date ?? '') && data.date < FIRST_ARTICLE) {
+      problems.push(`${name}: date ${data.date} is before the blog existed (${FIRST_ARTICLE})`);
+    }
+
+    const skeleton = prose.match(TEMPLATE_HEADING) ?? prose.match(TEMPLATE_CARD);
+
+    if (skeleton) {
+      problems.push(
+        `${name}: "${skeleton[0].trim()}" is the template's — name the section for what is in it, or drop it`
+      );
     }
 
     if (data.updated) {
@@ -315,10 +345,10 @@ for (const locale of LOCALES) {
         }
       }
 
-      if (words < 750) {
-        problems.push(`${name}: ${words} words — too thin to rank or to help`);
-      }
-
+      /*
+       * No minimum length. There was one, 750 words, and it is half of how the articles came to be
+       * two to thirteen times longer than their subject: an article is as long as its answer.
+       */
       if (links.length === 0) {
         problems.push(`${name}: no internal links`);
       }

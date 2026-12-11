@@ -79,7 +79,7 @@ Menü, Fußzeile, Stylesheet und Titel sind verschwunden, und die mitten im Absa
 - `.html`-, `.htm`- oder `.xhtml`-Dateien oder eingefügter HTML-Quelltext, bis zu 10 MB auf einmal. Mehrere Dateien zählen zusammen und werden zu einem Dokument, getrennt durch ein `---`.
 - Die Datei wird in Ihrem Browser umgewandelt und nicht hochgeladen. In Ihr Konto gelangt sie nur, wenn Sie angemeldet sind und auf Speichern klicken, und ein gespeichertes Dokument darf höchstens 4 MB groß sein.
 - Die Datei wird als UTF-8 gelesen, gleich was ihr `<meta charset>` angibt: Eine als Windows-1252 gespeicherte Seite zeigt Ersatzzeichen statt ihrer Umlaute.
-- Eine Artikelerkennung gibt es nicht: Cookie-Hinweise und Seitenleisten kommen mit. [HTML in Markdown umwandeln](/blog/convert-html-to-markdown) zeigt, wie Sie dieses Seitenmobiliar vorher entfernen.
+- Eine Artikelerkennung gibt es nicht: Cookie-Hinweise und Seitenleisten kommen mit.
 - Ein Codeblock braucht ein `<code>`, das allein in seinem `<pre>` steht, ohne Leerraum davor oder danach, und die Sprache stammt nur aus einer Klasse `language-…`. Ein `<pre>` ohne `<code>` wird zu Text, in dem nichts maskiert ist und dessen Zeilenumbrüche beim Rendern verschwinden.
 - Verbundene Zellen werden nicht aufgeteilt: Eine Zelle mit `colspan` oder `rowspan` belegt einen einzigen Platz, und der Rest der Zeile rückt nach links. Verschachtelte Tabellen werden flachgedrückt, und ein `<br>` in einer Zelle lässt deren Wörter zusammenlaufen.
 - Eine Liste innerhalb eines nummerierten Listenpunkts wird um zwei Leerzeichen eingerückt, weniger als CommonMark verlangt, und ist deshalb nicht mehr verschachtelt.

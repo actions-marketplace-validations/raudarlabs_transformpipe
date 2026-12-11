@@ -83,7 +83,7 @@ No. El `.ppt` es el formato binario anterior a 2007, y esta página solo lee el 
 
 ### ¿Se puede convertir Markdown a PowerPoint?
 
-No. Aquí nada genera un `.pptx`: un documento se descarga como Markdown, HTML, texto sin formato, Word, EPUB o en los formatos de Confluence, Jira y Slack. Las vías que compara [convertir PowerPoint a Markdown](/blog/convert-powerpoint-to-markdown) parten todas de una presentación.
+No. Aquí nada genera un `.pptx`: un documento se descarga como Markdown, HTML, texto sin formato, Word, EPUB o en los formatos de Confluence, Jira y Slack.
 
 ### ¿Se sube la presentación a algún servidor?
 

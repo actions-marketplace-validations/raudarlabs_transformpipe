@@ -190,6 +190,27 @@ export const DETAIL_LIMIT = 3000;
 
 const ENTRIES: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    title: 'A smaller blog: fourteen articles, in English',
+    body:
+      'The blog is fourteen articles now, in English. Fifty-six articles and every translated one were '
+      + 'removed: many covered the same ground as each other or as a tool page. Every old address '
+      + 'redirects to the article or the page that answers the same question. The fourteen that stay '
+      + 'lost their templated sections, and what they say about this site was checked against the '
+      + 'code. Each one now names its author, and the About page says who that is. The site itself '
+      + 'is still in five languages.',
+  },
+  {
+    date: '2026-12-10',
+    title: 'The manual says what the product does today',
+    body:
+      'The documentation and the product pages were read against the code, and sixty-one passages that '
+      + 'had fallen behind were corrected in all five languages. The ones that matter most: a '
+      + 'conversion reaches your account only when you press Save, a deleted document waits in the '
+      + 'Trash for 14 days, a read-only grant cannot summarise, the last ten versions of a document '
+      + 'are kept, and the 60 requests a minute are shared by all of an account’s keys.',
+  },
+  {
     date: '2026-11-16',
     title: 'A shorter footer that stays in your language',
     body:
@@ -456,13 +477,13 @@ Folders addressed to you by name appear under **Shared with me** in the history,
     body:
       'A Notion, Confluence or Obsidian export used to become one document — a Confluence section '
       + 'came out at 275,000 words, which nobody reads. Now every page is a document of its own, in a '
-      + 'folder that follows the export’s tree, links between pages and contents lists still working. '
+      + 'folder that follows the export’s tree, with contents lists still working and, in a Confluence export, the links between pages too. '
       + 'Folders can be made, renamed, moved and deleted in the history, and a large export no longer '
       + 'freezes the page while it converts.',
     detail: {
       en: {
         description:
-          'Notion, Confluence and Obsidian exports become folders of pages with working links, and the history gets folders you can rename, move and delete.',
+          'Notion, Confluence and Obsidian exports become folders of pages, and the history gets folders you can rename, move and delete.',
         keywords:
           'confluence export to markdown files, notion export folders, obsidian vault import, markdown folders, convert confluence space',
         body: `A Confluence space exported as HTML is hundreds of pages and a folder of attachments. Converting it to one document gave somebody a file of 275,000 words with a contents list on top: unreadable, unsearchable, and — at 4.5 MB — too large to keep in an account.
@@ -2809,7 +2830,7 @@ The API and the connector answer in one language, and that language is English. 
 
 And Spanish and Italian, for fifty-nine of the sixty-three. An article a language does not have is not listed in that language, not linked to, and claims no \`hreflang\`: a crawler follows an alternate that was never written and finds nothing, which is worse than claiming nothing at all.
 
-Related: [escaping characters in Markdown](/blog/markdown-escaping), and [CommonMark, GFM and the flavours](/blog/commonmark-gfm-and-the-flavours).`,
+Related: [CommonMark, GFM and the flavours](/blog/commonmark-gfm-and-the-flavours).`,
       },
       de: {
         title: 'Der ganze Blog liest sich auf Französisch',
@@ -2838,7 +2859,7 @@ Die API und der Konnektor antworten in einer Sprache, und diese Sprache ist Engl
 
 Und Spanisch und Italienisch, für neunundfünfzig der dreiundsechzig Stücke. Ein Artikel, den eine Sprache nicht hat, wird in ihr nicht geführt, nicht verlinkt und beansprucht kein \`hreflang\`: Ein Crawler folgt einer Alternative, die nie geschrieben wurde, und findet nichts — schlechter, als gar nichts zu behaupten.
 
-Weiter: [Zeichen in Markdown maskieren](/blog/markdown-escaping) und [CommonMark, GFM und die Dialekte](/blog/commonmark-gfm-and-the-flavours).`,
+Weiter: [CommonMark, GFM und die Dialekte](/blog/commonmark-gfm-and-the-flavours).`,
       },
       fr: {
         title: 'Tout le blog se lit en français',
@@ -2867,7 +2888,7 @@ L’API et le connecteur répondent dans une seule langue, et cette langue est l
 
 Et l’espagnol et l’italien, pour cinquante-neuf des soixante-trois textes. Un article qu’une langue n’a pas n’est pas listé dans cette langue, n’est pas lié et ne revendique aucun \`hreflang\` : un robot suit une alternative qui n’a jamais été écrite et ne trouve rien, ce qui est pire que de ne rien annoncer du tout.
 
-Autres lectures : [échapper les caractères en Markdown](/blog/markdown-escaping) et [CommonMark, GFM et les dialectes](/blog/commonmark-gfm-and-the-flavours).`,
+Autres lectures : [CommonMark, GFM et les dialectes](/blog/commonmark-gfm-and-the-flavours).`,
       },
       es: {
         title: 'Todo el blog se lee en francés',
@@ -2896,7 +2917,7 @@ La API y el conector responden en un solo idioma, y ese idioma es el inglés. Ta
 
 Y el español y el italiano, en cincuenta y nueve de los sesenta y tres textos. Un artículo que un idioma no tiene no se lista en ese idioma, no se enlaza y no reclama ningún \`hreflang\`: un rastreador sigue una alternativa que nunca se escribió y no encuentra nada, lo cual es peor que no afirmar nada.
 
-Relacionado: [escapar caracteres en Markdown](/blog/markdown-escaping) y [CommonMark, GFM y los dialectos](/blog/commonmark-gfm-and-the-flavours).`,
+Relacionado: [CommonMark, GFM y los dialectos](/blog/commonmark-gfm-and-the-flavours).`,
       },
       it: {
         title: 'Tutto il blog si legge in francese',
@@ -2925,7 +2946,7 @@ L’API e il connettore rispondono in una sola lingua, e quella lingua è l’in
 
 E lo spagnolo e l’italiano, per cinquantanove dei sessantatré pezzi. Un articolo che una lingua non ha non viene elencato in quella lingua, non viene collegato e non rivendica alcun \`hreflang\`: un crawler segue un’alternativa mai scritta e non trova nulla, il che è peggio che non dichiarare niente.
 
-Da leggere: [come si fa l’escape dei caratteri in Markdown](/blog/markdown-escaping) e [CommonMark, GFM e i dialetti](/blog/commonmark-gfm-and-the-flavours).`,
+Da leggere: [CommonMark, GFM e i dialetti](/blog/commonmark-gfm-and-the-flavours).`,
       },
     },
     body:
@@ -2962,9 +2983,7 @@ The check is read at the moment of the request rather than carried on your sessi
 
 A link can be published three ways: \`PUT /api/v1/documents/:id/share\`, \`POST /api/v1/documents?share=link\`, and the app's own \`PUT /api/documents/:id/share\`. Only the first of them asked. That is the actual fix here — the rule existed and had two holes in it, because a rule written three times is a rule maintained in one of them.
 
-It is one function now and all three call it. A refusal is a 403 that says what to do: confirm the address, and note that sharing with named addresses works either way.
-
-Related: [sharing a document as a link](/blog/share-a-markdown-document-as-a-link), and [whether an online converter is safe](/blog/is-an-online-converter-safe).`,
+It is one function now and all three call it. A refusal is a 403 that says what to do: confirm the address, and note that sharing with named addresses works either way.`,
       },
       de: {
         title: 'Ein öffentlicher Link wartet auf eine bestätigte Adresse',
@@ -2991,9 +3010,7 @@ Geprüft wird im Moment der Anfrage und nicht anhand Ihrer Sitzung. Eine Bestät
 
 Ein Link lässt sich auf drei Wegen veröffentlichen: \`PUT /api/v1/documents/:id/share\`, \`POST /api/v1/documents?share=link\` und der eigene Weg der App, \`PUT /api/documents/:id/share\`. Gefragt hat nur der erste. Das ist die eigentliche Korrektur: Die Regel gab es, und sie hatte zwei Löcher, weil eine dreimal geschriebene Regel nur an einer Stelle gepflegt wird.
 
-Jetzt ist es eine Funktion, und alle drei rufen sie auf. Eine Ablehnung ist ein 403, der sagt, was zu tun ist: die Adresse bestätigen — und dass das Teilen mit benannten Adressen so oder so funktioniert.
-
-Weiter: [ein Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe).`,
+Jetzt ist es eine Funktion, und alle drei rufen sie auf. Eine Ablehnung ist ein 403, der sagt, was zu tun ist: die Adresse bestätigen — und dass das Teilen mit benannten Adressen so oder so funktioniert.`,
       },
       fr: {
         title: 'Publier un lien public attend une adresse confirmée',
@@ -3020,9 +3037,7 @@ La vérification se lit au moment de la requête et n’est pas portée par votr
 
 Un lien se publie de trois façons : \`PUT /api/v1/documents/:id/share\`, \`POST /api/v1/documents?share=link\` et la voie propre à l’application, \`PUT /api/documents/:id/share\`. Seule la première demandait quelque chose. C’est là la vraie correction : la règle existait et avait deux trous, parce qu’une règle écrite trois fois n’est entretenue qu’à un seul endroit.
 
-C’est une seule fonction désormais, et les trois l’appellent. Un refus est un 403 qui dit quoi faire : confirmer l’adresse, en précisant que le partage avec des adresses nommées fonctionne de toute façon.
-
-Autres lectures : [partager un document sous forme de lien](/blog/share-a-markdown-document-as-a-link) et [si un convertisseur en ligne est sûr](/blog/is-an-online-converter-safe).`,
+C’est une seule fonction désormais, et les trois l’appellent. Un refus est un 403 qui dit quoi faire : confirmer l’adresse, en précisant que le partage avec des adresses nommées fonctionne de toute façon.`,
       },
       es: {
         title: 'Publicar un enlace público espera a una dirección confirmada',
@@ -3049,9 +3064,7 @@ La comprobación se lee en el momento de la petición y no viaja en tu sesión, 
 
 Un enlace se publica por tres caminos: \`PUT /api/v1/documents/:id/share\`, \`POST /api/v1/documents?share=link\` y el propio de la aplicación, \`PUT /api/documents/:id/share\`. Solo el primero preguntaba. Esa es la corrección de verdad: la regla existía y tenía dos agujeros, porque una regla escrita tres veces se mantiene en una sola.
 
-Ahora es una función, y las tres la llaman. Un rechazo es un 403 que dice qué hacer: confirmar la dirección, y avisa de que compartir con direcciones nombradas funciona de cualquier modo.
-
-Relacionado: [compartir un documento como enlace](/blog/share-a-markdown-document-as-a-link) y [si un conversor en línea es seguro](/blog/is-an-online-converter-safe).`,
+Ahora es una función, y las tres la llaman. Un rechazo es un 403 que dice qué hacer: confirmar la dirección, y avisa de que compartir con direcciones nombradas funciona de cualquier modo.`,
       },
       it: {
         title: 'Pubblicare un link pubblico attende un indirizzo confermato',
@@ -3078,9 +3091,7 @@ Il controllo viene letto nel momento della richiesta e non è portato dalla tua 
 
 Un link si pubblica in tre modi: \`PUT /api/v1/documents/:id/share\`, \`POST /api/v1/documents?share=link\` e la via propria dell’applicazione, \`PUT /api/documents/:id/share\`. Chiedeva soltanto il primo. È questa la correzione vera: la regola c’era e aveva due buchi, perché una regola scritta tre volte viene mantenuta in un punto solo.
 
-Ora è una funzione sola, e tutte e tre la chiamano. Un rifiuto è un 403 che dice che cosa fare: confermare l’indirizzo, e che la condivisione con indirizzi indicati funziona in ogni caso.
-
-Da leggere: [condividere un documento come link](/blog/share-a-markdown-document-as-a-link) e [se un convertitore online sia sicuro](/blog/is-an-online-converter-safe).`,
+Ora è una funzione sola, e tutte e tre la chiamano. Un rifiuto è un 403 che dice che cosa fare: confermare l’indirizzo, e che la condivisione con indirizzi indicati funziona in ogni caso.`,
       },
     },
     body:
@@ -3117,9 +3128,7 @@ They are counted by account where there is one and by address where there is not
 
 It does not queue. A request over the limit is refused, with the seconds to wait, and retrying is yours to do. It is also not a precise limiter: a row per caller per minute in Postgres means two calls arriving together can read the same count, which at this size is the right trade against running a second system beside the database.
 
-And a counter that cannot be reached counts as room to spare. A limiter that locks everybody out when its own table is unavailable is worse than the thing it was guarding against.
-
-Related: [sharing a document as a link](/blog/share-a-markdown-document-as-a-link), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+And a counter that cannot be reached counts as room to spare. A limiter that locks everybody out when its own table is unavailable is worse than the thing it was guarding against.`,
       },
       de: {
         title: 'Ein Tageslimit für Freigabe-Benachrichtigungen, ein Ratenlimit für den Rest',
@@ -3146,9 +3155,7 @@ Gezählt wird nach Konto, wo es eines gibt, und sonst nach Adresse: Ein außer K
 
 Es stellt nichts in eine Warteschlange. Eine Anfrage über dem Limit wird abgelehnt, mit den Sekunden, die zu warten sind; der erneute Versuch liegt bei Ihnen. Es ist auch kein exakter Begrenzer: Eine Zeile pro Aufrufer und Minute in Postgres heißt, dass zwei gleichzeitige Aufrufe denselben Stand lesen können — in dieser Größe der richtige Handel dafür, kein zweites System neben der Datenbank zu betreiben.
 
-Und ein Zähler, der nicht erreichbar ist, gilt als Luft nach oben. Ein Begrenzer, der alle aussperrt, sobald seine eigene Tabelle fehlt, ist schlimmer als das, wovor er schützen sollte.
-
-Weiter: [ein Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api).`,
+Und ein Zähler, der nicht erreichbar ist, gilt als Luft nach oben. Ein Begrenzer, der alle aussperrt, sobald seine eigene Tabelle fehlt, ist schlimmer als das, wovor er schützen sollte.`,
       },
       fr: {
         title: 'Une limite quotidienne sur les avis de partage, et une limite de débit pour le reste',
@@ -3175,9 +3182,7 @@ Ils sont comptés par compte lorsqu’il y en a un et par adresse sinon, de sort
 
 Cela ne met rien en file d’attente. Une requête au-dessus de la limite est refusée, avec les secondes à attendre, et le nouvel essai vous revient. Ce n’est pas non plus un limiteur exact : une ligne par appelant et par minute dans Postgres signifie que deux appels arrivés ensemble peuvent lire le même compte — à cette taille, le bon marché face à un second système tenu à côté de la base.
 
-Et un compteur inatteignable vaut de la marge. Un limiteur qui met tout le monde dehors dès que sa propre table manque est pire que ce dont il devait protéger.
-
-Autres lectures : [partager un document sous forme de lien](/blog/share-a-markdown-document-as-a-link) et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+Et un compteur inatteignable vaut de la marge. Un limiteur qui met tout le monde dehors dès que sa propre table manque est pire que ce dont il devait protéger.`,
       },
       es: {
         title: 'Un límite diario de avisos de compartición y un límite de peticiones para lo demás',
@@ -3204,9 +3209,7 @@ Se cuentan por cuenta cuando la hay y por dirección cuando no, de modo que un s
 
 No pone nada en cola. Una petición por encima del límite se rechaza, con los segundos que hay que esperar, y reintentar corre de tu cuenta. Tampoco es un limitador exacto: una fila por llamante y minuto en Postgres significa que dos llamadas que llegan juntas pueden leer la misma cifra, lo cual a este tamaño es el cambio correcto frente a mantener un segundo sistema al lado de la base de datos.
 
-Y un contador al que no se llega cuenta como margen de sobra. Un limitador que deja a todo el mundo fuera cuando falta su propia tabla es peor que aquello de lo que protegía.
-
-Relacionado: [compartir un documento como enlace](/blog/share-a-markdown-document-as-a-link) y [convertir documentos con una API](/blog/converting-documents-with-an-api).`,
+Y un contador al que no se llega cuenta como margen de sobra. Un limitador que deja a todo el mundo fuera cuando falta su propia tabla es peor que aquello de lo que protegía.`,
       },
       it: {
         title: 'Un limite giornaliero sugli avvisi di condivisione, e un limite di frequenza per il resto',
@@ -3233,9 +3236,7 @@ Vengono contati per account dove ce n’è uno e per indirizzo dove non c’è, 
 
 Non mette nulla in coda. Una richiesta oltre il limite viene rifiutata, con i secondi da aspettare, e riprovare tocca a te. Non è nemmeno un limitatore esatto: una riga per chiamante e per minuto in Postgres significa che due chiamate arrivate insieme possono leggere lo stesso conteggio, che a questa scala è lo scambio giusto rispetto a tenere un secondo sistema accanto al database.
 
-E un contatore irraggiungibile vale come margine disponibile. Un limitatore che chiude fuori tutti quando manca la sua stessa tabella è peggio di ciò da cui doveva proteggere.
-
-Da leggere: [condividere un documento come link](/blog/share-a-markdown-document-as-a-link) e [convertire documenti con un’API](/blog/converting-documents-with-an-api).`,
+E un contatore irraggiungibile vale come margine disponibile. Un limitatore che chiude fuori tutti quando manca la sua stessa tabella è peggio di ciò da cui doveva proteggere.`,
       },
     },
     body:
@@ -3270,9 +3271,7 @@ Nothing about the account's data is cached — \`/api\` is never stored, and nei
 
 ### It changes nothing if you do not install it
 
-The site is the same site. Installing is an option the browser offers once the page says it is installable; ignoring it costs nothing, and uninstalling leaves no trace beyond the browser's own cache.
-
-Related: [what a Markdown to HTML converter is for](/blog/markdown-to-html-converter), and [whether an online converter is safe](/blog/is-an-online-converter-safe).`,
+The site is the same site. Installing is an option the browser offers once the page says it is installable; ignoring it costs nothing, and uninstalling leaves no trace beyond the browser's own cache.`,
       },
       de: {
         title: 'Installieren Sie es, und es arbeitet ohne Netz',
@@ -3297,9 +3296,7 @@ Nichts von den Daten des Kontos liegt im Cache — \`/api\` wird nie gespeichert
 
 ### Ohne Installation ändert sich nichts
 
-Die Seite bleibt dieselbe Seite. Die Installation ist ein Angebot, das der Browser macht, sobald die Seite sich als installierbar meldet; sie zu ignorieren kostet nichts, und eine Deinstallation hinterlässt nichts außer dem Cache des Browsers selbst.
-
-Weiter: [wozu ein Markdown-nach-HTML-Konverter da ist](/blog/markdown-to-html-converter) und [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe).`,
+Die Seite bleibt dieselbe Seite. Die Installation ist ein Angebot, das der Browser macht, sobald die Seite sich als installierbar meldet; sie zu ignorieren kostet nichts, und eine Deinstallation hinterlässt nichts außer dem Cache des Browsers selbst.`,
       },
       fr: {
         title: 'Installez-le, et il fonctionne sans réseau',
@@ -3324,9 +3321,7 @@ Rien des données du compte n’est mis en cache — \`/api\` n’est jamais sto
 
 ### Sans installation, rien ne change
 
-Le site reste le même site. L’installation est une option que le navigateur propose dès que la page se déclare installable ; l’ignorer ne coûte rien, et la désinstallation ne laisse rien derrière elle, hormis le cache du navigateur lui-même.
-
-Autres lectures : [à quoi sert un convertisseur Markdown vers HTML](/blog/markdown-to-html-converter) et [si un convertisseur en ligne est sûr](/blog/is-an-online-converter-safe).`,
+Le site reste le même site. L’installation est une option que le navigateur propose dès que la page se déclare installable ; l’ignorer ne coûte rien, et la désinstallation ne laisse rien derrière elle, hormis le cache du navigateur lui-même.`,
       },
       es: {
         title: 'Instálalo y funciona sin red',
@@ -3351,9 +3346,7 @@ Nada de los datos de la cuenta se guarda en caché: \`/api\` no se almacena nunc
 
 ### Si no lo instala, no cambia nada
 
-El sitio es el mismo sitio. Instalar es una opción que el navegador ofrece en cuanto la página se declara instalable; ignorarla no cuesta nada, y desinstalar no deja rastro más allá de la caché del propio navegador.
-
-Relacionado: [para qué sirve un conversor de Markdown a HTML](/blog/markdown-to-html-converter) y [si un conversor en línea es seguro](/blog/is-an-online-converter-safe).`,
+El sitio es el mismo sitio. Instalar es una opción que el navegador ofrece en cuanto la página se declara instalable; ignorarla no cuesta nada, y desinstalar no deja rastro más allá de la caché del propio navegador.`,
       },
       it: {
         title: 'Installalo, e funziona senza rete',
@@ -3378,9 +3371,7 @@ Nulla dei dati dell’account finisce in cache: \`/api\` non viene mai memorizza
 
 ### Se non lo installi, non cambia nulla
 
-Il sito resta lo stesso sito. L’installazione è un’offerta che il browser fa non appena la pagina si dichiara installabile; ignorarla non costa niente, e disinstallare non lascia traccia oltre la cache del browser stesso.
-
-Da leggere: [a che cosa serve un convertitore da Markdown a HTML](/blog/markdown-to-html-converter) e [se un convertitore online sia sicuro](/blog/is-an-online-converter-safe).`,
+Il sito resta lo stesso sito. L’installazione è un’offerta che il browser fa non appena la pagina si dichiara installabile; ignorarla non costa niente, e disinstallare non lascia traccia oltre la cache del browser stesso.`,
       },
     },
     body:
@@ -3417,9 +3408,7 @@ An assistant that does not draw these yet gets exactly the sentences it always d
 
 Convert in either direction, save, list, search, summarise, share — privately, by link, or to named addresses — read a document's version history, and report what the account is using. A read-only connection is genuinely read-only: it cannot save, share or delete, and that is enforced on the credential rather than on the tools.
 
-Connect it at \`https://transformpipe.com/api/mcp\`. It signs in with your account; nothing is shared with the assistant's operator.
-
-Related: [converting documents from an assistant](/blog/converting-documents-from-an-assistant), and [the same thing with an API](/blog/converting-documents-with-an-api).`,
+Connect it at \`https://transformpipe.com/api/mcp\`. It signs in with your account; nothing is shared with the assistant's operator.`,
       },
       de: {
         title: 'Ein Dokument im Chat sieht aus wie ein Dokument',
@@ -3446,9 +3435,7 @@ Ein Assistent, der solche Karten noch nicht zeichnet, bekommt genau die Sätze, 
 
 In beide Richtungen konvertieren, speichern, auflisten, suchen, zusammenfassen, teilen — privat, per Link oder an benannte Adressen —, die Versionsgeschichte eines Dokuments lesen und melden, was das Konto verbraucht. Eine nur lesende Verbindung liest wirklich nur: sie kann nicht speichern, teilen oder löschen, und das wird an der Zugangsberechtigung durchgesetzt, nicht an den Werkzeugen.
 
-Verbinden Sie ihn unter \`https://transformpipe.com/api/mcp\`. Er meldet sich mit Ihrem Konto an; mit dem Betreiber des Assistenten wird nichts geteilt.
-
-Weiter: [Dokumente aus einem Assistenten heraus konvertieren](/blog/converting-documents-from-an-assistant) und [dasselbe über eine API](/blog/converting-documents-with-an-api).`,
+Verbinden Sie ihn unter \`https://transformpipe.com/api/mcp\`. Er meldet sich mit Ihrem Konto an; mit dem Betreiber des Assistenten wird nichts geteilt.`,
       },
       fr: {
         title: 'Un document dans une conversation ressemble à un document',
@@ -3475,9 +3462,7 @@ Un assistant qui ne dessine pas encore ces cartes reçoit exactement les phrases
 
 Convertir dans les deux sens, enregistrer, lister, chercher, résumer, partager — en privé, par lien ou à des adresses nommées —, lire l’historique des versions d’un document et rapporter ce que le compte consomme. Une connexion en lecture seule est vraiment en lecture seule : elle ne peut ni enregistrer, ni partager, ni supprimer, et c’est appliqué sur l’autorisation plutôt que sur les outils.
 
-Connectez-le à \`https://transformpipe.com/api/mcp\`. Il se connecte avec votre compte ; rien n’est partagé avec l’exploitant de l’assistant.
-
-Autres lectures : [convertir des documents depuis un assistant](/blog/converting-documents-from-an-assistant) et [la même chose avec une API](/blog/converting-documents-with-an-api).`,
+Connectez-le à \`https://transformpipe.com/api/mcp\`. Il se connecte avec votre compte ; rien n’est partagé avec l’exploitant de l’assistant.`,
       },
       es: {
         title: 'Un documento en un chat parece un documento',
@@ -3504,9 +3489,7 @@ Un asistente que todavía no dibuja estas tarjetas recibe exactamente las frases
 
 Convertir en los dos sentidos, guardar, listar, buscar, resumir, compartir —en privado, por enlace o con direcciones nombradas—, leer el historial de versiones de un documento e informar de lo que la cuenta consume. Una conexión de solo lectura es de verdad de solo lectura: no puede guardar, compartir ni borrar, y eso se impone sobre la credencial y no sobre las herramientas.
 
-Conéctalo en \`https://transformpipe.com/api/mcp\`. Entra con tu cuenta; nada se comparte con quien opera el asistente.
-
-Relacionado: [convertir documentos desde un asistente](/blog/converting-documents-from-an-assistant) y [lo mismo con una API](/blog/converting-documents-with-an-api).`,
+Conéctalo en \`https://transformpipe.com/api/mcp\`. Entra con tu cuenta; nada se comparte con quien opera el asistente.`,
       },
       it: {
         title: 'Un documento in una chat sembra un documento',
@@ -3533,9 +3516,7 @@ Un assistente che queste schede non le disegna ancora riceve esattamente le fras
 
 Convertire nei due sensi, salvare, elencare, cercare, riassumere, condividere — in privato, per link o verso indirizzi indicati —, leggere la cronologia delle versioni di un documento e riferire quanto consuma l’account. Una connessione in sola lettura è davvero in sola lettura: non può salvare, condividere o cancellare, e questo è imposto sulla credenziale e non sugli strumenti.
 
-Collegalo a \`https://transformpipe.com/api/mcp\`. Accede con il tuo account; con chi gestisce l’assistente non viene condiviso nulla.
-
-Da leggere: [convertire documenti da un assistente](/blog/converting-documents-from-an-assistant) e [la stessa cosa con un’API](/blog/converting-documents-with-an-api).`,
+Collegalo a \`https://transformpipe.com/api/mcp\`. Accede con il tuo account; con chi gestisce l’assistente non viene condiviso nulla.`,
       },
     },
     body:
@@ -3574,9 +3555,7 @@ A file that converted wrongly is the most useful thing there is — attach it if
 
 A shared document that should not be published has a faster route: every page a share link opens carries a "Report this document" link at its foot, which identifies the document without your having to describe it and needs no account. Questions about what is stored, and requests to delete an account and everything in it, go to the issues like anything else.
 
-The old \`/contact\` address redirects here permanently, so a link to it from anywhere still lands in the right place.
-
-Related: [Markdown tables that survive conversion](/blog/markdown-tables-that-survive-conversion), and [what not to keep from a \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+The old \`/contact\` address redirects here permanently, so a link to it from anywhere still lands in the right place.`,
       },
       de: {
         title: 'Kontakt heißt Support, und es beginnt mit dem Formular',
@@ -3603,9 +3582,7 @@ Eine Datei, die falsch konvertiert wurde, ist das Nützlichste überhaupt — h�
 
 Für ein geteiltes Dokument, das nicht veröffentlicht sein sollte, gibt es einen schnelleren Weg: Jede Seite, die ein Freigabelink öffnet, trägt am Fuß einen Link „Dieses Dokument melden". Er benennt das Dokument, ohne dass Sie es beschreiben müssen, und braucht kein Konto. Fragen dazu, was gespeichert wird, und die Bitte, ein Konto samt allem darin zu löschen, gehen wie alles andere in die Issues.
 
-Die alte Adresse \`/contact\` leitet dauerhaft hierher, ein Link darauf landet also weiterhin richtig.
-
-Weiter: [Markdown-Tabellen, die eine Konvertierung überleben](/blog/markdown-tables-that-survive-conversion) und [was ein Konverter aus einer \`.docx\` nicht behalten sollte](/blog/what-not-to-keep-from-a-docx).`,
+Die alte Adresse \`/contact\` leitet dauerhaft hierher, ein Link darauf landet also weiterhin richtig.`,
       },
       fr: {
         title: 'Contact devient Support, et la page s’ouvre sur le formulaire',
@@ -3632,9 +3609,7 @@ Un fichier qui s’est mal converti est la chose la plus utile qui soit — joig
 
 Un document partagé qui ne devrait pas être publié a une voie plus rapide : chaque page ouverte par un lien de partage porte en pied un lien « Signaler ce document », qui désigne le document sans que vous ayez à le décrire et ne demande aucun compte. Les questions sur ce qui est conservé, et les demandes de suppression d’un compte et de tout ce qu’il contient, passent par les tickets comme le reste.
 
-L’ancienne adresse \`/contact\` redirige ici de façon permanente : un lien qui la vise, d’où qu’il vienne, tombe toujours au bon endroit.
-
-Autres lectures : [des tableaux Markdown qui survivent à une conversion](/blog/markdown-tables-that-survive-conversion) et [ce qu’il ne faut pas garder d’un \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+L’ancienne adresse \`/contact\` redirige ici de façon permanente : un lien qui la vise, d’où qu’il vienne, tombe toujours au bon endroit.`,
       },
       es: {
         title: 'Contacto es Soporte, y abre por el formulario',
@@ -3661,9 +3636,7 @@ Un archivo que se convirtió mal es lo más útil que hay: adjúntalo si puedes 
 
 Un documento compartido que no debería estar publicado tiene una vía más rápida: cada página que abre un enlace compartido lleva al pie un enlace «Denunciar este documento», que identifica el documento sin que tengas que describirlo y no necesita cuenta. Las preguntas sobre qué se guarda, y las peticiones de borrar una cuenta con todo lo que contiene, van a las incidencias como cualquier otra cosa.
 
-La dirección antigua \`/contact\` redirige aquí de forma permanente, así que un enlace hacia ella, venga de donde venga, sigue cayendo en el sitio correcto.
-
-Relacionado: [tablas de Markdown que sobreviven a una conversión](/blog/markdown-tables-that-survive-conversion) y [qué no conviene conservar de un \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+La dirección antigua \`/contact\` redirige aquí de forma permanente, así que un enlace hacia ella, venga de donde venga, sigue cayendo en el sitio correcto.`,
       },
       it: {
         title: 'Contatti diventa Assistenza, e si apre sul modulo',
@@ -3690,9 +3663,7 @@ Un file convertito male è la cosa più utile che ci sia: allegalo se puoi condi
 
 Un documento condiviso che non dovrebbe essere pubblicato ha una via più rapida: ogni pagina aperta da un link di condivisione porta in fondo un link «Segnala questo documento», che identifica il documento senza che tu debba descriverlo e non richiede alcun account. Le domande su che cosa viene conservato, e le richieste di cancellare un account con tutto quello che contiene, vanno nelle issue come ogni altra cosa.
 
-Il vecchio indirizzo \`/contact\` reindirizza qui in modo permanente, quindi un link che punta a quello, da qualunque parte arrivi, finisce ancora nel posto giusto.
-
-Da leggere: [tabelle Markdown che sopravvivono a una conversione](/blog/markdown-tables-that-survive-conversion) e [che cosa non conservare da un \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+Il vecchio indirizzo \`/contact\` reindirizza qui in modo permanente, quindi un link che punta a quello, da qualunque parte arrivi, finisce ancora nel posto giusto.`,
       },
     },
     body:
@@ -3729,7 +3700,7 @@ Flex and grid, and nothing else. Space made by a margin on an inline-block, by a
 
 Converting a selection is also untouched: a selected range is cloned straight out of the document, so a stat row lifted as a selection can still arrive as \`39words\`. Press the button without selecting anything and the whole-page path gives you the spaces.
 
-Related: [saving a web page as Markdown](/blog/save-a-web-page-as-markdown), and [Turndown and the HTML-to-Markdown libraries](/blog/turndown-and-html-to-markdown-libraries).`,
+Related: [Turndown and the HTML-to-Markdown libraries](/blog/turndown-and-html-to-markdown-libraries).`,
       },
       de: {
         title: 'Wörter, die das CSS auseinanderhielt, bleiben auseinander',
@@ -3756,7 +3727,7 @@ Flex und Grid, und nichts weiter. Abstand, der von einem Margin an einem Inline-
 
 Auch eine Markierung bleibt unberührt: Ein markierter Bereich wird direkt aus dem Dokument geklont, eine als Markierung gehobene Kennzahlenzeile kann also nach wie vor als \`39words\` ankommen. Drücken Sie den Knopf, ohne etwas zu markieren, dann geht es über den Weg für die ganze Seite — und die Leerzeichen sind da.
 
-Weiter: [eine Webseite als Markdown sichern](/blog/save-a-web-page-as-markdown) und [Turndown und die HTML-nach-Markdown-Bibliotheken](/blog/turndown-and-html-to-markdown-libraries).`,
+Weiter: [Turndown und die HTML-nach-Markdown-Bibliotheken](/blog/turndown-and-html-to-markdown-libraries).`,
       },
       fr: {
         title: 'Les mots que le CSS tenait séparés le restent',
@@ -3783,7 +3754,7 @@ Flex et grid, et rien d’autre. Un écart produit par une marge sur un inline-b
 
 Convertir une sélection reste également intact : une plage sélectionnée est clonée directement depuis le document, une ligne de statistiques prise en sélection peut donc encore arriver en \`39words\`. Appuyez sur le bouton sans rien sélectionner et la voie page entière vous rend les espaces.
 
-Autres lectures : [enregistrer une page web en Markdown](/blog/save-a-web-page-as-markdown) et [Turndown et les bibliothèques HTML vers Markdown](/blog/turndown-and-html-to-markdown-libraries).`,
+Autres lectures : [Turndown et les bibliothèques HTML vers Markdown](/blog/turndown-and-html-to-markdown-libraries).`,
       },
       es: {
         title: 'Las palabras que el CSS mantenía separadas siguen separadas',
@@ -3810,7 +3781,7 @@ Flex y grid, y nada más. El espacio que produce un margen en un inline-block, u
 
 Convertir una selección tampoco cambia: un rango seleccionado se clona directamente del documento, así que una fila de cifras levantada como selección todavía puede llegar como \`39words\`. Pulsa el botón sin seleccionar nada y la vía de página entera te devuelve los espacios.
 
-Relacionado: [guardar una página web como Markdown](/blog/save-a-web-page-as-markdown) y [Turndown y las bibliotecas de HTML a Markdown](/blog/turndown-and-html-to-markdown-libraries).`,
+Relacionado: [Turndown y las bibliotecas de HTML a Markdown](/blog/turndown-and-html-to-markdown-libraries).`,
       },
       it: {
         title: 'Le parole che il CSS teneva separate restano separate',
@@ -3837,7 +3808,7 @@ Flex e grid, e nient’altro. Lo spazio prodotto da un margine su un inline-bloc
 
 Nemmeno la conversione di una selezione cambia: un intervallo selezionato viene clonato direttamente dal documento, quindi una riga di conteggi presa come selezione può ancora arrivare come \`39words\`. Premi il pulsante senza selezionare nulla e la via della pagina intera ti restituisce gli spazi.
 
-Da leggere: [salvare una pagina web come Markdown](/blog/save-a-web-page-as-markdown) e [Turndown e le librerie da HTML a Markdown](/blog/turndown-and-html-to-markdown-libraries).`,
+Da leggere: [Turndown e le librerie da HTML a Markdown](/blog/turndown-and-html-to-markdown-libraries).`,
       },
     },
     body:
@@ -3873,9 +3844,7 @@ Signed out, none of those sit there disabled explaining themselves: they open th
 
 A link that anybody may open is \`/s/<token>\`, rendered by the server, running no script, and cacheable — which is what keeps a popular document off the database. A document shared with named addresses cannot be handed to a reader nobody has identified, so that link sends you to \`/open/<token>\`, the app's own view, which knows how to ask you to sign in as the address it was shared with.
 
-Neither is indexed. Both carry a "Report this document" link at the foot, and a link that was never shared or has since been revoked says so rather than showing a stale page.
-
-Related: [sharing a document as a link](/blog/share-a-markdown-document-as-a-link), and [turning AI output into a shareable page](/blog/ai-output-to-a-shareable-page).`,
+Neither is indexed. Both carry a "Report this document" link at the foot, and a link that was never shared or has since been revoked says so rather than showing a stale page.`,
       },
       de: {
         title: 'Ein Dokument, das jemand mit Ihnen geteilt hat, ist ein Dokument',
@@ -3900,9 +3869,7 @@ Abgemeldet steht keiner dieser Knöpfe ausgegraut da und erklärt sich: Sie öff
 
 Ein Link, den jeder öffnen darf, ist \`/s/<token>\`: vom Server gebaut, ohne jedes Skript, und zwischenspeicherbar — was ein viel gelesenes Dokument von der Datenbank fernhält. Ein Dokument, das für benannte Adressen geteilt ist, lässt sich keinem unbekannten Leser aushändigen; dieser Link schickt Sie deshalb auf \`/open/<token>\`, die eigene Ansicht der App, die Sie mit der Adresse anmelden kann, für die geteilt wurde.
 
-Indexiert wird keine der beiden. Beide tragen am Fuß einen Link „Dieses Dokument melden", und ein Link, der nie geteilt oder inzwischen widerrufen wurde, sagt das, statt eine veraltete Seite zu zeigen.
-
-Weiter: [ein Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [aus einer KI-Ausgabe eine teilbare Seite machen](/blog/ai-output-to-a-shareable-page).`,
+Indexiert wird keine der beiden. Beide tragen am Fuß einen Link „Dieses Dokument melden", und ein Link, der nie geteilt oder inzwischen widerrufen wurde, sagt das, statt eine veraltete Seite zu zeigen.`,
       },
       fr: {
         title: 'Un document que quelqu’un a partagé avec vous est un document',
@@ -3927,9 +3894,7 @@ Déconnecté, aucun de ces boutons ne reste là, désactivé, à s’expliquer :
 
 Un lien que n’importe qui peut ouvrir est \`/s/<token>\`, produit par le serveur, sans aucun script, et mis en cache — ce qui tient un document populaire à l’écart de la base de données. Un document partagé avec des adresses nommées ne peut pas être remis à un lecteur que personne n’a identifié ; ce lien vous envoie donc vers \`/open/<token>\`, la vue propre de l’application, qui sait vous demander de vous connecter avec l’adresse à qui il a été partagé.
 
-Ni l’une ni l’autre n’est indexée. Les deux portent en bas un lien « Signaler ce document », et un lien qui n’a jamais été partagé ou qui a depuis été révoqué le dit, plutôt que d’afficher une page obsolète.
-
-Autres lectures : [partager un document sous forme de lien](/blog/share-a-markdown-document-as-a-link), et [transformer une sortie d’IA en page partageable](/blog/ai-output-to-a-shareable-page).`,
+Ni l’une ni l’autre n’est indexée. Les deux portent en bas un lien « Signaler ce document », et un lien qui n’a jamais été partagé ou qui a depuis été révoqué le dit, plutôt que d’afficher une page obsolète.`,
       },
       es: {
         title: 'Un documento que alguien ha compartido contigo es un documento',
@@ -3954,9 +3919,7 @@ Sin haber iniciado sesión, ninguno de esos botones se queda ahí deshabilitado 
 
 Un enlace que cualquiera puede abrir es \`/s/<token>\`, generado por el servidor, sin ejecutar ningún script y susceptible de almacenarse en caché — lo que mantiene fuera de la base de datos a un documento muy visitado. Un documento compartido con direcciones concretas no se le puede entregar a un lector no identificado, así que ese enlace lo envía a \`/open/<token>\`, la vista propia de la aplicación, que sabe pedirle que inicie sesión con la dirección con la que se compartió.
 
-Ninguna de las dos se indexa. Ambas llevan al pie un enlace para informar de este documento, y un enlace que nunca se compartió o que ya se revocó lo dice, en lugar de mostrar una página obsoleta.
-
-Relacionado: [compartir un documento como enlace](/blog/share-a-markdown-document-as-a-link) y [convertir una salida de IA en una página que se pueda compartir](/blog/ai-output-to-a-shareable-page).`,
+Ninguna de las dos se indexa. Ambas llevan al pie un enlace para informar de este documento, y un enlace que nunca se compartió o que ya se revocó lo dice, en lugar de mostrar una página obsoleta.`,
       },
       it: {
         title: 'Un documento che qualcuno ha condiviso con te è un documento',
@@ -3981,9 +3944,7 @@ Da disconnesso, nessuno di questi pulsanti resta lì disattivato a spiegarsi: ap
 
 Un link che chiunque può aprire è \`/s/<token>\`, generato dal server, senza eseguire alcun script, e memorizzabile nella cache — il che è ciò che tiene un documento popolare fuori dal database. Un documento condiviso con indirizzi nominati non può essere dato a un lettore che nessuno ha identificato, quindi quel link ti manda a \`/open/<token>\`, la vista propria dell'app, che sa chiederti di accedere con l'indirizzo con cui è stato condiviso.
 
-Nessuna delle due è indicizzata. Entrambe portano in fondo un link «Segnala questo documento», e un link che non è mai stato condiviso o che è stato revocato lo dice, invece di mostrare una pagina obsoleta.
-
-Da leggere: [condividere un documento come link](/blog/share-a-markdown-document-as-a-link), e [trasformare l'output di un'AI in una pagina condivisibile](/blog/ai-output-to-a-shareable-page).`,
+Nessuna delle due è indicizzata. Entrambe portano in fondo un link «Segnala questo documento», e un link che non è mai stato condiviso o che è stato revocato lo dice, invece di mostrare una pagina obsoleta.`,
       },
     },
     body:
@@ -4021,9 +3982,7 @@ Their addresses are built from the request rather than written down. The specifi
 
 Every message to \`/api/mcp\` needs a token, the handshake included, so a client reads this identity once it is connected rather than while somebody is still choosing. It was tried the other way and undone the same night: an unauthenticated handshake made Claude's own **Add custom connector** dialogue conclude there was no sign-in here, warn that anybody with the URL could use the connector, and offer a field for an API key this server does not take.
 
-So the 401 stays first. It is how a client learns there is an account behind the address at all — it names the discovery document and the scopes, and the sign-in starts from there. Nothing about anybody's documents is readable without that token, which is the part worth more than a picture in a directory.
-
-Related: [converting documents from an assistant](/blog/converting-documents-from-an-assistant), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+So the 401 stays first. It is how a client learns there is an account behind the address at all — it names the discovery document and the scopes, and the sign-in starts from there. Nothing about anybody's documents is readable without that token, which is the part worth more than a picture in a directory.`,
       },
       de: {
         title: 'Der Connector sagt, wer er ist',
@@ -4050,9 +4009,7 @@ Die Adressen dazu werden aus der Anfrage gebaut, statt fest hinterlegt zu sein. 
 
 Jede Nachricht an \`/api/mcp\` braucht ein Token, der Handschlag eingeschlossen. Ein Client liest diese Identität also, sobald er verbunden ist, und nicht schon während der Auswahl. Der umgekehrte Weg war kurz in Betrieb und noch in derselben Nacht zurückgenommen: Ein Handschlag ohne Token brachte Claudes eigenen Dialog **Add custom connector** zu dem Schluss, hier gebe es keine Anmeldung — er warnte, jeder mit der URL könne den Connector benutzen, und bot ein Feld für einen API-Schlüssel an, den dieser Server nicht annimmt.
 
-Der 401 bleibt deshalb vorne. Er ist der Weg, auf dem ein Client überhaupt erfährt, dass hinter der Adresse ein Konto steht: Er nennt das Discovery-Dokument und die Berechtigungen, und von dort beginnt die Anmeldung. Ohne dieses Token ist von den Dokumenten nichts lesbar — und das ist mehr wert als ein Bild in einem Verzeichnis.
-
-Weiter: [Dokumente aus einem Assistenten konvertieren](/blog/converting-documents-from-an-assistant) und [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api).`,
+Der 401 bleibt deshalb vorne. Er ist der Weg, auf dem ein Client überhaupt erfährt, dass hinter der Adresse ein Konto steht: Er nennt das Discovery-Dokument und die Berechtigungen, und von dort beginnt die Anmeldung. Ohne dieses Token ist von den Dokumenten nichts lesbar — und das ist mehr wert als ein Bild in einem Verzeichnis.`,
       },
       fr: {
         title: 'Le connecteur dit qui il est',
@@ -4079,9 +4036,7 @@ Leurs adresses sont construites à partir de la requête plutôt qu’écrites e
 
 Chaque message vers \`/api/mcp\` a besoin d’un jeton, poignée de main comprise, si bien qu’un client lit cette identité une fois connecté plutôt que pendant qu’il choisit encore. L’inverse a été essayé et annulé la même nuit : une poignée de main sans authentification amenait la boîte de dialogue **Add custom connector** de Claude à conclure qu’il n’y avait ici aucune connexion, à avertir que n’importe qui muni de l’URL pourrait utiliser le connecteur, et à proposer un champ pour une clé d’API que ce serveur n’accepte pas.
 
-Le 401 reste donc en premier. C’est ainsi qu’un client apprend qu’il existe un compte derrière cette adresse : il nomme le document de découverte et les autorisations, et la connexion commence à partir de là. Rien des documents de personne n’est lisible sans ce jeton — et cela vaut plus qu’une image dans un annuaire.
-
-Autres lectures : [convertir des documents depuis un assistant](/blog/converting-documents-from-an-assistant), et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+Le 401 reste donc en premier. C’est ainsi qu’un client apprend qu’il existe un compte derrière cette adresse : il nomme le document de découverte et les autorisations, et la connexion commence à partir de là. Rien des documents de personne n’est lisible sans ce jeton — et cela vaut plus qu’une image dans un annuaire.`,
       },
       es: {
         title: 'El conector dice quién es',
@@ -4108,9 +4063,7 @@ Sus direcciones se construyen a partir de la petición en lugar de estar escrita
 
 Todo mensaje a \`/api/mcp\` necesita un token, saludo inicial incluido, así que un cliente lee esta identidad una vez conectado y no mientras alguien todavía está eligiendo. Se probó al revés y se deshizo la misma noche: un saludo sin autenticar hacía que el propio diálogo **Add custom connector** de Claude concluyera que aquí no había inicio de sesión, avisara de que cualquiera con la URL podría usar el conector, y ofreciera un campo para una clave de API que este servidor no acepta.
 
-Por eso el 401 se mantiene primero. Es el modo en que un cliente se entera de que existe una cuenta detrás de la dirección: nombra el documento de descubrimiento y los permisos, y el inicio de sesión empieza desde ahí. Nada sobre los documentos de nadie se puede leer sin ese token, que vale más que una imagen en un directorio.
-
-Relacionado: [convertir documentos desde un asistente](/blog/converting-documents-from-an-assistant) y [convertir documentos con una API](/blog/converting-documents-with-an-api).`,
+Por eso el 401 se mantiene primero. Es el modo en que un cliente se entera de que existe una cuenta detrás de la dirección: nombra el documento de descubrimiento y los permisos, y el inicio de sesión empieza desde ahí. Nada sobre los documentos de nadie se puede leer sin ese token, que vale más que una imagen en un directorio.`,
       },
       it: {
         title: 'Il connettore dice chi è',
@@ -4137,9 +4090,7 @@ I loro indirizzi sono costruiti a partire dalla richiesta, non scritti in modo f
 
 Ogni messaggio a \`/api/mcp\` richiede un token, handshake incluso, cosicché un client legge questa identità una volta collegato e non mentre qualcuno sta ancora scegliendo. Si è provato il contrario, e la scelta è stata annullata la notte stessa: un handshake senza autenticazione portava la finestra **Add custom connector** di Claude a concludere che qui non ci fosse alcun accesso, ad avvertire che chiunque avesse l'URL avrebbe potuto usare il connettore, e a offrire un campo per una chiave API che questo server non accetta.
 
-Per questo il 401 resta al primo posto. È così che un client scopre che dietro quell'indirizzo c'è un account: nomina il documento di discovery e gli ambiti, e l'accesso comincia da lì. Senza quel token nulla dei documenti di chiunque è leggibile, e questo vale più di un'immagine in un elenco.
-
-Da leggere: [convertire documenti da un assistente](/blog/converting-documents-from-an-assistant), e [convertire documenti con un'API](/blog/converting-documents-with-an-api).`,
+Per questo il 401 resta al primo posto. È così che un client scopre che dietro quell'indirizzo c'è un account: nomina il documento di discovery e gli ambiti, e l'accesso comincia da lì. Senza quel token nulla dei documenti di chiunque è leggibile, e questo vale più di un'immagine in un elenco.`,
       },
     },
     body:
@@ -4178,9 +4129,7 @@ The extension carries the site's converters rather than calling it: Markdown to 
 
 Signed in, **Save** puts the document on the account and **Share** opens the same dialogue the site has: private, anybody with the link, or named addresses who each sign in. The extension asks for no host permissions — it can only read a page at the moment you press the button, which is what \`activeTab\` means and why the permission list is as short as it is.
 
-Chrome and Edge install it from the Web Store; Firefox from its own listing.
-
-Related: [saving a web page as Markdown](/blog/save-a-web-page-as-markdown), and [what a converter should keep from a \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+Chrome and Edge install it from the Web Store; Firefox from its own listing.`,
       },
       de: {
         title: 'Eine Browser-Erweiterung',
@@ -4209,9 +4158,7 @@ Die Erweiterung bringt die Konverter der Seite mit, statt sie aufzurufen: Markdo
 
 Angemeldet legt **Speichern** das Dokument auf das Konto, und **Teilen** öffnet denselben Dialog wie die Seite: privat, für alle mit dem Link, oder für benannte Adressen, die sich jeweils anmelden. Die Erweiterung verlangt keine Host-Berechtigungen — sie darf eine Seite nur in dem Moment lesen, in dem Sie den Knopf drücken, was \`activeTab\` bedeutet und warum die Liste der Berechtigungen so kurz ist.
 
-Chrome und Edge installieren sie aus dem Web Store, Firefox aus dem eigenen Verzeichnis.
-
-Weiter: [eine Webseite als Markdown sichern](/blog/save-a-web-page-as-markdown) und [was ein Konverter aus einer \`.docx\` behalten sollte](/blog/what-not-to-keep-from-a-docx).`,
+Chrome und Edge installieren sie aus dem Web Store, Firefox aus dem eigenen Verzeichnis.`,
       },
       fr: {
         title: 'Une extension de navigateur',
@@ -4240,9 +4187,7 @@ L’extension embarque les convertisseurs du site plutôt que de les appeler : M
 
 Connecté, **Enregistrer** place le document sur le compte et **Partager** ouvre la même boîte de dialogue que le site : privé, toute personne ayant le lien, ou des adresses nommées qui se connectent chacune. L’extension ne demande aucune autorisation d’hôte : elle ne peut lire une page qu’au moment où vous appuyez sur le bouton, ce que signifie \`activeTab\`, et c’est pourquoi la liste des autorisations est aussi courte.
 
-Chrome et Edge l’installent depuis leur boutique ; Firefox depuis sa propre liste.
-
-Autres lectures : [enregistrer une page web en Markdown](/blog/save-a-web-page-as-markdown), et [ce qu’un convertisseur devrait garder d’un \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+Chrome et Edge l’installent depuis leur boutique ; Firefox depuis sa propre liste.`,
       },
       es: {
         title: 'Una extensión de navegador',
@@ -4271,9 +4216,7 @@ La extensión lleva consigo los conversores del sitio en lugar de llamarlo: Mark
 
 Con la sesión iniciada, **Guardar** coloca el documento en la cuenta y **Compartir** abre el mismo diálogo que tiene el sitio: privado, cualquiera con el enlace, o direcciones concretas que inician sesión cada una por su lado. La extensión no pide permisos sobre los sitios — solo puede leer una página en el momento en que se pulsa el botón, que es lo que significa \`activeTab\` y por qué la lista de permisos es tan corta como es.
 
-Chrome y Edge la instalan desde su tienda; Firefox, desde su propio listado.
-
-Relacionado: [guardar una página web como Markdown](/blog/save-a-web-page-as-markdown) y [qué debería conservar un conversor de un \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+Chrome y Edge la instalan desde su tienda; Firefox, desde su propio listado.`,
       },
       it: {
         title: 'Un\'estensione per il browser',
@@ -4302,9 +4245,7 @@ L'estensione porta con sé i convertitori del sito, invece di richiamarlo: Markd
 
 Con l'accesso effettuato, **Salva** mette il documento sull'account e **Condividi** apre la stessa finestra che ha il sito: privato, chiunque abbia il link, o indirizzi nominati che accedono ciascuno separatamente. L'estensione non richiede permessi sui siti — può leggere una pagina solo nel momento in cui si preme il pulsante, il che è ciò che significa \`activeTab\` e il motivo per cui l'elenco dei permessi è così breve.
 
-Chrome ed Edge la installano dal Web Store; Firefox dal proprio elenco.
-
-Da leggere: [salvare una pagina web come Markdown](/blog/save-a-web-page-as-markdown), e [che cosa dovrebbe mantenere un convertitore da un \`.docx\`](/blog/what-not-to-keep-from-a-docx).`,
+Chrome ed Edge la installano dal Web Store; Firefox dal proprio elenco.`,
       },
     },
     body:
@@ -4347,7 +4288,7 @@ A shared link is somebody else's document, and the top of it belongs to them. A 
 
 It does not change the document. The Markdown, the HTML and every heading, table and link in them are exactly what they were, so a link you shared last month renders the same today. The two links carry \`?from=shared\` and \`?from=file\` in the address, and that marker is the whole of what is added — no identifier for the reader, no request to anywhere, nothing written to their browser.
 
-Related: [sharing a Markdown document as a link](/blog/share-a-markdown-document-as-a-link), and [what a self-contained HTML file is](/blog/self-contained-html-explained).`,
+Related: [what a self-contained HTML file is](/blog/self-contained-html-explained).`,
       },
       de: {
         title: 'Ein geteiltes Dokument sagt, woher es kommt',
@@ -4376,7 +4317,7 @@ Ein geteilter Link ist das Dokument eines anderen Menschen, und der Anfang gehö
 
 Es verändert das Dokument nicht. Das Markdown, das HTML und jede Überschrift, Tabelle und Verknüpfung darin sind unverändert, ein Link von letztem Monat sieht also heute genauso aus. Die beiden Links tragen \`?from=shared\` und \`?from=file\` in der Adresse, und dieser Vermerk ist alles, was hinzukommt — keine Kennung für den Leser, keine Anfrage irgendwohin, nichts, was in seinem Browser gespeichert wird.
 
-Weiter: [ein Markdown-Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [was eine in sich geschlossene HTML-Datei ist](/blog/self-contained-html-explained).`,
+Weiter: [was eine in sich geschlossene HTML-Datei ist](/blog/self-contained-html-explained).`,
       },
       fr: {
         title: 'Un document partagé dit d’où il vient',
@@ -4405,7 +4346,7 @@ Un lien partagé est le document de quelqu’un d’autre, et le haut lui appart
 
 Elle ne change pas le document. Le Markdown, le HTML et chaque titre, tableau et lien qu’ils contiennent sont exactement ce qu’ils étaient, si bien qu’un lien partagé le mois dernier s’affiche de la même façon aujourd’hui. Les deux liens portent \`?from=shared\` et \`?from=file\` dans l’adresse, et ce repère est tout ce qui s’ajoute — aucun identifiant pour le lecteur, aucune requête vers où que ce soit, rien d’écrit dans son navigateur.
 
-Autres lectures : [partager un document Markdown sous forme de lien](/blog/share-a-markdown-document-as-a-link), et [ce qu’est un fichier HTML autonome](/blog/self-contained-html-explained).`,
+Autres lectures : [ce qu’est un fichier HTML autonome](/blog/self-contained-html-explained).`,
       },
       es: {
         title: 'Un documento compartido dice de dónde viene',
@@ -4434,7 +4375,7 @@ Un enlace compartido es el documento de otra persona, y la parte de arriba le pe
 
 No cambia el documento. El Markdown, el HTML y cada encabezado, tabla y enlace en ellos son exactamente lo que eran, así que un enlace compartido el mes pasado se ve igual hoy. Los dos enlaces llevan \`?from=shared\` y \`?from=file\` en la dirección, y esa marca es todo lo que se añade — ningún identificador para el lector, ninguna petición a ningún sitio, nada escrito en tu navegador.
 
-Relacionado: [compartir un documento Markdown como enlace](/blog/share-a-markdown-document-as-a-link) y [qué es un archivo HTML autónomo](/blog/self-contained-html-explained).`,
+Relacionado: [qué es un archivo HTML autónomo](/blog/self-contained-html-explained).`,
       },
       it: {
         title: 'Un documento condiviso dice da dove viene',
@@ -4463,7 +4404,7 @@ Un link condiviso è il documento di qualcun altro, e l'inizio appartiene a lui.
 
 Non modifica il documento. Il Markdown, l'HTML e ogni titolo, tabella e link al loro interno sono esattamente quelli di prima, quindi un link condiviso il mese scorso si presenta oggi allo stesso modo. I due link portano \`?from=shared\` e \`?from=file\` nell'indirizzo, e quel segnale è tutto ciò che viene aggiunto — nessun identificativo per chi legge, nessuna richiesta verso alcun luogo, nulla scritto nel suo browser.
 
-Da leggere: [condividere un documento Markdown come link](/blog/share-a-markdown-document-as-a-link), e [che cos'è un file HTML autonomo](/blog/self-contained-html-explained).`,
+Da leggere: [che cos'è un file HTML autonomo](/blog/self-contained-html-explained).`,
       },
     },
     body:
@@ -4502,9 +4443,7 @@ Typing filters on the row's name, on the detail beside it and on the group it si
 
 ### What it cannot find
 
-Words inside your documents. That search asks the server, which takes a moment and needs somewhere to show what it found with the context around it, so it stays on the history page where it already lives. This box answers while you are still typing, which it can only do because the list is already in the browser — no request goes out when you open it.
-
-Related: [what to look for in an online document converter](/blog/best-online-document-converters), and [sharing a Markdown document as a link](/blog/share-a-markdown-document-as-a-link).`,
+Words inside your documents. That search asks the server, which takes a moment and needs somewhere to show what it found with the context around it, so it stays on the history page where it already lives. This box answers while you are still typing, which it can only do because the list is already in the browser — no request goes out when you open it.`,
       },
       de: {
         title: 'Ihre Dokumente, zwei Buchstaben entfernt',
@@ -4534,9 +4473,7 @@ Getippt wird nach dem Namen der Zeile, nach der Angabe daneben und nach der Grup
 
 ### Was es nicht finden kann
 
-Wörter innerhalb Ihrer Dokumente. Diese Suche fragt den Server, braucht einen Moment und einen Ort, an dem sich der Fund mit seinem Umfeld zeigen lässt — sie bleibt deshalb auf der Verlaufsseite, wo sie längst zu Hause ist. Dieses Feld antwortet, während Sie noch tippen, und das kann es nur, weil die Liste bereits im Browser liegt: Beim Öffnen geht keine Anfrage hinaus.
-
-Weiter: [worauf es bei einem Online-Dokumentenkonverter ankommt](/blog/best-online-document-converters) und [ein Markdown-Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link).`,
+Wörter innerhalb Ihrer Dokumente. Diese Suche fragt den Server, braucht einen Moment und einen Ort, an dem sich der Fund mit seinem Umfeld zeigen lässt — sie bleibt deshalb auf der Verlaufsseite, wo sie längst zu Hause ist. Dieses Feld antwortet, während Sie noch tippen, und das kann es nur, weil die Liste bereits im Browser liegt: Beim Öffnen geht keine Anfrage hinaus.`,
       },
       fr: {
         title: 'Vos documents, à deux lettres près',
@@ -4566,9 +4503,7 @@ Taper filtre sur le nom de la ligne, sur le détail à côté et sur le groupe o
 
 ### Ce qu’elle ne peut pas trouver
 
-Les mots à l’intérieur de vos documents. Cette recherche interroge le serveur, prend un instant et a besoin d’un endroit pour montrer ce qu’elle a trouvé avec le contexte autour, alors elle reste sur la page d’historique, où elle vit déjà. Cette boîte répond pendant que vous tapez encore, ce qu’elle ne peut faire que parce que la liste est déjà dans le navigateur : aucune requête ne part quand vous l’ouvrez.
-
-Autres lectures : [ce qu’il faut chercher dans un convertisseur de documents en ligne](/blog/best-online-document-converters), et [partager un document Markdown sous forme de lien](/blog/share-a-markdown-document-as-a-link).`,
+Les mots à l’intérieur de vos documents. Cette recherche interroge le serveur, prend un instant et a besoin d’un endroit pour montrer ce qu’elle a trouvé avec le contexte autour, alors elle reste sur la page d’historique, où elle vit déjà. Cette boîte répond pendant que vous tapez encore, ce qu’elle ne peut faire que parce que la liste est déjà dans le navigateur : aucune requête ne part quand vous l’ouvrez.`,
       },
       es: {
         title: 'Tus documentos, a dos letras de distancia',
@@ -4598,9 +4533,7 @@ Escribir filtra por el nombre de la fila, por el detalle junto a ella y por el g
 
 ### Lo que no puede encontrar
 
-Palabras dentro de tus documentos. Esa búsqueda se dirige al servidor, que tarda un momento y necesita un lugar donde mostrar lo que encontró junto con su contexto, así que permanece en la página del historial, donde ya vive. Este cuadro responde mientras se sigue escribiendo, y solo puede hacerlo porque la lista ya está en el navegador — no sale ninguna petición al abrirlo.
-
-Relacionado: [qué buscar en un conversor de documentos en línea](/blog/best-online-document-converters) y [compartir un documento Markdown como enlace](/blog/share-a-markdown-document-as-a-link).`,
+Palabras dentro de tus documentos. Esa búsqueda se dirige al servidor, que tarda un momento y necesita un lugar donde mostrar lo que encontró junto con su contexto, así que permanece en la página del historial, donde ya vive. Este cuadro responde mientras se sigue escribiendo, y solo puede hacerlo porque la lista ya está en el navegador — no sale ninguna petición al abrirlo.`,
       },
       it: {
         title: 'I tuoi documenti, a due lettere di distanza',
@@ -4630,9 +4563,7 @@ Digitare filtra sul nome della riga, sul dettaglio accanto e sul gruppo in cui s
 
 ### Che cosa non riesce a trovare
 
-Le parole all'interno dei tuoi documenti. Quella ricerca interroga il server, richiede un momento e ha bisogno di un posto per mostrare ciò che ha trovato con il contesto intorno, quindi resta nella pagina della cronologia, dove vive già. Questo campo risponde mentre si sta ancora digitando, e può farlo solo perché l'elenco è già nel browser: aprendolo non parte nessuna richiesta.
-
-Da leggere: [che cosa cercare in un convertitore di documenti online](/blog/best-online-document-converters), e [condividere un documento Markdown come link](/blog/share-a-markdown-document-as-a-link).`,
+Le parole all'interno dei tuoi documenti. Quella ricerca interroga il server, richiede un momento e ha bisogno di un posto per mostrare ciò che ha trovato con il contesto intorno, quindi resta nella pagina della cronologia, dove vive già. Questo campo risponde mentre si sta ancora digitando, e può farlo solo perché l'elenco è già nel browser: aprendolo non parte nessuna richiesta.`,
       },
     },
     body:
@@ -4670,9 +4601,7 @@ Inside the switches, Necessary is on and cannot be turned off: refusing the sess
 
 The [cookies page](/cookies) has a button that reopens the same switches, and it shows what you chose and when. Choosing again replaces the answer; clearing the site's data in your browser removes it, and the question comes back on the next visit.
 
-Nothing here has anything to do with converting a file. That runs in your browser either way, with or without analytics, signed in or not.
-
-Related: [whether an online converter is safe](/blog/is-an-online-converter-safe), and [sanitising Markdown safely](/blog/sanitising-markdown-safely).`,
+Nothing here has anything to do with converting a file. That runs in your browser either way, with or without analytics, signed in or not.`,
       },
       de: {
         title: 'Die Cookie-Frage, richtig gestellt',
@@ -4701,9 +4630,7 @@ Hinter den Schaltern ist **Notwendig** an und nicht abschaltbar: Das Sitzungscoo
 
 Die [Cookie-Seite](/cookies) hat einen Knopf, der dieselben Schalter wieder öffnet, und sie zeigt, was Sie gewählt haben und wann. Eine neue Wahl ersetzt die alte; wer die Websitedaten im Browser löscht, entfernt sie, und beim nächsten Besuch steht die Frage wieder da.
 
-Mit dem Konvertieren einer Datei hat alles das nichts zu tun. Das läuft ohnehin in Ihrem Browser — mit Analyse oder ohne, angemeldet oder nicht.
-
-Weiter: [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe) und [Markdown sicher bereinigen](/blog/sanitising-markdown-safely).`,
+Mit dem Konvertieren einer Datei hat alles das nichts zu tun. Das läuft ohnehin in Ihrem Browser — mit Analyse oder ohne, angemeldet oder nicht.`,
       },
       fr: {
         title: 'La question des cookies, bien posée',
@@ -4732,9 +4659,7 @@ Dans les commutateurs, **Nécessaires** est activé et ne peut pas être désact
 
 La [page Cookies](/cookies) a un bouton qui rouvre les mêmes commutateurs, et elle montre ce que vous avez choisi et quand. Choisir à nouveau remplace la réponse ; effacer les données du site dans votre navigateur la supprime, et la question revient à la prochaine visite.
 
-Rien ici n’a de rapport avec la conversion d’un fichier. Cela fonctionne dans votre navigateur de toute façon, avec ou sans statistiques, connecté ou non.
-
-Autres lectures : [si un convertisseur en ligne est sûr](/blog/is-an-online-converter-safe), et [nettoyer du Markdown en toute sécurité](/blog/sanitising-markdown-safely).`,
+Rien ici n’a de rapport avec la conversion d’un fichier. Cela fonctionne dans votre navigateur de toute façon, avec ou sans statistiques, connecté ou non.`,
       },
       es: {
         title: 'La pregunta de las cookies, bien planteada',
@@ -4763,9 +4688,7 @@ Dentro de los interruptores, **Necesarias** está activado y no se puede desacti
 
 La [página de cookies](/cookies) tiene un botón que vuelve a abrir los mismos interruptores, y muestra qué se eligió y cuándo. Elegir de nuevo sustituye la respuesta anterior; borrar los datos del sitio en el navegador la elimina, y la pregunta vuelve a aparecer en la siguiente visita.
 
-Nada de esto tiene que ver con convertir un archivo. Eso funciona igual en tu navegador, con analítica o sin ella, con la sesión iniciada o no.
-
-Relacionado: [si un conversor en línea es seguro](/blog/is-an-online-converter-safe) y [depurar Markdown con seguridad](/blog/sanitising-markdown-safely).`,
+Nada de esto tiene que ver con convertir un archivo. Eso funciona igual en tu navegador, con analítica o sin ella, con la sesión iniciada o no.`,
       },
       it: {
         title: 'La domanda sui cookie, posta come si deve',
@@ -4794,9 +4717,7 @@ Dentro gli interruttori, **Necessari** è attivo e non si può disattivare: rifi
 
 La [pagina dei cookie](/cookies) ha un pulsante che riapre gli stessi interruttori, e mostra che cosa hai scelto e quando. Scegliere di nuovo sostituisce la risposta; svuotare i dati del sito nel tuo browser la rimuove, e la domanda ritorna alla visita successiva.
 
-Nulla di tutto questo ha a che fare con la conversione di un file. Quella funziona nel tuo browser in ogni caso, con o senza statistiche, con o senza accesso effettuato.
-
-Da leggere: [se un convertitore online è sicuro](/blog/is-an-online-converter-safe), e [pulire il Markdown in modo sicuro](/blog/sanitising-markdown-safely).`,
+Nulla di tutto questo ha a che fare con la conversione di un file. Quella funziona nel tuo browser in ogni caso, con o senza statistiche, con o senza accesso effettuato.`,
       },
     },
     body:
@@ -4834,9 +4755,7 @@ Where you are — the crumbs from the blog down to an article, or from the docum
 
 ### What it is not
 
-Not a command line. Every row in the box goes somewhere — a conversion, a page, a document — and nothing in it converts, saves, deletes or shares. It also does not search inside your documents; that lives in the history, which can show what it found.
-
-Related: [what a Markdown to HTML converter is for](/blog/markdown-to-html-converter), and [Markdown editors worth using](/blog/best-markdown-editors).`,
+Not a command line. Every row in the box goes somewhere — a conversion, a page, a document — and nothing in it converts, saves, deletes or shares. It also does not search inside your documents; that lives in the history, which can show what it found.`,
       },
       de: {
         title: 'Eine Leiste, in die man tippen kann',
@@ -4863,9 +4782,7 @@ Wo Sie sind — vom Blog hinunter zu einem Artikel, von der Dokumentation hinunt
 
 ### Was es nicht ist
 
-Keine Kommandozeile. Jede Zeile im Feld führt irgendwohin — zu einer Konvertierung, einer Seite, einem Dokument —, und nichts darin konvertiert, speichert, löscht oder teilt. Es sucht auch nicht innerhalb Ihrer Dokumente; das liegt im Verlauf, der den Fund auch zeigen kann.
-
-Weiter: [wozu ein Markdown-nach-HTML-Konverter da ist](/blog/markdown-to-html-converter) und [Markdown-Editoren, die sich lohnen](/blog/best-markdown-editors).`,
+Keine Kommandozeile. Jede Zeile im Feld führt irgendwohin — zu einer Konvertierung, einer Seite, einem Dokument —, und nichts darin konvertiert, speichert, löscht oder teilt. Es sucht auch nicht innerhalb Ihrer Dokumente; das liegt im Verlauf, der den Fund auch zeigen kann.`,
       },
       fr: {
         title: 'Une barre où l’on peut taper',
@@ -4892,9 +4809,7 @@ Où vous êtes — le chemin du blog jusqu’à un article, ou de la documentati
 
 ### Ce qu’il n’est pas
 
-Pas une ligne de commande. Chaque ligne du champ mène quelque part — une conversion, une page, un document — et rien à l’intérieur ne convertit, n’enregistre, ne supprime ni ne partage. Il ne recherche pas non plus à l’intérieur de vos documents ; cela vit dans l’historique, qui peut montrer ce qu’il a trouvé.
-
-Autres lectures : [à quoi sert un convertisseur Markdown vers HTML](/blog/markdown-to-html-converter), et [des éditeurs Markdown qui valent le détour](/blog/best-markdown-editors).`,
+Pas une ligne de commande. Chaque ligne du champ mène quelque part — une conversion, une page, un document — et rien à l’intérieur ne convertit, n’enregistre, ne supprime ni ne partage. Il ne recherche pas non plus à l’intérieur de vos documents ; cela vit dans l’historique, qui peut montrer ce qu’il a trouvé.`,
       },
       es: {
         title: 'Una barra en la que se puede escribir',
@@ -4921,9 +4836,7 @@ Dónde estás — las migas desde el blog hasta un artículo, o desde la documen
 
 ### Lo que no es
 
-No es una línea de comandos. Cada fila del cuadro lleva a algún sitio — una conversión, una página, un documento —, y nada en ella convierte, guarda, elimina ni comparte. Tampoco busca dentro de tus documentos; eso vive en el historial, que sí puede mostrar lo que encontró.
-
-Relacionado: [para qué sirve un conversor de Markdown a HTML](/blog/markdown-to-html-converter) y [editores de Markdown que merecen la pena](/blog/best-markdown-editors).`,
+No es una línea de comandos. Cada fila del cuadro lleva a algún sitio — una conversión, una página, un documento —, y nada en ella convierte, guarda, elimina ni comparte. Tampoco busca dentro de tus documentos; eso vive en el historial, que sí puede mostrar lo que encontró.`,
       },
       it: {
         title: 'Una barra in cui si può digitare',
@@ -4950,9 +4863,7 @@ Dove ti trovi — le briciole dal blog fino a un articolo, o dalla documentazion
 
 ### Che cosa non è
 
-Non è una riga di comando. Ogni riga del campo porta da qualche parte — una conversione, una pagina, un documento — e nulla al suo interno converte, salva, elimina o condivide. Non cerca nemmeno all'interno dei tuoi documenti; quella funzione vive nella cronologia, che può mostrare ciò che ha trovato.
-
-Da leggere: [a cosa serve un convertitore da Markdown a HTML](/blog/markdown-to-html-converter), e [gli editor Markdown che vale la pena usare](/blog/best-markdown-editors).`,
+Non è una riga di comando. Ogni riga del campo porta da qualche parte — una conversione, una pagina, un documento — e nulla al suo interno converte, salva, elimina o condivide. Non cerca nemmeno all'interno dei tuoi documenti; quella funzione vive nella cronologia, che può mostrare ciò che ha trovato.`,
       },
     },
     body:
@@ -4985,9 +4896,7 @@ The two fused letters alone, on a dark rounded square, are the icon. At sixteen 
 
 One drawing produces all of it. The browser tab and the bookmark take the SVG; an iPhone home screen and an Android launcher take PNGs, the Android one drawn smaller inside its square so a launcher can crop it without cutting the letters; \`favicon.ico\` exists for the things that ask for it without reading the page first — a link unfurl, a feed reader, a connector list. The browser extension uses the same icon in the toolbar and on its Web Store listing, and an assistant adding the connector is handed the same file.
 
-Nothing else changed: no colours on the site moved, and no page was redrawn around it.
-
-Related: [saving a web page as Markdown](/blog/save-a-web-page-as-markdown), and [what to look for in an online document converter](/blog/best-online-document-converters).`,
+Nothing else changed: no colours on the site moved, and no page was redrawn around it.`,
       },
       de: {
         title: 'Ein neues Zeichen',
@@ -5010,9 +4919,7 @@ Die beiden verschmolzenen Buchstaben allein, auf einem dunklen, abgerundeten Qua
 
 Alles entsteht aus einer Zeichnung. Browser-Tab und Lesezeichen nehmen das SVG; ein iPhone-Startbildschirm und ein Android-Launcher nehmen PNGs, das für Android kleiner in seinem Quadrat, damit der Launcher beschneiden kann, ohne die Buchstaben zu treffen; \`favicon.ico\` gibt es für alles, was danach fragt, ohne vorher die Seite zu lesen — eine Link-Vorschau, ein Feedreader, eine Connector-Liste. Die Browser-Erweiterung benutzt dasselbe Symbol in der Symbolleiste und im Web Store, und ein Assistent, der den Connector hinzufügt, bekommt dieselbe Datei.
 
-Sonst hat sich nichts geändert: Keine Farbe der Seite ist verschoben, und keine Seite wurde darum herum neu gezeichnet.
-
-Weiter: [eine Webseite als Markdown sichern](/blog/save-a-web-page-as-markdown) und [worauf es bei einem Online-Dokumentenkonverter ankommt](/blog/best-online-document-converters).`,
+Sonst hat sich nichts geändert: Keine Farbe der Seite ist verschoben, und keine Seite wurde darum herum neu gezeichnet.`,
       },
       fr: {
         title: 'Une nouvelle marque',
@@ -5035,9 +4942,7 @@ Les deux lettres fondues seules, sur un carré sombre aux angles arrondis, font 
 
 Un seul dessin produit tout le reste. L’onglet du navigateur et le signet prennent le SVG ; un écran d’accueil d’iPhone et un lanceur Android prennent des PNG, celui d’Android dessiné plus petit dans son carré pour qu’un lanceur puisse le rogner sans couper les lettres ; \`favicon.ico\` existe pour tout ce qui le réclame sans lire la page d’abord — un aperçu de lien, un lecteur de flux, une liste de connecteurs. L’extension de navigateur utilise la même icône dans la barre d’outils et sur sa fiche du Web Store, et un assistant qui ajoute le connecteur reçoit le même fichier.
 
-Rien d’autre n’a changé : aucune couleur du site n’a bougé, et aucune page n’a été redessinée autour.
-
-Autres lectures : [enregistrer une page web en Markdown](/blog/save-a-web-page-as-markdown) et [ce qu’il faut regarder dans un convertisseur de documents en ligne](/blog/best-online-document-converters).`,
+Rien d’autre n’a changé : aucune couleur du site n’a bougé, et aucune page n’a été redessinée autour.`,
       },
       es: {
         title: 'Una marca nueva',
@@ -5060,9 +4965,7 @@ Las dos letras fundidas, solas, sobre un cuadrado oscuro de esquinas redondeadas
 
 Un único dibujo produce todo lo demás. La pestaña del navegador y el marcador toman el SVG; la pantalla de inicio de un iPhone y un lanzador de Android toman PNG, el de Android dibujado más pequeño dentro de su cuadrado para que el lanzador pueda recortarlo sin cortar las letras; \`favicon.ico\` existe para lo que lo pide sin leer antes la página — una vista previa de enlace, un lector de fuentes, una lista de conectores. La extensión de navegador usa el mismo icono en la barra de herramientas y en su ficha de la Web Store, y un asistente que añade el conector recibe el mismo archivo.
 
-Nada más ha cambiado: ningún color del sitio se ha movido y ninguna página se ha redibujado alrededor.
-
-Relacionado: [guardar una página web como Markdown](/blog/save-a-web-page-as-markdown) y [qué mirar en un conversor de documentos en línea](/blog/best-online-document-converters).`,
+Nada más ha cambiado: ningún color del sitio se ha movido y ninguna página se ha redibujado alrededor.`,
       },
       it: {
         title: 'Un nuovo segno',
@@ -5085,9 +4988,7 @@ Le due lettere fuse da sole, su un quadrato scuro dagli angoli arrotondati, sono
 
 Tutto nasce da un solo disegno. La scheda del browser e il segnalibro prendono l’SVG; la schermata home di un iPhone e un launcher Android prendono dei PNG, quello Android disegnato più piccolo dentro il suo quadrato perché il launcher possa ritagliarlo senza tagliare le lettere; \`favicon.ico\` esiste per tutto ciò che lo chiede senza prima leggere la pagina — un’anteprima di link, un lettore di feed, un elenco di connettori. L’estensione per browser usa la stessa icona nella barra degli strumenti e nella sua scheda sul Web Store, e un assistente che aggiunge il connettore riceve lo stesso file.
 
-Non è cambiato nient’altro: nessun colore del sito si è spostato e nessuna pagina è stata ridisegnata attorno.
-
-Da leggere: [salvare una pagina web come Markdown](/blog/save-a-web-page-as-markdown) e [che cosa guardare in un convertitore di documenti online](/blog/best-online-document-converters).`,
+Non è cambiato nient’altro: nessun colore del sito si è spostato e nessuna pagina è stata ridisegnata attorno.`,
       },
     },
     body:
@@ -5122,9 +5023,7 @@ Anything that is not a note: \`.obsidian/\` and its settings, attachments, templ
 
 ### Nothing is uploaded
 
-The archive is unpacked and converted in your browser. A vault is usually somebody's private notes, and the only safe way to convert private notes is not to send them anywhere — which is the same reason this site has no upload step for any of its ten conversions.
-
-Related: [an Obsidian vault in detail](/blog/convert-obsidian-vault-to-markdown), and [Markdown out of Notion, Obsidian and Confluence](/blog/markdown-from-notion-obsidian-and-confluence).`,
+The archive is unpacked and converted in your browser. A vault is usually somebody's private notes, and the only safe way to convert private notes is not to send them anywhere — which is the same reason this site has no upload step for any of its ten conversions.`,
       },
       de: {
         title: 'Ein Obsidian-Tresor, in einem Dokument',
@@ -5149,9 +5048,7 @@ Alles, was keine Notiz ist: \`.obsidian/\` samt seinen Einstellungen, Anhänge, 
 
 ### Nichts wird hochgeladen
 
-Das Archiv wird in Ihrem Browser entpackt und konvertiert. Ein Tresor sind meist die privaten Notizen eines Menschen, und der einzige sichere Weg, private Notizen zu konvertieren, ist, sie nirgendwohin zu schicken — derselbe Grund, aus dem diese Seite für keine ihrer zehn Konvertierungen einen Upload hat.
-
-Weiter: [ein Obsidian-Tresor im Detail](/blog/convert-obsidian-vault-to-markdown) und [Markdown aus Notion, Obsidian und Confluence](/blog/markdown-from-notion-obsidian-and-confluence).`,
+Das Archiv wird in Ihrem Browser entpackt und konvertiert. Ein Tresor sind meist die privaten Notizen eines Menschen, und der einzige sichere Weg, private Notizen zu konvertieren, ist, sie nirgendwohin zu schicken — derselbe Grund, aus dem diese Seite für keine ihrer zehn Konvertierungen einen Upload hat.`,
       },
       fr: {
         title: 'Un coffre Obsidian, en un seul document',
@@ -5176,9 +5073,7 @@ Tout ce qui n’est pas une note : \`.obsidian/\` et ses réglages, les pièces 
 
 ### Rien n’est téléversé
 
-L’archive est décompressée et convertie dans votre navigateur. Un coffre, ce sont le plus souvent les notes privées de quelqu’un, et la seule façon sûre de convertir des notes privées est de ne les envoyer nulle part — la raison même pour laquelle ce site n’a aucune étape de téléversement pour aucune de ses dix conversions.
-
-Autres lectures : [un coffre Obsidian en détail](/blog/convert-obsidian-vault-to-markdown) et [du Markdown depuis Notion, Obsidian et Confluence](/blog/markdown-from-notion-obsidian-and-confluence).`,
+L’archive est décompressée et convertie dans votre navigateur. Un coffre, ce sont le plus souvent les notes privées de quelqu’un, et la seule façon sûre de convertir des notes privées est de ne les envoyer nulle part — la raison même pour laquelle ce site n’a aucune étape de téléversement pour aucune de ses dix conversions.`,
       },
       es: {
         title: 'Una bóveda de Obsidian, en un solo documento',
@@ -5203,9 +5098,7 @@ Todo lo que no sea una nota: \`.obsidian/\` y sus ajustes, los adjuntos, las pla
 
 ### No se sube nada
 
-El archivo comprimido se descomprime y se convierte en tu navegador. Una bóveda suele ser los apuntes privados de alguien, y la única manera segura de convertir apuntes privados es no enviarlos a ninguna parte — la misma razón por la que este sitio no tiene paso de subida en ninguna de sus diez conversiones.
-
-Relacionado: [una bóveda de Obsidian en detalle](/blog/convert-obsidian-vault-to-markdown) y [Markdown desde Notion, Obsidian y Confluence](/blog/markdown-from-notion-obsidian-and-confluence).`,
+El archivo comprimido se descomprime y se convierte en tu navegador. Una bóveda suele ser los apuntes privados de alguien, y la única manera segura de convertir apuntes privados es no enviarlos a ninguna parte — la misma razón por la que este sitio no tiene paso de subida en ninguna de sus diez conversiones.`,
       },
       it: {
         title: 'Un vault Obsidian, in un solo documento',
@@ -5230,9 +5123,7 @@ Tutto ciò che non è una nota: \`.obsidian/\` con le sue impostazioni, gli alle
 
 ### Non viene caricato nulla
 
-L’archivio viene scompattato e convertito nel tuo browser. Un vault di solito sono gli appunti privati di qualcuno, e l’unico modo sicuro di convertire appunti privati è non mandarli da nessuna parte — lo stesso motivo per cui questo sito non ha un passaggio di caricamento per nessuna delle sue dieci conversioni.
-
-Da leggere: [un vault Obsidian nel dettaglio](/blog/convert-obsidian-vault-to-markdown) e [Markdown da Notion, Obsidian e Confluence](/blog/markdown-from-notion-obsidian-and-confluence).`,
+L’archivio viene scompattato e convertito nel tuo browser. Un vault di solito sono gli appunti privati di qualcuno, e l’unico modo sicuro di convertire appunti privati è non mandarli da nessuna parte — lo stesso motivo per cui questo sito non ha un passaggio di caricamento per nessuna delle sue dieci conversioni.`,
       },
     },
     body:
@@ -5271,9 +5162,7 @@ If the grid was the document, this works. If the formatting was carrying meaning
 
 ### Both run in your browser
 
-The escaping and the workbook reader are JavaScript in your own tab, so neither file is uploaded. The API converts an \`.xlsx\` posted as the body too, which is the one case with no browser to run them in.
-
-Related: [Excel to a Markdown table in full](/blog/convert-excel-to-markdown-table), and [what escaping is actually for](/blog/markdown-escaping).`,
+The escaping and the workbook reader are JavaScript in your own tab, so neither file is uploaded. The API converts an \`.xlsx\` posted as the body too, which is the one case with no browser to run them in.`,
       },
       de: {
         title: 'Reintext und Excel, ehrlich konvertiert',
@@ -5302,9 +5191,7 @@ War das Raster das Dokument, funktioniert das hier. Trug die Formatierung die Be
 
 ### Beides läuft in Ihrem Browser
 
-Die Maskierung und der Leser für die Arbeitsmappe sind JavaScript in Ihrem eigenen Tab; keine der beiden Dateien wird hochgeladen. Die API konvertiert außerdem eine \`.xlsx\`, die als Rumpf gesendet wird — der eine Fall, in dem kein Browser da ist, der das täte.
-
-Weiter: [Excel in eine Markdown-Tabelle, ausführlich](/blog/convert-excel-to-markdown-table) und [wozu Maskierung da ist](/blog/markdown-escaping).`,
+Die Maskierung und der Leser für die Arbeitsmappe sind JavaScript in Ihrem eigenen Tab; keine der beiden Dateien wird hochgeladen. Die API konvertiert außerdem eine \`.xlsx\`, die als Rumpf gesendet wird — der eine Fall, in dem kein Browser da ist, der das täte.`,
       },
       fr: {
         title: 'Texte brut et Excel, convertis honnêtement',
@@ -5333,9 +5220,7 @@ Si la grille était le document, cela marche. Si la mise en forme portait le sen
 
 ### Les deux tournent dans votre navigateur
 
-L’échappement et le lecteur de classeur sont du JavaScript dans votre propre onglet : aucun des deux fichiers n’est téléversé. L’API convertit aussi un \`.xlsx\` envoyé comme corps de requête, le seul cas où il n’y a pas de navigateur pour les exécuter.
-
-Autres lectures : [Excel vers un tableau Markdown en détail](/blog/convert-excel-to-markdown-table) et [à quoi sert vraiment l’échappement](/blog/markdown-escaping).`,
+L’échappement et le lecteur de classeur sont du JavaScript dans votre propre onglet : aucun des deux fichiers n’est téléversé. L’API convertit aussi un \`.xlsx\` envoyé comme corps de requête, le seul cas où il n’y a pas de navigateur pour les exécuter.`,
       },
       es: {
         title: 'Texto plano y Excel, convertidos con honestidad',
@@ -5364,9 +5249,7 @@ Si la rejilla era el documento, esto funciona. Si el formato llevaba el signific
 
 ### Ambas corren en tu navegador
 
-El escapado y el lector del libro son JavaScript en tu propia pestaña, así que ninguno de los dos archivos se sube. La API también convierte un \`.xlsx\` enviado como cuerpo de la petición, el único caso en el que no hay navegador donde ejecutarlos.
-
-Relacionado: [Excel a una tabla Markdown al completo](/blog/convert-excel-to-markdown-table) y [para qué sirve realmente el escapado](/blog/markdown-escaping).`,
+El escapado y el lector del libro son JavaScript en tu propia pestaña, así que ninguno de los dos archivos se sube. La API también convierte un \`.xlsx\` enviado como cuerpo de la petición, el único caso en el que no hay navegador donde ejecutarlos.`,
       },
       it: {
         title: 'Testo semplice ed Excel, convertiti onestamente',
@@ -5395,9 +5278,7 @@ Se la griglia era il documento, questo funziona. Se era la formattazione a porta
 
 ### Entrambe girano nel tuo browser
 
-L’escape e il lettore della cartella di lavoro sono JavaScript nella tua stessa scheda, quindi nessuno dei due file viene caricato. L’API converte anche un \`.xlsx\` inviato come corpo della richiesta, l’unico caso in cui non c’è un browser a eseguirli.
-
-Da leggere: [da Excel a una tabella Markdown, per esteso](/blog/convert-excel-to-markdown-table) e [a che cosa serve davvero l’escape](/blog/markdown-escaping).`,
+L’escape e il lettore della cartella di lavoro sono JavaScript nella tua stessa scheda, quindi nessuno dei due file viene caricato. L’API converte anche un \`.xlsx\` inviato come corpo della richiesta, l’unico caso in cui non c’è un browser a eseguirli.`,
       },
     },
     body:
@@ -5436,7 +5317,7 @@ A link from one exported page to another keeps its words and loses its address. 
 
 The zip is read, unpacked and converted on your own machine. Nothing is uploaded, which matters more here than usual: a Confluence space export is a company's internal documentation, and the shortest safe path for it is the one that never leaves.
 
-Related: [a Notion export in detail](/blog/convert-notion-export-to-markdown), and [one Confluence page](/blog/convert-confluence-page-to-markdown).`,
+Related: [one Confluence page](/blog/convert-confluence-page-to-markdown).`,
       },
       de: {
         title: 'Notion- und Confluence-Exporte, in einem Dokument',
@@ -5463,7 +5344,7 @@ Ein Link von einer exportierten Seite auf eine andere behält seine Wörter und 
 
 Die Zip-Datei wird auf Ihrem eigenen Rechner gelesen, entpackt und konvertiert. Nichts wird hochgeladen, was hier mehr zählt als sonst: Der Export eines Confluence-Space ist die interne Dokumentation eines Unternehmens, und der kürzeste sichere Weg für sie ist der, der nirgendwohin führt.
 
-Weiter: [ein Notion-Export im Detail](/blog/convert-notion-export-to-markdown) und [eine einzelne Confluence-Seite](/blog/convert-confluence-page-to-markdown).`,
+Weiter: [eine einzelne Confluence-Seite](/blog/convert-confluence-page-to-markdown).`,
       },
       fr: {
         title: 'Exports Notion et Confluence, en un seul document',
@@ -5490,7 +5371,7 @@ Un lien d’une page exportée vers une autre garde ses mots et perd son adresse
 
 Le zip est lu, décompressé et converti sur votre propre machine. Rien n’est téléversé, ce qui compte plus qu’ailleurs ici : l’export d’un espace Confluence, c’est la documentation interne d’une entreprise, et le chemin sûr le plus court est celui qui ne sort jamais.
 
-Autres lectures : [un export Notion en détail](/blog/convert-notion-export-to-markdown) et [une seule page Confluence](/blog/convert-confluence-page-to-markdown).`,
+Autres lectures : [une seule page Confluence](/blog/convert-confluence-page-to-markdown).`,
       },
       es: {
         title: 'Exportaciones de Notion y Confluence, en un solo documento',
@@ -5517,7 +5398,7 @@ Un enlace de una página exportada a otra conserva sus palabras y pierde su dire
 
 El zip se lee, se descomprime y se convierte en tu propia máquina. No se sube nada, y aquí importa más que de costumbre: la exportación de un espacio de Confluence es la documentación interna de una empresa, y el camino seguro más corto es el que no sale nunca.
 
-Relacionado: [una exportación de Notion en detalle](/blog/convert-notion-export-to-markdown) y [una sola página de Confluence](/blog/convert-confluence-page-to-markdown).`,
+Relacionado: [una sola página de Confluence](/blog/convert-confluence-page-to-markdown).`,
       },
       it: {
         title: 'Export di Notion e Confluence, in un solo documento',
@@ -5544,7 +5425,7 @@ Un link da una pagina esportata a un’altra mantiene le sue parole e perde il s
 
 Lo zip viene letto, scompattato e convertito sulla tua macchina. Non viene caricato nulla, e qui conta più del solito: l’export di uno spazio Confluence è la documentazione interna di un’azienda, e la strada sicura più breve è quella che non esce mai.
 
-Da leggere: [un export di Notion nel dettaglio](/blog/convert-notion-export-to-markdown) e [una singola pagina Confluence](/blog/convert-confluence-page-to-markdown).`,
+Da leggere: [una singola pagina Confluence](/blog/convert-confluence-page-to-markdown).`,
       },
     },
     body:
@@ -5581,9 +5462,7 @@ It is not a pixel-for-pixel copy of the preview. The app's own **Print or save a
     curl -H "Authorization: Bearer tp_live_…" \\
       https://transformpipe.com/api/v1/documents/<id>.pdf -o report.pdf
 
-The same document is available as \`.docx\`, \`.html\` and \`.md\` by changing the extension, so one saved document is four formats without a second conversion.
-
-Related: [the ways Markdown becomes a PDF](/blog/markdown-to-pdf), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+The same document is available as \`.docx\`, \`.html\` and \`.md\` by changing the extension, so one saved document is four formats without a second conversion.`,
       },
       de: {
         title: 'Ein PDF aus der API, ohne Browser',
@@ -5609,9 +5488,7 @@ Es ist keine pixelgenaue Kopie der Vorschau. **Drucken oder als PDF sichern** in
     curl -H "Authorization: Bearer tp_live_…" \\
       https://transformpipe.com/api/v1/documents/<id>.pdf -o report.pdf
 
-Dasselbe Dokument gibt es als \`.docx\`, \`.html\` und \`.md\`, indem Sie die Endung ändern — ein gespeichertes Dokument sind also vier Formate ohne eine zweite Konvertierung.
-
-Weiter: [die Wege von Markdown zum PDF](/blog/markdown-to-pdf) und [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api).`,
+Dasselbe Dokument gibt es als \`.docx\`, \`.html\` und \`.md\`, indem Sie die Endung ändern — ein gespeichertes Dokument sind also vier Formate ohne eine zweite Konvertierung.`,
       },
       fr: {
         title: 'Un PDF depuis l’API, sans navigateur',
@@ -5637,9 +5514,7 @@ Ce n’est pas une copie au pixel près de l’aperçu. La commande **Imprimer o
     curl -H "Authorization: Bearer tp_live_…" \\
       https://transformpipe.com/api/v1/documents/<id>.pdf -o report.pdf
 
-Le même document est disponible en \`.docx\`, \`.html\` et \`.md\` en changeant l’extension : un document enregistré fait donc quatre formats sans seconde conversion.
-
-Autres lectures : [les chemins de Markdown vers le PDF](/blog/markdown-to-pdf) et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+Le même document est disponible en \`.docx\`, \`.html\` et \`.md\` en changeant l’extension : un document enregistré fait donc quatre formats sans seconde conversion.`,
       },
       es: {
         title: 'Un PDF desde la API, sin navegador',
@@ -5665,9 +5540,7 @@ No es una copia píxel a píxel de la vista previa. La opción **Imprimir o guar
     curl -H "Authorization: Bearer tp_live_…" \\
       https://transformpipe.com/api/v1/documents/<id>.pdf -o report.pdf
 
-El mismo documento está disponible como \`.docx\`, \`.html\` y \`.md\` cambiando la extensión, así que un documento guardado son cuatro formatos sin una segunda conversión.
-
-Relacionado: [los caminos de Markdown al PDF](/blog/markdown-to-pdf) y [convertir documentos con una API](/blog/converting-documents-with-an-api).`,
+El mismo documento está disponible como \`.docx\`, \`.html\` y \`.md\` cambiando la extensión, así que un documento guardado son cuatro formatos sin una segunda conversión.`,
       },
       it: {
         title: 'Un PDF dall’API, senza browser',
@@ -5693,9 +5566,7 @@ Non è una copia pixel per pixel dell’anteprima. Il comando **Stampa o salva c
     curl -H "Authorization: Bearer tp_live_…" \\
       https://transformpipe.com/api/v1/documents/<id>.pdf -o report.pdf
 
-Lo stesso documento è disponibile come \`.docx\`, \`.html\` e \`.md\` cambiando l’estensione: un documento salvato è quindi quattro formati senza una seconda conversione.
-
-Da leggere: [le strade da Markdown al PDF](/blog/markdown-to-pdf) e [convertire documenti con un’API](/blog/converting-documents-with-an-api).`,
+Lo stesso documento è disponibile come \`.docx\`, \`.html\` e \`.md\` cambiando l’estensione: un documento salvato è quindi quattro formati senza una seconda conversione.`,
       },
     },
     body:
@@ -5731,9 +5602,7 @@ Dropping a \`.docx\` on the converter reads it back into Markdown — headings, 
 
 ### From a script
 
-\`GET /api/v1/documents/:id.docx\` with an API key returns the same file, for a build that publishes documentation as Word for people who want it that way.
-
-Related: [Markdown to Word, in full](/blog/markdown-to-word), and [reading a \`.docx\` back into Markdown](/blog/convert-docx-to-markdown).`,
+\`GET /api/v1/documents/:id.docx\` with an API key returns the same file, for a build that publishes documentation as Word for people who want it that way.`,
       },
       de: {
         title: 'Ein gespeichertes Dokument als Word herunterladen',
@@ -5760,9 +5629,7 @@ Legen Sie eine \`.docx\` auf den Konverter, wird sie zurück nach Markdown geles
 
 ### Aus einem Skript
 
-\`GET /api/v1/documents/:id.docx\` liefert mit einem API-Schlüssel dieselbe Datei — für einen Build, der Dokumentation als Word veröffentlicht, für Leute, die sie so haben wollen.
-
-Weiter: [Markdown nach Word, ausführlich](/blog/markdown-to-word) und [eine \`.docx\` zurück nach Markdown lesen](/blog/convert-docx-to-markdown).`,
+\`GET /api/v1/documents/:id.docx\` liefert mit einem API-Schlüssel dieselbe Datei — für einen Build, der Dokumentation als Word veröffentlicht, für Leute, die sie so haben wollen.`,
       },
       fr: {
         title: 'Télécharger un document enregistré au format Word',
@@ -5789,9 +5656,7 @@ Déposer un \`.docx\` sur le convertisseur le relit en Markdown — titres, tabl
 
 ### Depuis un script
 
-\`GET /api/v1/documents/:id.docx\` avec une clé d’API renvoie le même fichier, pour une chaîne de construction qui publie sa documentation en Word à l’intention de ceux qui la veulent ainsi.
-
-Autres lectures : [Markdown vers Word, en détail](/blog/markdown-to-word) et [relire un \`.docx\` en Markdown](/blog/convert-docx-to-markdown).`,
+\`GET /api/v1/documents/:id.docx\` avec une clé d’API renvoie le même fichier, pour une chaîne de construction qui publie sa documentation en Word à l’intention de ceux qui la veulent ainsi.`,
       },
       es: {
         title: 'Descargar un documento guardado como Word',
@@ -5818,9 +5683,7 @@ Soltar un \`.docx\` en el conversor lo vuelve a leer como Markdown — encabezad
 
 ### Desde un script
 
-\`GET /api/v1/documents/:id.docx\` con una clave de API devuelve el mismo archivo, para una compilación que publica la documentación en Word para quien la quiere así.
-
-Relacionado: [Markdown a Word, al completo](/blog/markdown-to-word) y [leer un \`.docx\` de vuelta a Markdown](/blog/convert-docx-to-markdown).`,
+\`GET /api/v1/documents/:id.docx\` con una clave de API devuelve el mismo archivo, para una compilación que publica la documentación en Word para quien la quiere así.`,
       },
       it: {
         title: 'Scaricare un documento salvato come Word',
@@ -5847,9 +5710,7 @@ Rilasciare un \`.docx\` sul convertitore lo rilegge in Markdown — titoli, tabe
 
 ### Da uno script
 
-\`GET /api/v1/documents/:id.docx\` con una chiave API restituisce lo stesso file, per una build che pubblica la documentazione in Word per chi la vuole così.
-
-Da leggere: [da Markdown a Word, per esteso](/blog/markdown-to-word) e [rileggere un \`.docx\` in Markdown](/blog/convert-docx-to-markdown).`,
+\`GET /api/v1/documents/:id.docx\` con una chiave API restituisce lo stesso file, per una build che pubblica la documentazione in Word per chi la vuole così.`,
       },
     },
     body:
@@ -5910,9 +5771,7 @@ A delivery is one request with a five-second timeout. There is no retry and no q
 
 ### Why an API key cannot register one
 
-Webhooks are managed from a signed-in session only. A key that could register a webhook would turn a point-in-time leak into a standing feed of every document that came after it, which is a much worse thing to lose than a key.
-
-Related: [converting documents with an API](/blog/converting-documents-with-an-api), and [publishing from GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Webhooks are managed from a signed-in session only. A key that could register a webhook would turn a point-in-time leak into a standing feed of every document that came after it, which is a much worse thing to lose than a key.`,
       },
       de: {
         title: 'Webhooks: eine signierte Nachricht, wenn ein Dokument erstellt oder geteilt wird',
@@ -5964,9 +5823,7 @@ Eine Zustellung ist eine Anfrage mit fünf Sekunden Zeitlimit. Es gibt keinen zw
 
 ### Warum ein API-Schlüssel keinen anlegen kann
 
-Webhooks werden ausschließlich aus einer angemeldeten Sitzung verwaltet. Ein Schlüssel, der einen Webhook anlegen könnte, würde aus einem punktuellen Leck einen dauerhaften Strom aller künftigen Dokumente machen — ein schlimmerer Verlust als der eines Schlüssels.
-
-Weiter: [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api) und [aus GitHub Actions veröffentlichen](/blog/publish-markdown-from-github-actions).`,
+Webhooks werden ausschließlich aus einer angemeldeten Sitzung verwaltet. Ein Schlüssel, der einen Webhook anlegen könnte, würde aus einem punktuellen Leck einen dauerhaften Strom aller künftigen Dokumente machen — ein schlimmerer Verlust als der eines Schlüssels.`,
       },
       fr: {
         title: 'Webhooks : un avis signé quand un document est créé ou partagé',
@@ -6018,9 +5875,7 @@ Une livraison est une requête unique avec un délai de cinq secondes. Il n’y 
 
 ### Pourquoi une clé d’API ne peut pas en enregistrer un
 
-Les webhooks se gèrent uniquement depuis une session connectée. Une clé capable d’en enregistrer un transformerait une fuite ponctuelle en flux permanent de tous les documents suivants, ce qui se perd bien plus mal qu’une clé.
-
-Autres lectures : [convertir des documents avec une API](/blog/converting-documents-with-an-api) et [publier depuis GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Les webhooks se gèrent uniquement depuis une session connectée. Une clé capable d’en enregistrer un transformerait une fuite ponctuelle en flux permanent de tous les documents suivants, ce qui se perd bien plus mal qu’une clé.`,
       },
       es: {
         title: 'Webhooks: un aviso firmado cuando se crea o se comparte un documento',
@@ -6072,9 +5927,7 @@ Una entrega es una única petición con cinco segundos de espera. No hay reinten
 
 ### Por qué una clave de API no puede registrar uno
 
-Los webhooks se gestionan únicamente desde una sesión iniciada. Una clave capaz de registrar uno convertiría una filtración puntual en un flujo permanente de todos los documentos posteriores, que es algo mucho peor de perder que una clave.
-
-Relacionado: [convertir documentos con una API](/blog/converting-documents-with-an-api) y [publicar desde GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Los webhooks se gestionan únicamente desde una sesión iniciada. Una clave capaz de registrar uno convertiría una filtración puntual en un flujo permanente de todos los documentos posteriores, que es algo mucho peor de perder que una clave.`,
       },
       it: {
         title: 'Webhook: un avviso firmato quando un documento viene creato o condiviso',
@@ -6126,9 +5979,7 @@ Una consegna è una sola richiesta con cinque secondi di timeout. Non c’è un 
 
 ### Perché una chiave API non può registrarne uno
 
-I webhook si gestiscono solo da una sessione autenticata. Una chiave in grado di registrarne uno trasformerebbe una fuga puntuale in un flusso permanente di tutti i documenti successivi, cosa ben peggiore da perdere di una chiave.
-
-Da leggere: [convertire documenti con un’API](/blog/converting-documents-with-an-api) e [pubblicare da GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+I webhook si gestiscono solo da una sessione autenticata. Una chiave in grado di registrarne uno trasformerebbe una fuga puntuale in un flusso permanente di tutti i documenti successivi, cosa ben peggiore da perdere di una chiave.`,
       },
     },
     body:
@@ -6170,9 +6021,7 @@ A converter that guessed would be wrong in the way that costs you something. Two
 
 ### What it is not
 
-It is not automatic history. Nothing in this app edits a document in place, so no version appears without a push, and there is no revert: an older version is still its own document, at its own address, with its own share link. Deleting an older one does not delete the newer — the link simply goes away, and what is left is the unrelated document it would have been anyway.
-
-Related: [release notes out of Markdown](/blog/release-notes-from-markdown), and [publishing from GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+It is not automatic history. Nothing in this app edits a document in place, so no version appears without a push, and there is no revert: an older version is still its own document, at its own address, with its own share link. Deleting an older one does not delete the newer — the link simply goes away, and what is left is the unrelated document it would have been anyway.`,
       },
       de: {
         title: 'Ein Dokument mit einem früheren verknüpfen und sehen, was sich geändert hat',
@@ -6204,9 +6053,7 @@ Ein Konverter, der riete, läge auf die Weise falsch, die Sie etwas kostet. Zwei
 
 ### Was es nicht ist
 
-Es ist kein automatischer Verlauf. Nichts in dieser App ändert ein Dokument an Ort und Stelle, also entsteht ohne Push keine Version, und es gibt kein Zurücksetzen: Eine ältere Version bleibt ihr eigenes Dokument, an ihrer eigenen Adresse, mit ihrem eigenen Link. Ein älteres zu löschen löscht das neuere nicht — die Verknüpfung fällt einfach weg, und übrig bleibt das unverbundene Dokument, das es sonst gewesen wäre.
-
-Weiter: [Release Notes aus Markdown](/blog/release-notes-from-markdown) und [aus GitHub Actions veröffentlichen](/blog/publish-markdown-from-github-actions).`,
+Es ist kein automatischer Verlauf. Nichts in dieser App ändert ein Dokument an Ort und Stelle, also entsteht ohne Push keine Version, und es gibt kein Zurücksetzen: Eine ältere Version bleibt ihr eigenes Dokument, an ihrer eigenen Adresse, mit ihrem eigenen Link. Ein älteres zu löschen löscht das neuere nicht — die Verknüpfung fällt einfach weg, und übrig bleibt das unverbundene Dokument, das es sonst gewesen wäre.`,
       },
       fr: {
         title: 'Lier un document à un précédent, et voir ce qui a changé',
@@ -6238,9 +6085,7 @@ Un convertisseur qui devinerait se tromperait d’une façon qui coûte. Deux fi
 
 ### Ce que ce n’est pas
 
-Ce n’est pas un historique automatique. Rien ici ne modifie un document sur place, aucune version n’apparaît donc sans un push, et il n’y a pas de retour en arrière : une version antérieure reste son propre document, à sa propre adresse, avec son propre lien de partage. Supprimer une version antérieure ne supprime pas la plus récente — le lien disparaît, et il reste le document sans rapport qu’il aurait été de toute façon.
-
-Autres lectures : [notes de version à partir de Markdown](/blog/release-notes-from-markdown), et [publier depuis GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Ce n’est pas un historique automatique. Rien ici ne modifie un document sur place, aucune version n’apparaît donc sans un push, et il n’y a pas de retour en arrière : une version antérieure reste son propre document, à sa propre adresse, avec son propre lien de partage. Supprimer une version antérieure ne supprime pas la plus récente — le lien disparaît, et il reste le document sans rapport qu’il aurait été de toute façon.`,
       },
       es: {
         title: 'Enlazar un documento con uno anterior y ver qué cambió',
@@ -6272,9 +6117,7 @@ Un conversor que adivinara se equivocaría de una manera que cuesta algo. Dos ar
 
 ### Qué no es
 
-No es un historial automático. Nada en esta aplicación edita un documento en su sitio, así que no aparece ninguna versión sin un push, y no hay manera de revertir: una versión anterior sigue siendo su propio documento, en su propia dirección, con su propio enlace para compartir. Eliminar una versión anterior no elimina la más reciente — el enlace simplemente desaparece, y lo que queda es el documento sin relación que habría sido de todos modos.
-
-Relacionado: [notas de versión a partir de Markdown](/blog/release-notes-from-markdown) y [publicar desde GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+No es un historial automático. Nada en esta aplicación edita un documento en su sitio, así que no aparece ninguna versión sin un push, y no hay manera de revertir: una versión anterior sigue siendo su propio documento, en su propia dirección, con su propio enlace para compartir. Eliminar una versión anterior no elimina la más reciente — el enlace simplemente desaparece, y lo que queda es el documento sin relación que habría sido de todos modos.`,
       },
       it: {
         title: 'Collega un documento a uno precedente e guarda cosa è cambiato',
@@ -6306,9 +6149,7 @@ Un convertitore che indovinasse sbaglierebbe nel modo che costa qualcosa. Due fi
 
 ### Che cosa non è
 
-Non è una cronologia automatica. Nulla in questa app modifica un documento sul posto, quindi nessuna versione appare senza un push, e non esiste un ripristino: una versione più vecchia resta un documento a sé, al proprio indirizzo, con il proprio link di condivisione. Eliminare una versione più vecchia non elimina quella più recente — il collegamento semplicemente scompare, e resta il documento indipendente che sarebbe stato comunque.
-
-Da leggere: [note di rilascio a partire da Markdown](/blog/release-notes-from-markdown), e [pubblicare da GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Non è una cronologia automatica. Nulla in questa app modifica un documento sul posto, quindi nessuna versione appare senza un push, e non esiste un ripristino: una versione più vecchia resta un documento a sé, al proprio indirizzo, con il proprio link di condivisione. Eliminare una versione più vecchia non elimina quella più recente — il collegamento semplicemente scompare, e resta il documento indipendente che sarebbe stato comunque.`,
       },
     },
     body:
@@ -6346,9 +6187,7 @@ It is a deliberately plain configuration — no stemming and no stop-word list. 
 
 A conversion that is only in this browser has no row in the database, so nothing is indexed for it and it still matches by name alone — which is the honest consequence of conversions staying local until you save them. Documents somebody shared with you are not covered either; the chip that lists them filters by name.
 
-From a script the same thing is one parameter: \`GET /api/v1/documents?q=…\`, or \`tp list --q "…"\`, returning the matches best first, the newer of two equal ones ahead of the older.
-
-Related: [batch-converting Markdown files](/blog/batch-convert-markdown-files), and [documentation that lives in the repository](/blog/documentation-that-lives-in-the-repo).`,
+From a script the same thing is one parameter: \`GET /api/v1/documents?q=…\`, or \`tp list --q "…"\`, returning the matches best first, the newer of two equal ones ahead of the older.`,
       },
       de: {
         title: 'Die Suche im Verlauf schaut jetzt in Ihre Dokumente',
@@ -6375,9 +6214,7 @@ Die Konfiguration ist absichtlich schlicht — keine Wortstammbildung, keine Lis
 
 Eine Konvertierung, die nur in diesem Browser liegt, hat keine Zeile in der Datenbank, also ist für sie nichts indexiert, und sie trifft weiter allein über den Namen — die ehrliche Folge davon, dass Konvertierungen lokal bleiben, bis Sie speichern. Dokumente, die jemand mit Ihnen geteilt hat, sind ebenfalls nicht erfasst; der Chip, der sie auflistet, filtert nach Namen.
 
-Aus einem Skript ist dasselbe ein Parameter: \`GET /api/v1/documents?q=…\` oder \`tp list --q "…"\`, und zurück kommen die Treffer, die besten zuerst, bei gleicher Güte der neuere vor dem älteren.
-
-Weiter: [viele Markdown-Dateien auf einmal konvertieren](/blog/batch-convert-markdown-files) und [Dokumentation, die im Repository lebt](/blog/documentation-that-lives-in-the-repo).`,
+Aus einem Skript ist dasselbe ein Parameter: \`GET /api/v1/documents?q=…\` oder \`tp list --q "…"\`, und zurück kommen die Treffer, die besten zuerst, bei gleicher Güte der neuere vor dem älteren.`,
       },
       fr: {
         title: 'La recherche dans l’historique regarde désormais dans vos documents',
@@ -6404,9 +6241,7 @@ C’est une configuration délibérément simple — pas de racinisation, pas de
 
 Une conversion qui n’existe que dans ce navigateur n’a aucune ligne dans la base de données, rien n’est donc indexé pour elle, et elle continue à correspondre par le nom seul — la conséquence honnête du fait que les conversions restent locales jusqu’à ce que vous les enregistriez. Les documents que quelqu’un a partagés avec vous ne sont pas couverts non plus ; le filtre qui les liste se base sur le nom.
 
-Depuis un script, c’est un seul paramètre : \`GET /api/v1/documents?q=…\`, ou \`tp list --q "…"\`, qui renvoie les correspondances, les meilleures d’abord, la plus récente de deux égales avant la plus ancienne.
-
-Autres lectures : [convertir des fichiers Markdown par lots](/blog/batch-convert-markdown-files), et [la documentation qui vit dans le dépôt](/blog/documentation-that-lives-in-the-repo).`,
+Depuis un script, c’est un seul paramètre : \`GET /api/v1/documents?q=…\`, ou \`tp list --q "…"\`, qui renvoie les correspondances, les meilleures d’abord, la plus récente de deux égales avant la plus ancienne.`,
       },
       es: {
         title: 'La búsqueda del historial ya mira dentro de sus documentos',
@@ -6433,9 +6268,7 @@ Es una configuración deliberadamente sencilla — sin derivación de raíces y 
 
 Una conversión que solo existe en este navegador no tiene fila en la base de datos, así que no hay nada indexado para ella y sigue encontrándose solo por el nombre — la consecuencia honesta de que las conversiones permanezcan locales hasta que se guardan. Los documentos que alguien compartió contigo tampoco están cubiertos; el chip que los lista filtra por nombre.
 
-Desde un script, lo mismo es un solo parámetro: \`GET /api/v1/documents?q=…\`, o \`tp list --q "…"\`, que devuelve las coincidencias mejores primero, y entre dos iguales, la más reciente antes que la más antigua.
-
-Relacionado: [convertir archivos Markdown por lotes](/blog/batch-convert-markdown-files) y [documentación que vive en el repositorio](/blog/documentation-that-lives-in-the-repo).`,
+Desde un script, lo mismo es un solo parámetro: \`GET /api/v1/documents?q=…\`, o \`tp list --q "…"\`, que devuelve las coincidencias mejores primero, y entre dos iguales, la más reciente antes que la más antigua.`,
       },
       it: {
         title: 'La ricerca nella cronologia guarda ora anche dentro i tuoi documenti',
@@ -6462,9 +6295,7 @@ Ogni documento salvato porta un \`tsvector\` del suo Markdown, scritto nel momen
 
 Una conversione che esiste solo in questo browser non ha una riga nel database, quindi non c'è nulla di indicizzato per essa e continua a corrispondere solo per nome — la conseguenza onesta del fatto che le conversioni restano locali finché non le salvi. Nemmeno i documenti che qualcuno ha condiviso con te sono coperti; il chip che li elenca filtra per nome.
 
-Da uno script la stessa cosa è un solo parametro: \`GET /api/v1/documents?q=…\`, oppure \`tp list --q "…"\`, che restituisce le corrispondenze migliori prima, e tra due equivalenti la più recente prima della più vecchia.
-
-Da leggere: [convertire molti file Markdown in blocco](/blog/batch-convert-markdown-files), e [documentazione che vive nel repository](/blog/documentation-that-lives-in-the-repo).`,
+Da uno script la stessa cosa è un solo parametro: \`GET /api/v1/documents?q=…\`, oppure \`tp list --q "…"\`, che restituisce le corrispondenze migliori prima, e tra due equivalenti la più recente prima della più vecchia.`,
       },
     },
     body:
@@ -6504,9 +6335,7 @@ Twenty summaries a day per account. Past that the request comes back saying so a
 
 \`POST /api/v1/documents/:id/summary\` returns the same text with the same cache behind it — \`?force\` to regenerate — and \`tp summary <id>\` is the same thing from the CLI. An assistant with the connector attached calls \`tp_summarize_document\`, which is how a chat can triage a folder of documents without pasting any of them into the conversation.
 
-It is a summary, not an extract: a document whose value is in its exact numbers or its table is a document to open. This is for deciding whether to.
-
-Related: [free AI document summarisers, compared](/blog/free-ai-document-summarizer), and [turning an assistant's output into a page](/blog/ai-output-to-a-shareable-page).`,
+It is a summary, not an extract: a document whose value is in its exact numbers or its table is a document to open. This is for deciding whether to.`,
       },
       de: {
         title: 'Ein Tab mit der KI-Zusammenfassung, einmal erzeugt und behalten',
@@ -6537,9 +6366,7 @@ Zwanzig Zusammenfassungen pro Konto und Tag. Darüber hinaus kommt die Anfrage m
 
 \`POST /api/v1/documents/:id/summary\` liefert denselben Text mit demselben Zwischenspeicher dahinter — \`?force\` erzeugt ihn neu —, und \`tp summary <id>\` ist dasselbe aus dem CLI. Ein Assistent mit angeschlossenem Connector ruft \`tp_summarize_document\` auf, und so kann ein Chat einen Ordner voller Dokumente sortieren, ohne eines davon in das Gespräch einzufügen.
 
-Es ist eine Zusammenfassung, kein Auszug: Ein Dokument, dessen Wert in seinen exakten Zahlen oder seiner Tabelle liegt, ist ein Dokument zum Öffnen. Dies hier ist dafür da, das zu entscheiden.
-
-Weiter: [kostenlose KI-Zusammenfasser im Vergleich](/blog/free-ai-document-summarizer) und [die Ausgabe eines Assistenten als Seite](/blog/ai-output-to-a-shareable-page).`,
+Es ist eine Zusammenfassung, kein Auszug: Ein Dokument, dessen Wert in seinen exakten Zahlen oder seiner Tabelle liegt, ist ein Dokument zum Öffnen. Dies hier ist dafür da, das zu entscheiden.`,
       },
       fr: {
         title: 'Un onglet Résumé, généré une fois et conservé',
@@ -6570,9 +6397,7 @@ Vingt résumés par jour et par compte. Au-delà, la requête revient en le disa
 
 \`POST /api/v1/documents/:id/summary\` renvoie le même texte avec le même cache derrière lui — \`?force\` pour régénérer — et \`tp summary <id>\` fait la même chose depuis le CLI. Un assistant muni du connecteur appelle \`tp_summarize_document\`, ce qui permet à un chat de trier un dossier de documents sans en coller aucun dans la conversation.
 
-C’est un résumé, pas un extrait : un document dont la valeur tient à ses chiffres exacts ou à son tableau est un document à ouvrir. Ceci sert à décider si on le fait.
-
-Autres lectures : [comparatif des résumeurs de documents IA gratuits](/blog/free-ai-document-summarizer), et [transformer la sortie d’un assistant en page](/blog/ai-output-to-a-shareable-page).`,
+C’est un résumé, pas un extrait : un document dont la valeur tient à ses chiffres exacts ou à son tableau est un document à ouvrir. Ceci sert à décider si on le fait.`,
       },
       es: {
         title: 'Una pestaña de Resumen, generada una vez y conservada',
@@ -6603,9 +6428,7 @@ Veinte resúmenes al día por cuenta. Superado ese número, la petición vuelve 
 
 \`POST /api/v1/documents/:id/summary\` devuelve el mismo texto con la misma caché detrás — \`?force\` para regenerarlo — y \`tp summary <id>\` es lo mismo desde la CLI. Un asistente con el conector conectado llama a \`tp_summarize_document\`, que es cómo un chat puede clasificar una carpeta de documentos sin pegar ninguno de ellos en la conversación.
 
-Es un resumen, no un extracto: un documento cuyo valor está en sus cifras exactas o en su tabla es un documento para abrir. Esto sirve para decidir si hacerlo.
-
-Relacionado: [resumidores de IA gratuitos para documentos, comparados](/blog/free-ai-document-summarizer) y [convertir la salida de un asistente en una página](/blog/ai-output-to-a-shareable-page).`,
+Es un resumen, no un extracto: un documento cuyo valor está en sus cifras exactas o en su tabla es un documento para abrir. Esto sirve para decidir si hacerlo.`,
       },
       it: {
         title: 'Una scheda Riassunto, generata una volta e conservata',
@@ -6636,9 +6459,7 @@ Venti riassunti al giorno per account. Superata questa soglia, la richiesta torn
 
 \`POST /api/v1/documents/:id/summary\` restituisce lo stesso testo con la stessa cache dietro — \`?force\` per rigenerarlo — e \`tp summary <id>\` è la stessa cosa dalla CLI. Un assistente con il connettore collegato chiama \`tp_summarize_document\`, ed è così che una chat può passare in rassegna una cartella di documenti senza incollarne nessuno nella conversazione.
 
-È un riassunto, non un estratto: un documento il cui valore sta nei numeri esatti o nella tabella è un documento da aprire. Questo serve per decidere se farlo.
-
-Da leggere: [riassuntori AI gratuiti per documenti, confrontati](/blog/free-ai-document-summarizer), e [trasformare l'output di un assistente in una pagina](/blog/ai-output-to-a-shareable-page).`,
+È un riassunto, non un estratto: un documento il cui valore sta nei numeri esatti o nella tabella è un documento da aprire. Questo serve per decidere se farlo.`,
       },
     },
     body:
@@ -6672,9 +6493,7 @@ Now a conversion stays in the browser that made it. **Save** is what puts it in 
 
 Every one of the ten conversions runs in JavaScript in your browser: Markdown, HTML, \`.docx\`, \`.csv\`, \`.xlsx\`, JSON, plain text, and the zip readers for a Notion, Confluence or Obsidian export. There was never a technical reason to send the file anywhere — the upload existed because the account existed, which is the wrong way round.
 
-An account is for the documents you decide to keep, not a record of everything you looked at. If you never sign in, this site never receives a file at all.
-
-Related: [whether an online converter is safe](/blog/is-an-online-converter-safe), and [sharing a document as a link](/blog/share-a-markdown-document-as-a-link).`,
+An account is for the documents you decide to keep, not a record of everything you looked at. If you never sign in, this site never receives a file at all.`,
       },
       de: {
         title: 'Nichts erreicht Ihr Konto, bevor Sie es speichern',
@@ -6698,9 +6517,7 @@ Jetzt bleibt eine Konvertierung in dem Browser, der sie gemacht hat. **Speichern
 
 Jede der zehn Konvertierungen läuft in JavaScript in Ihrem Browser: Markdown, HTML, \`.docx\`, \`.csv\`, \`.xlsx\`, JSON, reiner Text und die Zip-Leser für einen Notion-, Confluence- oder Obsidian-Export. Es gab nie einen technischen Grund, die Datei irgendwohin zu schicken — den Upload gab es, weil es das Konto gab, und das ist die falsche Reihenfolge.
 
-Ein Konto ist für die Dokumente da, die Sie behalten wollen, und nicht als Protokoll von allem, was Sie angesehen haben. Wenn Sie sich nie anmelden, bekommt diese Seite überhaupt nie eine Datei.
-
-Weiter: [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe) und [ein Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link).`,
+Ein Konto ist für die Dokumente da, die Sie behalten wollen, und nicht als Protokoll von allem, was Sie angesehen haben. Wenn Sie sich nie anmelden, bekommt diese Seite überhaupt nie eine Datei.`,
       },
       fr: {
         title: 'Rien n’atteint votre compte avant que vous l’enregistriez',
@@ -6728,9 +6545,7 @@ Désormais, une conversion reste dans le navigateur qui l’a produite. **Enregi
 
 Chacune des dix conversions s’exécute en JavaScript dans votre navigateur : Markdown, HTML, \`.docx\`, \`.csv\`, \`.xlsx\`, JSON, texte brut, et les lecteurs de zip pour un export Notion, Confluence ou Obsidian. Il n’y a jamais eu de raison technique d’envoyer le fichier où que ce soit — le téléversement existait parce que le compte existait, ce qui est l’ordre inverse de celui qu’il faudrait.
 
-Un compte est fait pour les documents que vous décidez de garder, pas un registre de tout ce que vous avez regardé. Si vous ne vous connectez jamais, ce site ne reçoit jamais aucun fichier.
-
-Autres lectures : [un convertisseur en ligne est-il sûr](/blog/is-an-online-converter-safe), et [partager un document sous forme de lien](/blog/share-a-markdown-document-as-a-link).`,
+Un compte est fait pour les documents que vous décidez de garder, pas un registre de tout ce que vous avez regardé. Si vous ne vous connectez jamais, ce site ne reçoit jamais aucun fichier.`,
       },
       es: {
         title: 'Nada llega a tu cuenta hasta que lo guardas',
@@ -6758,9 +6573,7 @@ Ahora una conversión permanece en el navegador que la hizo. **Guardar** es lo �
 
 Cada una de las diez conversiones se ejecuta en JavaScript en tu navegador: Markdown, HTML, \`.docx\`, \`.csv\`, \`.xlsx\`, JSON, texto plano, y los lectores de zip para una exportación de Notion, Confluence u Obsidian. Nunca hubo una razón técnica para enviar el archivo a ningún sitio — la subida existía porque existía la cuenta, y eso es el orden equivocado.
 
-Una cuenta es para los documentos que decides conservar, no un registro de todo lo que has mirado. Si nunca inicias sesión, este sitio no recibe ningún archivo en absoluto.
-
-Relacionado: [si un conversor en línea es seguro](/blog/is-an-online-converter-safe) y [compartir un documento como enlace](/blog/share-a-markdown-document-as-a-link).`,
+Una cuenta es para los documentos que decides conservar, no un registro de todo lo que has mirado. Si nunca inicias sesión, este sitio no recibe ningún archivo en absoluto.`,
       },
       it: {
         title: 'Nulla raggiunge il tuo account finché non lo salvi',
@@ -6788,9 +6601,7 @@ Ora una conversione resta nel browser che l'ha fatta. **Salva** è ciò che la m
 
 Ognuna delle dieci conversioni funziona in JavaScript nel tuo browser: Markdown, HTML, \`.docx\`, \`.csv\`, \`.xlsx\`, JSON, testo semplice, e i lettori zip per un export da Notion, Confluence o Obsidian. Non c'è mai stata una ragione tecnica per inviare il file da qualche parte — il caricamento esisteva perché esisteva l'account, che è l'ordine sbagliato.
 
-Un account serve per i documenti che decidi di conservare, non come registro di tutto ciò che hai guardato. Se non accedi mai, questo sito non riceve mai alcun file.
-
-Da leggere: [se un convertitore online è sicuro](/blog/is-an-online-converter-safe), e [condividere un documento come link](/blog/share-a-markdown-document-as-a-link).`,
+Un account serve per i documenti che decidi di conservare, non come registro di tutto ciò che hai guardato. Se non accedi mai, questo sito non riceve mai alcun file.`,
       },
     },
     body:
@@ -6834,9 +6645,7 @@ The live preview has no account, no history and no network. Your text is never s
 
 ### Between the two
 
-They hand work to each other. Paste Markdown into the converter and the button beside it takes you to the live preview with your text already in it, rather than to the example. Write something in the live preview and **Convert and keep** sends it the other way, to the converter, where the history, the share link and the other formats live.
-
-Related: [converting Markdown to HTML online](/blog/convert-markdown-to-html-online), and [Markdown editors worth using](/blog/best-markdown-editors).`,
+They hand work to each other. Paste Markdown into the converter and the button beside it takes you to the live preview with your text already in it, rather than to the example. Write something in the live preview and **Convert and keep** sends it the other way, to the converter, where the history, the share link and the other formats live.`,
       },
       de: {
         title: 'Einfügen, oder tippen und zusehen',
@@ -6865,9 +6674,7 @@ Die Live-Vorschau hat kein Konto, keinen Verlauf und kein Netz. Ihr Text wird ni
 
 ### Zwischen beiden
 
-Die beiden geben sich die Arbeit weiter. Fügen Sie Markdown im Konverter ein, führt der Knopf daneben Sie mit Ihrem Text in die Live-Vorschau, nicht zum Beispiel. Schreiben Sie dort etwas, schickt **Umwandeln und behalten** es in die andere Richtung, zum Konverter, wo Verlauf, Link zum Teilen und die übrigen Formate liegen.
-
-Weiter: [Markdown online in HTML umwandeln](/blog/convert-markdown-to-html-online) und [Markdown-Editoren, die sich lohnen](/blog/best-markdown-editors).`,
+Die beiden geben sich die Arbeit weiter. Fügen Sie Markdown im Konverter ein, führt der Knopf daneben Sie mit Ihrem Text in die Live-Vorschau, nicht zum Beispiel. Schreiben Sie dort etwas, schickt **Umwandeln und behalten** es in die andere Richtung, zum Konverter, wo Verlauf, Link zum Teilen und die übrigen Formate liegen.`,
       },
       fr: {
         title: 'Collez-le, ou tapez-le et regardez',
@@ -6900,9 +6707,7 @@ L’aperçu en direct n’a ni compte, ni historique, ni réseau. Votre texte n�
 
 ### Entre les deux
 
-Ils se passent le travail l’un à l’autre. Collez du Markdown dans le convertisseur et le bouton à côté vous emmène vers l’aperçu en direct avec votre texte déjà à l’intérieur, plutôt que vers l’exemple. Écrivez quelque chose dans l’aperçu en direct et **Convertir et garder** l’envoie dans l’autre sens, vers le convertisseur, où vivent l’historique, le lien de partage et les autres formats.
-
-Autres lectures : [convertir du Markdown en HTML en ligne](/blog/convert-markdown-to-html-online), et [des éditeurs Markdown qui valent le coup](/blog/best-markdown-editors).`,
+Ils se passent le travail l’un à l’autre. Collez du Markdown dans le convertisseur et le bouton à côté vous emmène vers l’aperçu en direct avec votre texte déjà à l’intérieur, plutôt que vers l’exemple. Écrivez quelque chose dans l’aperçu en direct et **Convertir et garder** l’envoie dans l’autre sens, vers le convertisseur, où vivent l’historique, le lien de partage et les autres formats.`,
       },
       es: {
         title: 'Pégalo, o escríbelo y observa',
@@ -6935,9 +6740,7 @@ La vista previa en vivo no tiene cuenta, ni historial, ni red. Tu texto nunca se
 
 ### Entre las dos
 
-Se pasan trabajo la una a la otra. Pega Markdown en el conversor y el botón de al lado lo lleva a la vista previa en vivo con tu texto ya puesto, en lugar del ejemplo. Escribe algo en la vista previa en vivo y **Convertir y conservar** lo envía en la otra dirección, al conversor, donde están el historial, el enlace para compartir y los demás formatos.
-
-Relacionado: [convertir Markdown a HTML en línea](/blog/convert-markdown-to-html-online) y [editores de Markdown que merecen la pena](/blog/best-markdown-editors).`,
+Se pasan trabajo la una a la otra. Pega Markdown en el conversor y el botón de al lado lo lleva a la vista previa en vivo con tu texto ya puesto, en lugar del ejemplo. Escribe algo en la vista previa en vivo y **Convertir y conservar** lo envía en la otra dirección, al conversor, donde están el historial, el enlace para compartir y los demás formatos.`,
       },
       it: {
         title: 'Incollalo, o digitalo e osserva',
@@ -6970,9 +6773,7 @@ L'anteprima in tempo reale non ha account, non ha cronologia e non ha rete. Il t
 
 ### Tra le due
 
-Si passano il lavoro a vicenda. Incolla Markdown nel convertitore e il pulsante a fianco ti porta all'anteprima in tempo reale con il tuo testo già dentro, invece che all'esempio. Scrivi qualcosa nell'anteprima in tempo reale e \`Converti e mantieni\` lo rimanda nell'altra direzione, al convertitore, dove vivono la cronologia, il link di condivisione e gli altri formati.
-
-Da leggere: [convertire Markdown in HTML online](/blog/convert-markdown-to-html-online), e [editor Markdown che vale la pena usare](/blog/best-markdown-editors).`,
+Si passano il lavoro a vicenda. Incolla Markdown nel convertitore e il pulsante a fianco ti porta all'anteprima in tempo reale con il tuo testo già dentro, invece che all'esempio. Scrivi qualcosa nell'anteprima in tempo reale e \`Converti e mantieni\` lo rimanda nell'altra direzione, al convertitore, dove vivono la cronologia, il link di condivisione e gli altri formati.`,
       },
     },
     body:
@@ -7023,9 +6824,7 @@ A tool call is JSON and a \`.docx\` is a zip of bytes. An assistant never holds 
 
 ### What they all have in common
 
-Every one of them ends in Markdown, because Markdown is what a document is stored as here — the rendering, the sharing, the API and the assistant tools all stand on that one shape. And every one of them runs on your machine: nothing is uploaded unless you save it, none of the ten needs an account, and the limit is the file size rather than a plan.
-
-Related: [Markdown out of Notion, Obsidian and Confluence](/blog/markdown-from-notion-obsidian-and-confluence), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+Every one of them ends in Markdown, because Markdown is what a document is stored as here — the rendering, the sharing, the API and the assistant tools all stand on that one shape. And every one of them runs on your machine: nothing is uploaded unless you save it, none of the ten needs an account, and the limit is the file size rather than a plan.`,
       },
       de: {
         title: 'Jede Konvertierung, überall wo sie möglich ist',
@@ -7057,9 +6856,7 @@ Ein Werkzeugaufruf ist JSON, eine \`.docx\` ist ein Zip aus Bytes. Ein Assistent
 
 ### Was allen gemeinsam ist
 
-Jede endet in Markdown, denn Markdown ist hier die Form, in der ein Dokument liegt — die Darstellung, das Teilen, die API und die Werkzeuge für Assistenten stehen alle auf dieser einen Form. Und jede läuft auf Ihrem Rechner: hochgeladen wird nichts, solange Sie nicht speichern, keine der zehn braucht ein Konto, und die Grenze ist die Dateigröße und kein Tarif.
-
-Weiter: [Markdown aus Notion, Obsidian und Confluence](/blog/markdown-from-notion-obsidian-and-confluence) und [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api).`,
+Jede endet in Markdown, denn Markdown ist hier die Form, in der ein Dokument liegt — die Darstellung, das Teilen, die API und die Werkzeuge für Assistenten stehen alle auf dieser einen Form. Und jede läuft auf Ihrem Rechner: hochgeladen wird nichts, solange Sie nicht speichern, keine der zehn braucht ein Konto, und die Grenze ist die Dateigröße und kein Tarif.`,
       },
       fr: {
         title: 'Chaque conversion, partout où elle peut aller',
@@ -7093,9 +6890,7 @@ Un appel d’outil est du JSON et un \`.docx\` est un zip d’octets. Un assista
 
 ### Ce qu’elles ont toutes en commun
 
-Chacune se termine en Markdown, car c’est sous cette forme qu’un document est stocké ici — le rendu, le partage, l’API et les outils pour assistants reposent tous sur cette même forme. Et chacune s’exécute sur votre machine : rien n’est téléversé sauf si vous enregistrez, aucune des dix ne nécessite de compte, et la limite est la taille du fichier plutôt qu’un forfait.
-
-Autres lectures : [du Markdown à partir de Notion, Obsidian et Confluence](/blog/markdown-from-notion-obsidian-and-confluence), et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+Chacune se termine en Markdown, car c’est sous cette forme qu’un document est stocké ici — le rendu, le partage, l’API et les outils pour assistants reposent tous sur cette même forme. Et chacune s’exécute sur votre machine : rien n’est téléversé sauf si vous enregistrez, aucune des dix ne nécessite de compte, et la limite est la taille du fichier plutôt qu’un forfait.`,
       },
       es: {
         title: 'Cada conversión, en todos los sitios donde puede llegar',
@@ -7129,9 +6924,7 @@ Una llamada de herramienta es JSON y un \`.docx\` es un zip de bytes. Un asisten
 
 ### Qué tienen todas en común
 
-Todas terminan en Markdown, porque Markdown es la forma en que aquí se guarda un documento — la presentación, la compartición, la API y las herramientas para asistentes se apoyan todas en esa misma forma. Y todas se ejecutan en tu propia máquina: no se sube nada a menos que se guarde, ninguna de las diez necesita una cuenta, y el límite es el tamaño, no un plan.
-
-Relacionado: [Markdown a partir de Notion, Obsidian y Confluence](/blog/markdown-from-notion-obsidian-and-confluence) y [convertir documentos mediante una API](/blog/converting-documents-with-an-api).`,
+Todas terminan en Markdown, porque Markdown es la forma en que aquí se guarda un documento — la presentación, la compartición, la API y las herramientas para asistentes se apoyan todas en esa misma forma. Y todas se ejecutan en tu propia máquina: no se sube nada a menos que se guarde, ninguna de las diez necesita una cuenta, y el límite es el tamaño, no un plan.`,
       },
       it: {
         title: 'Ogni conversione, ovunque possa arrivare',
@@ -7165,9 +6958,7 @@ Una chiamata a uno strumento è JSON e una \`.docx\` è uno zip di byte. Un assi
 
 ### Cosa hanno tutte in comune
 
-Ognuna finisce in Markdown, perché Markdown è la forma in cui un documento viene conservato qui — la resa, la condivisione, l'API e gli strumenti per assistenti si basano tutti su questa unica forma. E ognuna funziona sulla tua macchina: non viene caricato nulla finché non salvi, nessuna delle dieci richiede un account, e il limite è la dimensione del file e non un piano.
-
-Da leggere: [Markdown da Notion, Obsidian e Confluence](/blog/markdown-from-notion-obsidian-and-confluence), e [convertire documenti con un'API](/blog/converting-documents-with-an-api).`,
+Ognuna finisce in Markdown, perché Markdown è la forma in cui un documento viene conservato qui — la resa, la condivisione, l'API e gli strumenti per assistenti si basano tutti su questa unica forma. E ognuna funziona sulla tua macchina: non viene caricato nulla finché non salvi, nessuna delle dieci richiede un account, e il limite è la dimensione del file e non un piano.`,
       },
     },
     body:
@@ -7214,9 +7005,7 @@ Take it back from the account menu, under MCP connector; it stops working on the
 
 ### Why the button had done nothing
 
-Two headers on our own page. It asked browsers to send no referrer, and Chrome derives a form POST's \`Origin\` from that same setting, so the page's own submission arrived claiming to come from nowhere — and the check that stops another site approving things for you stopped the page itself. Behind that, the page's \`form-action\` named only this site, so the trip back to the assistant was refused by the policy after the code had already been minted. It now names the one address the request will actually be sent to, and nothing else.
-
-Related: [converting documents from an assistant](/blog/converting-documents-from-an-assistant), and [whether an online converter is safe](/blog/is-an-online-converter-safe).`,
+Two headers on our own page. It asked browsers to send no referrer, and Chrome derives a form POST's \`Origin\` from that same setting, so the page's own submission arrived claiming to come from nowhere — and the check that stops another site approving things for you stopped the page itself. Behind that, the page's \`form-action\` named only this site, so the trip back to the assistant was refused by the policy after the code had already been minted. It now names the one address the request will actually be sent to, and nothing else.`,
       },
       de: {
         title: 'Der Connect-Knopf verbindet jetzt',
@@ -7250,9 +7039,7 @@ Zurücknehmen können Sie das im Konto-Menü unter MCP-Konnektor; beim nächsten
 
 ### Warum der Knopf nie etwas getan hat
 
-Zwei Kopfzeilen auf unserer eigenen Seite. Sie bat Browser, keinen Referrer zu senden, und Chrome leitet den \`Origin\` eines Formular-POSTs aus derselben Einstellung ab — das eigene Formular der Seite kam also von nirgendwo, und die Prüfung, die fremde Websites am Genehmigen hindert, hielt die Seite selbst auf. Dahinter nannte ihr \`form-action\` nur diese Website: die Rückreise zum Assistenten lehnte die Richtlinie ab, nachdem der Code längst erzeugt war. Jetzt steht dort nur die eine Adresse, an die die Anfrage geht.
-
-Weiter: [Dokumente aus einem Assistenten heraus konvertieren](/blog/converting-documents-from-an-assistant) und [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe).`,
+Zwei Kopfzeilen auf unserer eigenen Seite. Sie bat Browser, keinen Referrer zu senden, und Chrome leitet den \`Origin\` eines Formular-POSTs aus derselben Einstellung ab — das eigene Formular der Seite kam also von nirgendwo, und die Prüfung, die fremde Websites am Genehmigen hindert, hielt die Seite selbst auf. Dahinter nannte ihr \`form-action\` nur diese Website: die Rückreise zum Assistenten lehnte die Richtlinie ab, nachdem der Code längst erzeugt war. Jetzt steht dort nur die eine Adresse, an die die Anfrage geht.`,
       },
       fr: {
         title: 'Le bouton Connecter connecte désormais',
@@ -7290,9 +7077,7 @@ Retirez-le depuis le menu du compte, sous connecteur MCP ; il cesse de marcher a
 
 ### Pourquoi le bouton n’avait jamais rien fait
 
-Deux en-têtes sur notre page. Elle demandait aux navigateurs de n’envoyer aucun référent, et Chrome déduit l’\`Origin\` d’un POST de formulaire de ce même réglage : la soumission de la page arrivait donc en prétendant venir de nulle part, et la vérification censée empêcher un autre site d’approuver des choses en votre nom arrêtait la page elle-même. Derrière cela, le \`form-action\` ne nommait que ce site, si bien que le retour vers l’assistant était refusé après que le code avait déjà été émis. Elle ne nomme désormais que la seule adresse où la requête sera réellement envoyée.
-
-Autres lectures : [convertir des documents depuis un assistant](/blog/converting-documents-from-an-assistant), et [un convertisseur en ligne est-il sûr](/blog/is-an-online-converter-safe).`,
+Deux en-têtes sur notre page. Elle demandait aux navigateurs de n’envoyer aucun référent, et Chrome déduit l’\`Origin\` d’un POST de formulaire de ce même réglage : la soumission de la page arrivait donc en prétendant venir de nulle part, et la vérification censée empêcher un autre site d’approuver des choses en votre nom arrêtait la page elle-même. Derrière cela, le \`form-action\` ne nommait que ce site, si bien que le retour vers l’assistant était refusé après que le code avait déjà été émis. Elle ne nomme désormais que la seule adresse où la requête sera réellement envoyée.`,
       },
       es: {
         title: 'El botón Connect ya conecta',
@@ -7330,9 +7115,7 @@ Se puede retirar desde el menú de la cuenta, en Conector MCP; deja de funcionar
 
 ### Por qué el botón no había hecho nada
 
-Dos cabeceras en nuestra propia página. Pedía a los navegadores que no enviaran referrer, y Chrome deriva de ese mismo ajuste el Origin del POST de un formulario — así que el propio formulario llegaba afirmando venir de ningún sitio, y la comprobación que impide que otro sitio apruebe cosas en tu nombre detenía a la página misma. Detrás, el \`form-action\` nombraba solo este sitio, así que la vuelta al asistente era rechazada por la política tras acuñarse el código. Ahora nombra la única dirección a la que la petición se enviará, y nada más.
-
-Relacionado: [convertir documentos desde un asistente](/blog/converting-documents-from-an-assistant) y [si un conversor en línea es seguro](/blog/is-an-online-converter-safe).`,
+Dos cabeceras en nuestra propia página. Pedía a los navegadores que no enviaran referrer, y Chrome deriva de ese mismo ajuste el Origin del POST de un formulario — así que el propio formulario llegaba afirmando venir de ningún sitio, y la comprobación que impide que otro sitio apruebe cosas en tu nombre detenía a la página misma. Detrás, el \`form-action\` nombraba solo este sitio, así que la vuelta al asistente era rechazada por la política tras acuñarse el código. Ahora nombra la única dirección a la que la petición se enviará, y nada más.`,
       },
       it: {
         title: 'Il pulsante Connect ora connette davvero',
@@ -7370,9 +7153,7 @@ Lo revochi dal menu dell'account, sotto Connettore MCP; smette di funzionare all
 
 ### Perché il pulsante non aveva fatto nulla
 
-Due intestazioni sulla nostra pagina. Chiedeva ai browser di non inviare un referrer, e Chrome deriva l'\`Origin\` di un POST da quella stessa impostazione, così il modulo della pagina arrivava dichiarando di venire da nessun posto — e il controllo che blocca un altro sito dall'approvare cose per te bloccava la pagina stessa. Dietro a questo, la \`form-action\` nominava solo questo sito, quindi il ritorno verso l'assistente era rifiutato dopo che il codice era già stato coniato. Ora nomina l'unico indirizzo a cui la richiesta verrà inviata, e nulla altro.
-
-Da leggere: [convertire documenti da un assistente](/blog/converting-documents-from-an-assistant), e [se un convertitore online è sicuro](/blog/is-an-online-converter-safe).`,
+Due intestazioni sulla nostra pagina. Chiedeva ai browser di non inviare un referrer, e Chrome deriva l'\`Origin\` di un POST da quella stessa impostazione, così il modulo della pagina arrivava dichiarando di venire da nessun posto — e il controllo che blocca un altro sito dall'approvare cose per te bloccava la pagina stessa. Dietro a questo, la \`form-action\` nominava solo questo sito, quindi il ritorno verso l'assistente era rifiutato dopo che il codice era già stato coniato. Ora nomina l'unico indirizzo a cui la richiesta verrà inviata, e nulla altro.`,
       },
     },
     body:
@@ -7415,9 +7196,7 @@ A \`client_id\` here is a URL handed over by a stranger and then fetched by our 
 
 ### What the approval page says about it
 
-Where the client's description was published, and that it was read just now. And a warning when every address it may be sent back to is a program on your own machine: the document is published by the real client, but binding a port is all it takes to catch the code that comes back, and no page can tell two programs on your computer apart. That one is yours to judge.
-
-Related: [converting documents from an assistant](/blog/converting-documents-from-an-assistant), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+Where the client's description was published, and that it was read just now. And a warning when every address it may be sent back to is a program on your own machine: the document is published by the real client, but binding a port is all it takes to catch the code that comes back, and no page can tell two programs on your computer apart. That one is yours to judge.`,
       },
       de: {
         title: 'Ein Assistent kann sagen, wer er ist, ohne sich zu registrieren',
@@ -7442,9 +7221,7 @@ Eine \`client_id\` ist hier eine URL, die ein Fremder übergibt und unser Server
 
 ### Was die Genehmigungsseite dazu sagt
 
-Wo die Beschreibung des Clients veröffentlicht ist, und dass sie gerade eben gelesen wurde. Und eine Warnung, wenn jede Adresse, an die er zurückgeschickt werden darf, ein Programm auf Ihrem eigenen Rechner ist: das Dokument veröffentlicht der echte Client, aber um den zurückkommenden Code zu fangen, genügt es, einen Port zu belegen, und keine Seite kann zwei Programme auf Ihrem Rechner auseinanderhalten. Das zu beurteilen bleibt Ihnen.
-
-Weiter: [Dokumente aus einem Assistenten heraus konvertieren](/blog/converting-documents-from-an-assistant) und [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api).`,
+Wo die Beschreibung des Clients veröffentlicht ist, und dass sie gerade eben gelesen wurde. Und eine Warnung, wenn jede Adresse, an die er zurückgeschickt werden darf, ein Programm auf Ihrem eigenen Rechner ist: das Dokument veröffentlicht der echte Client, aber um den zurückkommenden Code zu fangen, genügt es, einen Port zu belegen, und keine Seite kann zwei Programme auf Ihrem Rechner auseinanderhalten. Das zu beurteilen bleibt Ihnen.`,
       },
       fr: {
         title: 'Un assistant peut dire qui il est sans s’enregistrer',
@@ -7471,9 +7248,7 @@ Ici, un \`client_id\` est une URL remise par un inconnu puis appelée par notre 
 
 ### Ce que la page d’approbation en dit
 
-Où la description du client est publiée, et qu’elle vient d’être lue. Et un avertissement lorsque toutes les adresses de retour possibles sont des programmes installés sur votre propre machine : le document est publié par le vrai client, mais ouvrir un port suffit à intercepter le code qui revient, et aucune page ne peut distinguer deux programmes de votre ordinateur. Ce jugement-là vous revient.
-
-Autres lectures : [convertir des documents depuis un assistant](/blog/converting-documents-from-an-assistant) et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+Où la description du client est publiée, et qu’elle vient d’être lue. Et un avertissement lorsque toutes les adresses de retour possibles sont des programmes installés sur votre propre machine : le document est publié par le vrai client, mais ouvrir un port suffit à intercepter le code qui revient, et aucune page ne peut distinguer deux programmes de votre ordinateur. Ce jugement-là vous revient.`,
       },
       es: {
         title: 'Un asistente puede decir quién es sin registrarse',
@@ -7500,9 +7275,7 @@ Aquí un \`client_id\` es una URL que entrega un desconocido y que después pide
 
 ### Qué dice de ello la página de aprobación
 
-Dónde está publicada la descripción del cliente, y que acaba de leerse. Y un aviso cuando todas las direcciones a las que puede devolverte son programas de tu propia máquina: el documento lo publica el cliente auténtico, pero basta con ocupar un puerto para atrapar el código que vuelve, y ninguna página puede distinguir dos programas de tu ordenador. Ese juicio queda de tu parte.
-
-Relacionado: [convertir documentos desde un asistente](/blog/converting-documents-from-an-assistant) y [convertir documentos con una API](/blog/converting-documents-with-an-api).`,
+Dónde está publicada la descripción del cliente, y que acaba de leerse. Y un aviso cuando todas las direcciones a las que puede devolverte son programas de tu propia máquina: el documento lo publica el cliente auténtico, pero basta con ocupar un puerto para atrapar el código que vuelve, y ninguna página puede distinguir dos programas de tu ordenador. Ese juicio queda de tu parte.`,
       },
       it: {
         title: 'Un assistente può dire chi è senza registrarsi',
@@ -7529,9 +7302,7 @@ Qui un \`client_id\` è una URL consegnata da un estraneo e poi richiesta dal no
 
 ### Che cosa ne dice la pagina di approvazione
 
-Dove è pubblicata la descrizione del client, e che è stata letta poco fa. E un avviso quando l’unico indirizzo a cui il client può rimandarti è un programma sul tuo computer: il documento lo pubblica il client vero, ma per intercettare il codice che torna basta occupare una porta, e nessuna pagina sa distinguere due programmi sul tuo computer. Quel giudizio resta a te.
-
-Da leggere: [convertire documenti da un assistente](/blog/converting-documents-from-an-assistant) e [convertire documenti con un’API](/blog/converting-documents-with-an-api).`,
+Dove è pubblicata la descrizione del client, e che è stata letta poco fa. E un avviso quando l’unico indirizzo a cui il client può rimandarti è un programma sul tuo computer: il documento lo pubblica il client vero, ma per intercettare il codice che torna basta occupare una porta, e nessuna pagina sa distinguere due programmi sul tuo computer. Quel giudizio resta a te.`,
       },
     },
     body:
@@ -7569,9 +7340,7 @@ Every entry comes off a single typed list in the repository. The page, the five 
 
 ### English, deliberately
 
-The chrome is translated — the heading, the lede, the panel, and the dates and month names, which \`Intl\` renders in your language. The entries themselves are not. Five translations per entry, per release, forever is a cost that gets skipped after the second release, and a changelog with three languages missing is worse than one that is honestly English. Where an entry has earned a page of its own, that page can be translated, because there are a handful of those rather than one per release.
-
-Related: [release notes from Markdown](/blog/release-notes-from-markdown), and [documentation that lives in the repo](/blog/documentation-that-lives-in-the-repo).`,
+The chrome is translated — the heading, the lede, the panel, and the dates and month names, which \`Intl\` renders in your language. The entries themselves are not. Five translations per entry, per release, forever is a cost that gets skipped after the second release, and a changelog with three languages missing is worse than one that is honestly English. Where an entry has earned a page of its own, that page can be translated, because there are a handful of those rather than one per release.`,
       },
       de: {
         title: 'Diese Seite',
@@ -7596,9 +7365,7 @@ Jeder Eintrag kommt aus einer einzigen typisierten Liste im Repository. Die Seit
 
 ### Englisch, mit Absicht
 
-Der Rahmen ist übersetzt — Überschrift, Vorspann, die Jahresleiste und die Daten und Monatsnamen, die \`Intl\` in Ihrer Sprache setzt. Die Einträge selbst nicht. Fünf Übersetzungen pro Eintrag, pro Release, auf Dauer sind ein Aufwand, den man nach dem zweiten Release sein lässt, und ein Changelog, in dem drei Sprachen fehlen, ist schlechter als eines, das ehrlich englisch ist. Wo ein Eintrag sich eine eigene Seite verdient hat, kann diese Seite übersetzt werden — davon gibt es eine Handvoll und nicht eine pro Release.
-
-Weiter: [Release Notes aus Markdown](/blog/release-notes-from-markdown) und [Dokumentation, die im Repository lebt](/blog/documentation-that-lives-in-the-repo).`,
+Der Rahmen ist übersetzt — Überschrift, Vorspann, die Jahresleiste und die Daten und Monatsnamen, die \`Intl\` in Ihrer Sprache setzt. Die Einträge selbst nicht. Fünf Übersetzungen pro Eintrag, pro Release, auf Dauer sind ein Aufwand, den man nach dem zweiten Release sein lässt, und ein Changelog, in dem drei Sprachen fehlen, ist schlechter als eines, das ehrlich englisch ist. Wo ein Eintrag sich eine eigene Seite verdient hat, kann diese Seite übersetzt werden — davon gibt es eine Handvoll und nicht eine pro Release.`,
       },
       fr: {
         title: 'Cette page',
@@ -7623,9 +7390,7 @@ Chaque entrée provient d’une unique liste typée dans le dépôt. La page, le
 
 ### L’anglais, délibérément
 
-L’habillage est traduit — le titre, le chapeau, le panneau des années, ainsi que les dates et les noms de mois, que \`Intl\` compose dans votre langue. Les entrées elles-mêmes, non. Cinq traductions par entrée, par version, indéfiniment, est un coût que l’on cesse d’assumer après la deuxième version, et un journal auquel manquent trois langues vaut moins qu’un journal honnêtement anglais. Là où une entrée a mérité sa propre page, cette page peut être traduite : il y en a une poignée, et non une par version.
-
-Autres lectures : [des notes de version écrites en Markdown](/blog/release-notes-from-markdown) et [de la documentation qui vit dans le dépôt](/blog/documentation-that-lives-in-the-repo).`,
+L’habillage est traduit — le titre, le chapeau, le panneau des années, ainsi que les dates et les noms de mois, que \`Intl\` compose dans votre langue. Les entrées elles-mêmes, non. Cinq traductions par entrée, par version, indéfiniment, est un coût que l’on cesse d’assumer après la deuxième version, et un journal auquel manquent trois langues vaut moins qu’un journal honnêtement anglais. Là où une entrée a mérité sa propre page, cette page peut être traduite : il y en a une poignée, et non une par version.`,
       },
       es: {
         title: 'Esta página',
@@ -7650,9 +7415,7 @@ Cada entrada sale de una única lista tipada del repositorio. La página, los ci
 
 ### En inglés, a propósito
 
-El marco está traducido: el encabezado, la entradilla, el panel de los años y las fechas y los nombres de los meses, que \`Intl\` compone en tu idioma. Las entradas mismas no. Cinco traducciones por entrada, por versión, para siempre, es un coste que se abandona después de la segunda versión, y un registro al que le faltan tres idiomas es peor que uno honestamente inglés. Cuando una entrada se ha ganado su propia página, esa página sí puede traducirse: hay un puñado de ellas, no una por versión.
-
-Relacionado: [notas de versión escritas en Markdown](/blog/release-notes-from-markdown) y [documentación que vive en el repositorio](/blog/documentation-that-lives-in-the-repo).`,
+El marco está traducido: el encabezado, la entradilla, el panel de los años y las fechas y los nombres de los meses, que \`Intl\` compone en tu idioma. Las entradas mismas no. Cinco traducciones por entrada, por versión, para siempre, es un coste que se abandona después de la segunda versión, y un registro al que le faltan tres idiomas es peor que uno honestamente inglés. Cuando una entrada se ha ganado su propia página, esa página sí puede traducirse: hay un puñado de ellas, no una por versión.`,
       },
       it: {
         title: 'Questa pagina',
@@ -7677,9 +7440,7 @@ Ogni voce viene da un unico elenco tipizzato nel repository. La pagina, le cinqu
 
 ### In inglese, di proposito
 
-La cornice è tradotta: il titolo, l’occhiello, il pannello degli anni, e le date e i nomi dei mesi, che \`Intl\` compone nella tua lingua. Le voci no. Cinque traduzioni per voce, per versione, per sempre, sono un costo che si abbandona dopo la seconda versione, e un registro a cui mancano tre lingue è peggio di uno onestamente inglese. Dove una voce si è meritata una pagina propria, quella pagina si può tradurre: ce n’è una manciata, non una per versione.
-
-Da leggere: [note di rilascio scritte in Markdown](/blog/release-notes-from-markdown) e [documentazione che vive nel repository](/blog/documentation-that-lives-in-the-repo).`,
+La cornice è tradotta: il titolo, l’occhiello, il pannello degli anni, e le date e i nomi dei mesi, che \`Intl\` compone nella tua lingua. Le voci no. Cinque traduzioni per voce, per versione, per sempre, sono un costo che si abbandona dopo la seconda versione, e un registro a cui mancano tre lingue è peggio di uno onestamente inglese. Dove una voce si è meritata una pagina propria, quella pagina si può tradurre: ce n’è una manciata, non una per versione.`,
       },
     },
     body:
@@ -7717,9 +7478,7 @@ A link to an article that does not exist used to answer 200, which a crawler fil
 
 ### What it does not do
 
-Guess what you meant, or redirect. A 404 that quietly sends you somewhere else is how a broken link stays broken: nobody finds out it is wrong, including whoever wrote it.
-
-Related: [how to open an .md file](/blog/how-to-open-md-file), and [what a Markdown to HTML converter is for](/blog/markdown-to-html-converter).`,
+Guess what you meant, or redirect. A 404 that quietly sends you somewhere else is how a broken link stays broken: nobody finds out it is wrong, including whoever wrote it.`,
       },
       de: {
         title: 'Eine Seite für eine Adresse, die keine Seite ist',
@@ -7748,9 +7507,7 @@ Ein Link auf einen Artikel, den es nicht gibt, antwortete mit 200, was ein Crawl
 
 ### Was sie nicht tut
 
-Raten, was Sie gemeint haben, oder weiterleiten. Eine 404, die Sie still woanders hinschickt, ist der Grund, warum ein kaputter Link kaputt bleibt: niemand erfährt davon, auch nicht, wer ihn geschrieben hat.
-
-Weiter: [wie man eine .md-Datei öffnet](/blog/how-to-open-md-file) und [wozu ein Markdown-nach-HTML-Konverter da ist](/blog/markdown-to-html-converter).`,
+Raten, was Sie gemeint haben, oder weiterleiten. Eine 404, die Sie still woanders hinschickt, ist der Grund, warum ein kaputter Link kaputt bleibt: niemand erfährt davon, auch nicht, wer ihn geschrieben hat.`,
       },
       fr: {
         title: 'Une page pour une adresse qui n’est pas une page',
@@ -7781,9 +7538,7 @@ Un lien vers un article qui n’existe pas répondait 200, ce qu’un robot d’
 
 ### Ce qu’elle ne fait pas
 
-Deviner ce que vous vouliez, ni rediriger. Une 404 qui vous envoie discrètement ailleurs est la raison pour laquelle un lien cassé le reste : personne n’apprend qu’il est faux, à commencer par celui qui l’a écrit.
-
-Autres lectures : [comment ouvrir un fichier .md](/blog/how-to-open-md-file) et [à quoi sert un convertisseur Markdown vers HTML](/blog/markdown-to-html-converter).`,
+Deviner ce que vous vouliez, ni rediriger. Une 404 qui vous envoie discrètement ailleurs est la raison pour laquelle un lien cassé le reste : personne n’apprend qu’il est faux, à commencer par celui qui l’a écrit.`,
       },
       es: {
         title: 'Una página para una dirección que no es una página',
@@ -7814,9 +7569,7 @@ Un enlace a un artículo que no existe respondía 200, que un rastreador archiva
 
 ### Qué no hace
 
-Adivinar qué querías, ni redirigir. Una 404 que te manda a otro sitio en silencio es la razón de que un enlace roto siga roto: nadie se entera de que está mal, empezando por quien lo escribió.
-
-Relacionado: [cómo abrir un archivo .md](/blog/how-to-open-md-file) y [para qué sirve un conversor de Markdown a HTML](/blog/markdown-to-html-converter).`,
+Adivinar qué querías, ni redirigir. Una 404 que te manda a otro sitio en silencio es la razón de que un enlace roto siga roto: nadie se entera de que está mal, empezando por quien lo escribió.`,
       },
       it: {
         title: 'Una pagina per un indirizzo che non è una pagina',
@@ -7847,9 +7600,7 @@ Un link a un articolo che non esiste rispondeva 200, che un crawler archivia com
 
 ### Che cosa non fa
 
-Indovinare che cosa intendevi, o reindirizzare. Una 404 che ti manda altrove in silenzio è il motivo per cui un link rotto resta rotto: nessuno scopre che è sbagliato, a cominciare da chi l’ha scritto.
-
-Da leggere: [come aprire un file .md](/blog/how-to-open-md-file) e [a che cosa serve un convertitore da Markdown a HTML](/blog/markdown-to-html-converter).`,
+Indovinare che cosa intendevi, o reindirizzare. Una 404 che ti manda altrove in silenzio è il motivo per cui un link rotto resta rotto: nessuno scopre che è sbagliato, a cominciare da chi l’ha scritto.`,
       },
     },
     body:
@@ -7888,7 +7639,7 @@ The language switcher follows the same rule: on an article your language has, it
 
 An article written from the middle of September 2026 onwards ships in all five languages in the same commit, or it is not finished. The backlog is the argument for that rule: fifty-six articles went out in English, German followed one at a time, and the other three never started, because "translate it later" is a decision nobody makes on purpose. What is left of the backlog gets translated when somebody chooses to; the rule is about not growing it.
 
-Related: [escaping in Markdown](/blog/markdown-escaping), and [CommonMark, GFM and the flavours](/blog/commonmark-gfm-and-the-flavours).`,
+Related: [CommonMark, GFM and the flavours](/blog/commonmark-gfm-and-the-flavours).`,
       },
       de: {
         title: 'Der Blog auf Deutsch',
@@ -7915,7 +7666,7 @@ Die Sprachumschaltung folgt derselben Regel: bei einem Artikel, den Ihre Sprache
 
 Ein Artikel, der ab Mitte September 2026 geschrieben wird, erscheint in allen fünf Sprachen im selben Commit, oder er ist nicht fertig. Der Rückstand ist das Argument für diese Regel: sechsundfünfzig Artikel gingen auf Englisch hinaus, Deutsch folgte einer nach dem anderen, und die drei übrigen Sprachen begannen nie, denn „später übersetzen" ist eine Entscheidung, die niemand absichtlich trifft. Was vom Rückstand bleibt, wird übersetzt, wenn jemand sich dafür entscheidet; die Regel soll ihn nur nicht größer werden lassen.
 
-Weiter: [Escaping in Markdown](/blog/markdown-escaping) und [CommonMark, GFM und die Varianten](/blog/commonmark-gfm-and-the-flavours).`,
+Weiter: [CommonMark, GFM und die Varianten](/blog/commonmark-gfm-and-the-flavours).`,
       },
       fr: {
         title: 'Le blog en allemand',
@@ -7944,7 +7695,7 @@ Le sélecteur de langue suit la même règle : sur un article que votre langue p
 
 Un article écrit à partir de la mi-septembre 2026 paraît dans les cinq langues au même commit, sans quoi il n’est pas fini. L’arriéré est l’argument de cette règle : cinquante-six articles sont sortis en anglais, l’allemand a suivi un par un, et les trois autres langues n’ont jamais commencé, car « traduire plus tard » est une décision que personne ne prend exprès. Ce qui reste de l’arriéré sera traduit quand quelqu’un le décidera ; la règle sert seulement à ne pas le faire grossir.
 
-Autres lectures : [l’échappement en Markdown](/blog/markdown-escaping) et [CommonMark, GFM et les variantes](/blog/commonmark-gfm-and-the-flavours).`,
+Autres lectures : [CommonMark, GFM et les variantes](/blog/commonmark-gfm-and-the-flavours).`,
       },
       es: {
         title: 'El blog en alemán',
@@ -7973,7 +7724,7 @@ El selector de idioma sigue la misma regla: en un artículo que tu idioma tiene,
 
 Un artículo escrito desde mediados de septiembre de 2026 sale en los cinco idiomas en el mismo commit, o no está terminado. El atraso es el argumento de esa regla: cincuenta y seis artículos salieron en inglés, el alemán fue siguiendo de uno en uno, y los otros tres idiomas no empezaron nunca, porque «ya lo traduciremos» es una decisión que nadie toma a propósito. Lo que queda del atraso se traducirá cuando alguien lo decida; la regla solo sirve para no agrandarlo.
 
-Relacionado: [el escapado en Markdown](/blog/markdown-escaping) y [CommonMark, GFM y las variantes](/blog/commonmark-gfm-and-the-flavours).`,
+Relacionado: [CommonMark, GFM y las variantes](/blog/commonmark-gfm-and-the-flavours).`,
       },
       it: {
         title: 'Il blog in tedesco',
@@ -8002,7 +7753,7 @@ Il selettore di lingua segue la stessa regola: su un articolo che la tua lingua 
 
 Un articolo scritto da metà settembre 2026 in poi esce in tutte e cinque le lingue nello stesso commit, oppure non è finito. L’arretrato è l’argomento a favore di questa regola: cinquantasei articoli sono usciti in inglese, il tedesco è seguito uno alla volta, e le altre tre lingue non sono mai partite, perché «lo traduciamo poi» è una decisione che nessuno prende apposta. Quello che resta dell’arretrato verrà tradotto quando qualcuno lo deciderà; la regola serve solo a non farlo crescere.
 
-Da leggere: [l’escaping in Markdown](/blog/markdown-escaping) e [CommonMark, GFM e le varianti](/blog/commonmark-gfm-and-the-flavours).`,
+Da leggere: [CommonMark, GFM e le varianti](/blog/commonmark-gfm-and-the-flavours).`,
       },
     },
     body:
@@ -8039,9 +7790,7 @@ What the code can do is not make it worse. Both MIME parts rather than text alon
 
 ### What these messages are not
 
-No images and no tracking pixel; the HTML part is the same words as the plain part, rendered by the product's own converter. A document's name is printed inside a code span, so a file called \`[Confirm your account](https://elsewhere.example)\` arrives as text rather than as a live link in a message carrying our signature. A deployment with no key configured sends nothing and says nothing, and a share that worked is never reported as failed because the mail was not. All of it is in English whatever your language: it goes to an address we know nothing else about.
-
-Related: [sharing a document as a link](/blog/share-a-markdown-document-as-a-link), and [whether an online converter is safe](/blog/is-an-online-converter-safe).`,
+No images and no tracking pixel; the HTML part is the same words as the plain part, rendered by the product's own converter. A document's name is printed inside a code span, so a file called \`[Confirm your account](https://elsewhere.example)\` arrives as text rather than as a live link in a message carrying our signature. A deployment with no key configured sends nothing and says nothing, and a share that worked is never reported as failed because the mail was not. All of it is in English whatever your language: it goes to an address we know nothing else about.`,
       },
       de: {
         title: 'E-Mail, die ankommt',
@@ -8066,9 +7815,7 @@ Was der Code tun kann, ist, es nicht schlimmer zu machen: beide MIME-Teile statt
 
 ### Was diese Nachrichten nicht sind
 
-Keine Bilder und kein Zählpixel; der HTML-Teil sind dieselben Worte wie der Textteil, gesetzt vom Konverter des Produkts selbst. Der Name eines Dokuments steht in einer Code-Spanne, damit eine Datei namens \`[Confirm your account](https://elsewhere.example)\` als Text ankommt und nicht als klickbarer Link in einer Nachricht, die unsere Signatur trägt. Eine Bereitstellung ohne Schlüssel verschickt nichts und sagt nichts, und ein Teilen, das geklappt hat, wird nie als gescheitert gemeldet, weil die Post es nicht tat. Alles davon ist englisch: Es geht an eine Adresse, über die wir sonst nichts wissen.
-
-Weiter: [ein Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe).`,
+Keine Bilder und kein Zählpixel; der HTML-Teil sind dieselben Worte wie der Textteil, gesetzt vom Konverter des Produkts selbst. Der Name eines Dokuments steht in einer Code-Spanne, damit eine Datei namens \`[Confirm your account](https://elsewhere.example)\` als Text ankommt und nicht als klickbarer Link in einer Nachricht, die unsere Signatur trägt. Eine Bereitstellung ohne Schlüssel verschickt nichts und sagt nichts, und ein Teilen, das geklappt hat, wird nie als gescheitert gemeldet, weil die Post es nicht tat. Alles davon ist englisch: Es geht an eine Adresse, über die wir sonst nichts wissen.`,
       },
       fr: {
         title: 'Des messages qui arrivent',
@@ -8095,9 +7842,7 @@ Ce que le code peut faire, c’est ne rien aggraver. Les deux parties MIME plut�
 
 ### Ce que ces messages ne sont pas
 
-Ni images ni pixel de suivi ; la partie HTML reprend les mots de la partie texte, mise en forme par le convertisseur du produit lui-même. Le nom d’un document est imprimé dans une portion de code, si bien qu’un fichier nommé \`[Confirm your account](https://elsewhere.example)\` arrive comme du texte et non comme un lien vivant dans un message portant notre signature. Un déploiement sans clé n’envoie rien et ne dit rien, et un partage réussi n’est jamais annoncé comme échoué parce que le courrier l’a été. Tout cela est en anglais quelle que soit votre langue : cela part vers une adresse dont nous ne savons rien d’autre.
-
-Autres lectures : [partager un document sous forme de lien](/blog/share-a-markdown-document-as-a-link) et [si un convertisseur en ligne est sûr](/blog/is-an-online-converter-safe).`,
+Ni images ni pixel de suivi ; la partie HTML reprend les mots de la partie texte, mise en forme par le convertisseur du produit lui-même. Le nom d’un document est imprimé dans une portion de code, si bien qu’un fichier nommé \`[Confirm your account](https://elsewhere.example)\` arrive comme du texte et non comme un lien vivant dans un message portant notre signature. Un déploiement sans clé n’envoie rien et ne dit rien, et un partage réussi n’est jamais annoncé comme échoué parce que le courrier l’a été. Tout cela est en anglais quelle que soit votre langue : cela part vers une adresse dont nous ne savons rien d’autre.`,
       },
       es: {
         title: 'Correo que llega',
@@ -8124,9 +7869,7 @@ Lo que el código sí puede hacer es no empeorarlo. Las dos partes MIME en lugar
 
 ### Lo que estos mensajes no son
 
-Sin imágenes y sin píxel de seguimiento; la parte HTML son las mismas palabras que la parte de texto, compuestas por el conversor del propio producto. El nombre de un documento se imprime dentro de un fragmento de código, de modo que un archivo llamado \`[Confirm your account](https://elsewhere.example)\` llega como texto y no como enlace vivo en un mensaje que lleva nuestra firma. Un despliegue sin clave configurada no envía nada y no dice nada, y un compartir que funcionó nunca se comunica como fallido porque fallara el correo. Todo ello va en inglés sea cual sea tu idioma: se dirige a una dirección de la que no sabemos nada más.
-
-Relacionado: [compartir un documento como enlace](/blog/share-a-markdown-document-as-a-link) y [si un conversor en línea es seguro](/blog/is-an-online-converter-safe).`,
+Sin imágenes y sin píxel de seguimiento; la parte HTML son las mismas palabras que la parte de texto, compuestas por el conversor del propio producto. El nombre de un documento se imprime dentro de un fragmento de código, de modo que un archivo llamado \`[Confirm your account](https://elsewhere.example)\` llega como texto y no como enlace vivo en un mensaje que lleva nuestra firma. Un despliegue sin clave configurada no envía nada y no dice nada, y un compartir que funcionó nunca se comunica como fallido porque fallara el correo. Todo ello va en inglés sea cual sea tu idioma: se dirige a una dirección de la que no sabemos nada más.`,
       },
       it: {
         title: 'Email che arrivano',
@@ -8153,9 +7896,7 @@ Quello che il codice può fare è non peggiorare le cose. Entrambe le parti MIME
 
 ### Che cosa non sono questi messaggi
 
-Nessuna immagine e nessun pixel di tracciamento; la parte HTML sono le stesse parole della parte testuale, composte dal convertitore del prodotto stesso. Il nome di un documento è stampato dentro un frammento di codice, così un file chiamato \`[Confirm your account](https://elsewhere.example)\` arriva come testo e non come link vivo in un messaggio che porta la nostra firma. Un deploy senza chiave configurata non manda nulla e non dice nulla, e una condivisione riuscita non viene mai segnalata come fallita solo perché la posta non è partita. Tutto è in inglese qualunque sia la tua lingua: va a un indirizzo di cui non sappiamo altro.
-
-Da leggere: [condividere un documento con un link](/blog/share-a-markdown-document-as-a-link) e [se un convertitore online è sicuro](/blog/is-an-online-converter-safe).`,
+Nessuna immagine e nessun pixel di tracciamento; la parte HTML sono le stesse parole della parte testuale, composte dal convertitore del prodotto stesso. Il nome di un documento è stampato dentro un frammento di codice, così un file chiamato \`[Confirm your account](https://elsewhere.example)\` arriva come testo e non come link vivo in un messaggio che porta la nostra firma. Un deploy senza chiave configurata non manda nulla e non dice nulla, e una condivisione riuscita non viene mai segnalata come fallita solo perché la posta non è partita. Tutto è in inglese qualunque sia la tua lingua: va a un indirizzo di cui non sappiamo altro.`,
       },
     },
     body:
@@ -8192,9 +7933,7 @@ Identity is Neon Auth's rather than ours, Google included — that is its provid
 
 An unconfirmed account keeps ten documents rather than five hundred, and cannot publish a document to a link anybody can open. Sharing with named addresses works either way, because that names people and asks each of them to sign in — it puts no page on the open web.
 
-Neither limit is a trial or a paywall. An address nobody has proved cannot be recovered, cannot be told anything, and costs nothing to make a hundred of, so the two things held back are the two that matter: accumulating storage, and putting a page on the public internet under our domain. Entering the code lifts both on your very next request rather than your next sign-in. An account that arrived through Google is confirmed already — the provider asserts the address, so there was never anything here to confirm.
-
-Related: [sharing a document as a link](/blog/share-a-markdown-document-as-a-link), and [turning an assistant's output into a page](/blog/ai-output-to-a-shareable-page).`,
+Neither limit is a trial or a paywall. An address nobody has proved cannot be recovered, cannot be told anything, and costs nothing to make a hundred of, so the two things held back are the two that matter: accumulating storage, and putting a page on the public internet under our domain. Entering the code lifts both on your very next request rather than your next sign-in. An account that arrived through Google is confirmed already — the provider asserts the address, so there was never anything here to confirm.`,
       },
       de: {
         title: 'Anmelden mit einer E-Mail-Adresse',
@@ -8219,9 +7958,7 @@ Die Identität gehört Neon Auth und nicht uns, Google eingeschlossen — das is
 
 Ein unbestätigtes Konto behält zehn Dokumente statt fünfhundert und kann kein Dokument unter einem Link veröffentlichen, den jede Person öffnen kann. Das Teilen mit benannten Adressen geht in beiden Fällen, denn es benennt Menschen und verlangt von jedem eine Anmeldung — es stellt keine Seite ins offene Netz.
 
-Keine der beiden Grenzen ist eine Testphase oder eine Bezahlschranke. Eine Adresse, die niemand nachgewiesen hat, lässt sich nicht wiederherstellen, ihr lässt sich nichts mitteilen, und hundert davon kosten nichts. Zurückgehalten werden deshalb genau die zwei Dinge, auf die es ankommt: Speicher anzusammeln und eine Seite unter unserer Domain ins öffentliche Netz zu stellen. Den Code einzugeben hebt beides bei der nächsten Anfrage auf, nicht erst bei der nächsten Anmeldung. Ein Konto, das über Google kam, ist ohnehin bestätigt — der Anbieter versichert die Adresse, es gab hier also nie etwas zu bestätigen.
-
-Weiter: [ein Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [aus der Ausgabe eines Assistenten eine Seite machen](/blog/ai-output-to-a-shareable-page).`,
+Keine der beiden Grenzen ist eine Testphase oder eine Bezahlschranke. Eine Adresse, die niemand nachgewiesen hat, lässt sich nicht wiederherstellen, ihr lässt sich nichts mitteilen, und hundert davon kosten nichts. Zurückgehalten werden deshalb genau die zwei Dinge, auf die es ankommt: Speicher anzusammeln und eine Seite unter unserer Domain ins öffentliche Netz zu stellen. Den Code einzugeben hebt beides bei der nächsten Anfrage auf, nicht erst bei der nächsten Anmeldung. Ein Konto, das über Google kam, ist ohnehin bestätigt — der Anbieter versichert die Adresse, es gab hier also nie etwas zu bestätigen.`,
       },
       fr: {
         title: 'Se connecter avec une adresse e-mail',
@@ -8246,9 +7983,7 @@ L’identité appartient à Neon Auth et non à nous, Google compris — c’est
 
 Un compte non confirmé garde dix documents plutôt que cinq cents, et ne peut pas publier un document sous un lien ouvert à tous. Le partage vers des adresses nommées fonctionne dans les deux cas, car il nomme des personnes et demande à chacune de se connecter — il ne met aucune page sur le web ouvert.
 
-Aucune de ces deux limites n’est un essai ni un péage. Une adresse que personne n’a prouvée ne peut être récupérée, ne peut rien apprendre, et n’en coûte rien pour en fabriquer cent ; les deux choses retenues sont donc les deux qui comptent : accumuler du stockage, et poser une page sur l’internet public sous notre domaine. Saisir le code lève les deux dès votre requête suivante, et non à la prochaine connexion. Un compte arrivé par Google est déjà confirmé — le fournisseur atteste l’adresse, il n’y a donc jamais rien eu à confirmer ici.
-
-Autres lectures : [partager un document sous forme de lien](/blog/share-a-markdown-document-as-a-link) et [faire une page de la sortie d’un assistant](/blog/ai-output-to-a-shareable-page).`,
+Aucune de ces deux limites n’est un essai ni un péage. Une adresse que personne n’a prouvée ne peut être récupérée, ne peut rien apprendre, et n’en coûte rien pour en fabriquer cent ; les deux choses retenues sont donc les deux qui comptent : accumuler du stockage, et poser une page sur l’internet public sous notre domaine. Saisir le code lève les deux dès votre requête suivante, et non à la prochaine connexion. Un compte arrivé par Google est déjà confirmé — le fournisseur atteste l’adresse, il n’y a donc jamais rien eu à confirmer ici.`,
       },
       es: {
         title: 'Iniciar sesión con una dirección de correo',
@@ -8273,9 +8008,7 @@ La identidad es de Neon Auth y no nuestra, Google incluido: ese es su proveedor,
 
 Una cuenta sin confirmar guarda diez documentos en vez de quinientos y no puede publicar un documento en un enlace que abra cualquiera. Compartir con direcciones concretas funciona en ambos casos, porque nombra personas y le pide a cada una que inicie sesión: no pone ninguna página en la web abierta.
 
-Ninguno de los dos límites es una prueba ni un muro de pago. Una dirección que nadie ha demostrado no se puede recuperar, no se le puede comunicar nada y cuesta cero hacer cien, de modo que lo que se retiene son las dos cosas que importan: acumular almacenamiento y poner una página en la internet pública bajo nuestro dominio. Escribir el código levanta ambas en su siguiente petición, no en su siguiente inicio de sesión. Una cuenta llegada por Google ya está confirmada: el proveedor da fe de la dirección, así que aquí nunca hubo nada que confirmar.
-
-Relacionado: [compartir un documento como enlace](/blog/share-a-markdown-document-as-a-link) y [convertir la salida de un asistente en una página](/blog/ai-output-to-a-shareable-page).`,
+Ninguno de los dos límites es una prueba ni un muro de pago. Una dirección que nadie ha demostrado no se puede recuperar, no se le puede comunicar nada y cuesta cero hacer cien, de modo que lo que se retiene son las dos cosas que importan: acumular almacenamiento y poner una página en la internet pública bajo nuestro dominio. Escribir el código levanta ambas en su siguiente petición, no en su siguiente inicio de sesión. Una cuenta llegada por Google ya está confirmada: el proveedor da fe de la dirección, así que aquí nunca hubo nada que confirmar.`,
       },
       it: {
         title: 'Accedere con un indirizzo email',
@@ -8300,9 +8033,7 @@ L’identità è di Neon Auth e non nostra, Google compreso: quello è il suo fo
 
 Un account non confermato tiene dieci documenti invece di cinquecento e non può pubblicare un documento su un link che chiunque possa aprire. La condivisione con indirizzi indicati funziona in entrambi i casi, perché nomina delle persone e chiede a ciascuna di accedere: non mette nessuna pagina sul web aperto.
 
-Nessuno dei due limiti è una prova o un muro a pagamento. Un indirizzo che nessuno ha dimostrato non si può recuperare, non si può avvisare di nulla e non costa niente farne cento, quindi le due cose trattenute sono le due che contano: accumulare spazio e mettere una pagina sull’internet pubblico sotto il nostro dominio. Inserire il codice le toglie entrambe già alla richiesta successiva, non al prossimo accesso. Un account arrivato tramite Google è già confermato: il fornitore attesta l’indirizzo, quindi qui non c’è mai stato nulla da confermare.
-
-Da leggere: [condividere un documento con un link](/blog/share-a-markdown-document-as-a-link) e [trasformare l’output di un assistente in una pagina](/blog/ai-output-to-a-shareable-page).`,
+Nessuno dei due limiti è una prova o un muro a pagamento. Un indirizzo che nessuno ha dimostrato non si può recuperare, non si può avvisare di nulla e non costa niente farne cento, quindi le due cose trattenute sono le due che contano: accumulare spazio e mettere una pagina sull’internet pubblico sotto il nostro dominio. Inserire il codice le toglie entrambe già alla richiesta successiva, non al prossimo accesso. Un account arrivato tramite Google è già confermato: il fornitore attesta l’indirizzo, quindi qui non c’è mai stato nulla da confermare.`,
       },
     },
     body:
@@ -8340,9 +8071,7 @@ An article is a file rather than a string, and a translation of one is another f
 
 ### What stays in English
 
-The API's messages and the connector's, because an API answers in one language. The consent page an assistant sends you to, and the server's own copy of a shared document: both are rendered for a reader we know nothing about, at an address with no language in it, and guessing wrong on a consent screen is worse than English. The entries in this changelog are English too — a page like this one is written in another language when it is worth having in it.
-
-Related: [what a Markdown to HTML converter is for](/blog/markdown-to-html-converter), and [choosing among online document converters](/blog/best-online-document-converters).`,
+The API's messages and the connector's, because an API answers in one language. The consent page an assistant sends you to, and the server's own copy of a shared document: both are rendered for a reader we know nothing about, at an address with no language in it, and guessing wrong on a consent screen is worse than English. The entries in this changelog are English too — a page like this one is written in another language when it is worth having in it.`,
       },
       de: {
         title: 'Fünf Sprachen',
@@ -8371,9 +8100,7 @@ Ein Artikel ist eine Datei und keine Zeichenkette, seine Übersetzung eine weite
 
 ### Was englisch bleibt
 
-Die Meldungen der API und des Connectors, denn eine API antwortet in einer Sprache. Die Zustimmungsseite, auf die ein Assistent Sie schickt, und die serverseitige Fassung eines geteilten Dokuments: Beide werden für Leser gesetzt, über die wir nichts wissen, an einer Adresse ohne Sprache — und auf einer Zustimmungsseite falsch zu raten ist schlechter als Englisch. Die Einträge dieses Änderungsprotokolls sind ebenfalls englisch; eine Seite wie diese wird übersetzt, wenn sie es wert ist.
-
-Weiter: [wozu ein Markdown-nach-HTML-Konverter da ist](/blog/markdown-to-html-converter) und [wie man unter Online-Dokumentenkonvertern wählt](/blog/best-online-document-converters).`,
+Die Meldungen der API und des Connectors, denn eine API antwortet in einer Sprache. Die Zustimmungsseite, auf die ein Assistent Sie schickt, und die serverseitige Fassung eines geteilten Dokuments: Beide werden für Leser gesetzt, über die wir nichts wissen, an einer Adresse ohne Sprache — und auf einer Zustimmungsseite falsch zu raten ist schlechter als Englisch. Die Einträge dieses Änderungsprotokolls sind ebenfalls englisch; eine Seite wie diese wird übersetzt, wenn sie es wert ist.`,
       },
       fr: {
         title: 'Cinq langues',
@@ -8404,9 +8131,7 @@ Un article est un fichier et non une chaîne, et sa traduction est un autre fich
 
 ### Ce qui reste en anglais
 
-Les messages de l’API et ceux du connecteur, car une API répond dans une seule langue. La page de consentement vers laquelle un assistant vous envoie, et la version que le serveur rend d’un document partagé : toutes deux sont composées pour un lecteur dont nous ne savons rien, à une adresse sans langue, et se tromper sur un écran de consentement vaut moins que l’anglais. Les entrées de ce journal sont en anglais elles aussi — une page comme celle-ci est écrite dans une autre langue lorsqu’elle mérite d’y être.
-
-Autres lectures : [à quoi sert un convertisseur Markdown vers HTML](/blog/markdown-to-html-converter) et [comment choisir parmi les convertisseurs de documents en ligne](/blog/best-online-document-converters).`,
+Les messages de l’API et ceux du connecteur, car une API répond dans une seule langue. La page de consentement vers laquelle un assistant vous envoie, et la version que le serveur rend d’un document partagé : toutes deux sont composées pour un lecteur dont nous ne savons rien, à une adresse sans langue, et se tromper sur un écran de consentement vaut moins que l’anglais. Les entrées de ce journal sont en anglais elles aussi — une page comme celle-ci est écrite dans une autre langue lorsqu’elle mérite d’y être.`,
       },
       es: {
         title: 'Cinco idiomas',
@@ -8437,9 +8162,7 @@ Un artículo es un archivo y no una cadena, y su traducción es otro archivo al 
 
 ### Qué se queda en inglés
 
-Los mensajes de la API y los del conector, porque una API responde en un idioma. La página de consentimiento a la que te manda un asistente, y la versión que el servidor compone de un documento compartido: ambas se preparan para un lector del que no sabemos nada, en una dirección sin idioma dentro, y equivocarse en una pantalla de consentimiento es peor que el inglés. Las entradas de este registro de cambios también están en inglés; una página como esta se escribe en otro idioma cuando merece la pena tenerla en él.
-
-Relacionado: [para qué sirve un conversor de Markdown a HTML](/blog/markdown-to-html-converter) y [cómo elegir entre los conversores de documentos en línea](/blog/best-online-document-converters).`,
+Los mensajes de la API y los del conector, porque una API responde en un idioma. La página de consentimiento a la que te manda un asistente, y la versión que el servidor compone de un documento compartido: ambas se preparan para un lector del que no sabemos nada, en una dirección sin idioma dentro, y equivocarse en una pantalla de consentimiento es peor que el inglés. Las entradas de este registro de cambios también están en inglés; una página como esta se escribe en otro idioma cuando merece la pena tenerla en él.`,
       },
       it: {
         title: 'Cinque lingue',
@@ -8470,9 +8193,7 @@ Un articolo è un file e non una stringa, e la sua traduzione è un altro file a
 
 ### Che cosa resta in inglese
 
-I messaggi dell’API e quelli del connettore, perché un’API risponde in una lingua sola. La pagina di consenso a cui ti manda un assistente, e la versione che il server compone di un documento condiviso: entrambe sono preparate per un lettore di cui non sappiamo nulla, a un indirizzo senza lingua dentro, e sbagliare su una schermata di consenso è peggio dell’inglese. Anche le voci di questo registro delle modifiche sono in inglese: una pagina come questa viene scritta in un’altra lingua quando vale la pena averla.
-
-Da leggere: [a che cosa serve un convertitore da Markdown a HTML](/blog/markdown-to-html-converter) e [come scegliere fra i convertitori di documenti online](/blog/best-online-document-converters).`,
+I messaggi dell’API e quelli del connettore, perché un’API risponde in una lingua sola. La pagina di consenso a cui ti manda un assistente, e la versione che il server compone di un documento condiviso: entrambe sono preparate per un lettore di cui non sappiamo nulla, a un indirizzo senza lingua dentro, e sbagliare su una schermata di consenso è peggio dell’inglese. Anche le voci di questo registro delle modifiche sono in inglese: una pagina come questa viene scritta in un’altra lingua quando vale la pena averla.`,
       },
     },
     body:
@@ -8511,9 +8232,7 @@ It is also anonymous on purpose. The embed is rendered instead of the applicatio
 
 The embed needed a \`frame-ancestors\` rule, and writing one exposed that no route had ever had one. Every other address now says no — \`frame-ancestors 'none'\` and \`X-Frame-Options: DENY\` — so the converter that has an account behind it cannot be put in a frame at all. \`/embed\` and its translations (\`/de/embed\` and the rest) allow any ancestor and carry \`noindex\`, because a chromeless converter is not a page anybody should arrive at from a search.
 
-Keeping a document, sharing it and the history stay on transformpipe.com. The embed has no session to reach them with, and that is the design rather than a limitation.
-
-Related: [converting Markdown to HTML in JavaScript](/blog/markdown-to-html-in-javascript), and [whether an online converter is safe](/blog/is-an-online-converter-safe).`,
+Keeping a document, sharing it and the history stay on transformpipe.com. The embed has no session to reach them with, and that is the design rather than a limitation.`,
       },
       de: {
         title: 'Ein Embed, und die Frame-Regel, die die App nie hatte',
@@ -8540,9 +8259,7 @@ Es ist außerdem bewusst anonym. Das Embed wird anstelle der Anwendung gezeichne
 
 Das Embed brauchte eine \`frame-ancestors\`-Regel, und sie zu schreiben machte sichtbar, dass keine Route je eine hatte. Jede andere Adresse sagt nun Nein — \`frame-ancestors 'none'\` und \`X-Frame-Options: DENY\` —, der Konverter mit dem Konto dahinter lässt sich also überhaupt nicht in einen Frame stellen. \`/embed\` und seine Sprachfassungen (\`/de/embed\` und die übrigen) erlauben jeden Vorfahren und tragen \`noindex\`, denn ein Konverter ohne Beiwerk ist keine Seite, auf der jemand aus einer Suche landen sollte.
 
-Ein Dokument zu behalten, es zu teilen und der Verlauf bleiben auf transformpipe.com. Das Embed hat keine Sitzung, mit der es dorthin käme, und das ist so gebaut und keine Einschränkung.
-
-Weiter: [Markdown mit JavaScript in HTML umwandeln](/blog/markdown-to-html-in-javascript) und [ob ein Online-Konverter sicher ist](/blog/is-an-online-converter-safe).`,
+Ein Dokument zu behalten, es zu teilen und der Verlauf bleiben auf transformpipe.com. Das Embed hat keine Sitzung, mit der es dorthin käme, und das ist so gebaut und keine Einschränkung.`,
       },
       fr: {
         title: 'Un embed, et la règle de frame que l’application n’avait jamais eue',
@@ -8569,9 +8286,7 @@ Il est aussi anonyme, délibérément. L’embed est dessiné à la place de l�
 
 L’embed avait besoin d’une règle \`frame-ancestors\`, et l’écrire a révélé qu’aucune route n’en avait jamais eu. Toute autre adresse dit désormais non — \`frame-ancestors 'none'\` et \`X-Frame-Options: DENY\` —, si bien que le convertisseur qui a un compte derrière lui ne peut plus du tout être placé dans un cadre. \`/embed\` et ses traductions (\`/de/embed\` et les autres) autorisent n’importe quel ancêtre et portent \`noindex\`, car un convertisseur sans décor n’est pas une page où l’on devrait arriver depuis une recherche.
 
-Conserver un document, le partager et l’historique restent sur transformpipe.com. L’embed n’a pas de session pour les atteindre, et c’est voulu, pas une limitation.
-
-Autres lectures : [convertir du Markdown en HTML en JavaScript](/blog/markdown-to-html-in-javascript), et [si un convertisseur en ligne est sûr](/blog/is-an-online-converter-safe).`,
+Conserver un document, le partager et l’historique restent sur transformpipe.com. L’embed n’a pas de session pour les atteindre, et c’est voulu, pas une limitation.`,
       },
       es: {
         title: 'Un embed, y la política de frames que la aplicación nunca tuvo',
@@ -8598,9 +8313,7 @@ También es anónimo a propósito. El embed se representa en lugar de la aplicac
 
 El embed necesitaba una regla \`frame-ancestors\`, y escribirla dejó al descubierto que ninguna ruta había tenido nunca una. Cualquier otra dirección dice ahora que no — \`frame-ancestors 'none'\` y \`X-Frame-Options: DENY\` — así que el conversor que tiene una cuenta detrás no puede insertarse en un frame de ninguna manera. \`/embed\` y sus traducciones (\`/de/embed\` y las demás) permiten cualquier antecesor y llevan \`noindex\`, porque un conversor sin interfaz no es una página a la que nadie debería llegar desde una búsqueda.
 
-Guardar un documento, compartirlo y el historial se quedan en transformpipe.com. El embed no tiene sesión con la que alcanzarlos, y eso es diseño, no una limitación.
-
-Relacionado: [convertir Markdown a HTML en JavaScript](/blog/markdown-to-html-in-javascript), y [si un conversor online es seguro](/blog/is-an-online-converter-safe).`,
+Guardar un documento, compartirlo y el historial se quedan en transformpipe.com. El embed no tiene sesión con la que alcanzarlos, y eso es diseño, no una limitación.`,
       },
       it: {
         title: 'Un embed, e la regola sui frame che l’app non aveva mai avuto',
@@ -8627,9 +8340,7 @@ La conversione avviene nel browser di chi visita, esattamente come qui. Il tuo l
 
 L'embed aveva bisogno di una regola \`frame-ancestors\`, e scriverla ha rivelato che nessuna rotta ne aveva mai avuta una. Ogni altro indirizzo ora dice no — \`frame-ancestors 'none'\` e \`X-Frame-Options: DENY\` — così il convertitore che ha un account dietro non può essere messo in un frame in alcun modo. \`/embed\` e le sue traduzioni (\`/de/embed\` e le altre) permettono qualsiasi antenato e portano \`noindex\`, perché un convertitore senza interfaccia non è una pagina su cui qualcuno dovrebbe arrivare da una ricerca.
 
-Conservare un documento, condividerlo e la cronologia restano su transformpipe.com. L'embed non ha una sessione con cui raggiungerli, ed è una scelta di progetto, non un limite.
-
-Da leggere: [convertire Markdown in HTML con JavaScript](/blog/markdown-to-html-in-javascript), e [se un convertitore online sia sicuro](/blog/is-an-online-converter-safe).`,
+Conservare un documento, condividerlo e la cronologia restano su transformpipe.com. L'embed non ha una sessione con cui raggiungerli, ed è una scelta di progetto, non un limite.`,
       },
     },
     body:
@@ -8663,9 +8374,7 @@ If every address it wants to be sent back to is on this machine, the page says s
 
 A connection granted \`documents:read\` without \`documents:write\` is refused on anything that changes something — a 403, with an \`insufficient_scope\` header saying what it would have needed. The check sits on the credential rather than on individual routes, and it works from a list of safe methods rather than a list of unsafe ones, so a route added later is covered by default. The first version had that the other way round.
 
-An approval also cannot be driven from somewhere else. A pending request is recorded against the browser session it was shown to and can only be approved from that one; the approving endpoint checks \`Origin\` and \`Sec-Fetch-Site\`; and a request nobody approved goes stale after half an hour. Any grant can be taken back from the account menu.
-
-Related: [converting documents from an assistant](/blog/converting-documents-from-an-assistant), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+An approval also cannot be driven from somewhere else. A pending request is recorded against the browser session it was shown to and can only be approved from that one; the approving endpoint checks \`Origin\` and \`Sec-Fetch-Site\`; and a request nobody approved goes stale after half an hour. Any grant can be taken back from the account menu.`,
       },
       de: {
         title: 'Der Connector hat seinen eigenen Dialog',
@@ -8690,9 +8399,7 @@ Liegt jede Adresse, an die es zurückgeschickt werden will, auf diesem Rechner, 
 
 Eine Verbindung mit \`documents:read\` und ohne \`documents:write\` wird bei allem abgewiesen, was etwas ändert — mit 403 und einem \`insufficient_scope\`-Kopf, der sagt, was gefehlt hätte. Die Prüfung sitzt an der Berechtigung und nicht an einzelnen Routen, und sie arbeitet mit einer Liste der unbedenklichen Methoden statt mit einer Liste der bedenklichen: Eine später hinzugefügte Route ist damit von vornherein erfasst. In der ersten Fassung war es umgekehrt.
 
-Eine Zustimmung lässt sich auch nicht von außen auslösen. Eine offene Anfrage wird der Browsersitzung zugeordnet, der sie gezeigt wurde, und kann nur aus dieser bestätigt werden; die bestätigende Stelle prüft \`Origin\` und \`Sec-Fetch-Site\`; und eine Anfrage, die niemand bestätigt, verfällt nach einer halben Stunde. Jede Erteilung lässt sich im Kontomenü zurücknehmen.
-
-Weiter: [Dokumente aus einem Assistenten konvertieren](/blog/converting-documents-from-an-assistant) und [Dokumente mit einer API konvertieren](/blog/converting-documents-with-an-api).`,
+Eine Zustimmung lässt sich auch nicht von außen auslösen. Eine offene Anfrage wird der Browsersitzung zugeordnet, der sie gezeigt wurde, und kann nur aus dieser bestätigt werden; die bestätigende Stelle prüft \`Origin\` und \`Sec-Fetch-Site\`; und eine Anfrage, die niemand bestätigt, verfällt nach einer halben Stunde. Jede Erteilung lässt sich im Kontomenü zurücknehmen.`,
       },
       fr: {
         title: 'Le connecteur a son propre dialogue',
@@ -8717,9 +8424,7 @@ Si chaque adresse de retour est sur cette machine, la page le dit et dit pourquo
 
 Une connexion qui a \`documents:read\` sans \`documents:write\` est refusée sur tout ce qui change quelque chose — un 403, avec un en-tête \`insufficient_scope\` disant ce qu’il aurait fallu. Le contrôle porte sur l’habilitation plutôt que sur chaque route, et il s’appuie sur une liste de méthodes sûres plutôt que sur une liste de méthodes dangereuses, si bien qu’une route ajoutée plus tard est couverte par défaut. La première version faisait l’inverse.
 
-Une approbation ne peut pas non plus venir d’ailleurs. Une demande en attente est liée à la session de navigateur à laquelle elle a été montrée et ne peut être approuvée que depuis celle-ci ; le point d’approbation vérifie \`Origin\` et \`Sec-Fetch-Site\` ; et une demande que personne n’approuve expire après une demi-heure. Toute autorisation se retire depuis le menu du compte.
-
-Autres lectures : [convertir des documents depuis un assistant](/blog/converting-documents-from-an-assistant), et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+Une approbation ne peut pas non plus venir d’ailleurs. Une demande en attente est liée à la session de navigateur à laquelle elle a été montrée et ne peut être approuvée que depuis celle-ci ; le point d’approbation vérifie \`Origin\` et \`Sec-Fetch-Site\` ; et une demande que personne n’approuve expire après une demi-heure. Toute autorisation se retire depuis le menu du compte.`,
       },
       es: {
         title: 'El connector tiene su propio diálogo',
@@ -8744,9 +8449,7 @@ Si todas las direcciones a las que quiere que se le devuelva están en este equi
 
 Una conexión con \`documents:read\` sin \`documents:write\` es rechazada en cualquier cosa que cambie algo — con un 403 y una cabecera \`insufficient_scope\` que indica qué habría necesitado. La comprobación se hace sobre la credencial y no sobre rutas concretas, y trabaja a partir de una lista de métodos seguros en lugar de una lista de los inseguros, de modo que una ruta añadida más adelante queda cubierta por defecto. La primera versión lo tenía al revés.
 
-Una aprobación tampoco se puede impulsar desde otro sitio. Una solicitud pendiente queda registrada contra la sesión del navegador a la que se mostró y solo puede aprobarse desde esa misma; el extremo que aprueba comprueba \`Origin\` y \`Sec-Fetch-Site\`; y una solicitud que nadie aprueba caduca a la media hora. Cualquier permiso concedido puede retirarse desde el menú de la cuenta.
-
-Relacionado: [convertir documentos desde un asistente](/blog/converting-documents-from-an-assistant), y [convertir documentos con una API](/blog/converting-documents-with-an-api).`,
+Una aprobación tampoco se puede impulsar desde otro sitio. Una solicitud pendiente queda registrada contra la sesión del navegador a la que se mostró y solo puede aprobarse desde esa misma; el extremo que aprueba comprueba \`Origin\` y \`Sec-Fetch-Site\`; y una solicitud que nadie aprueba caduca a la media hora. Cualquier permiso concedido puede retirarse desde el menú de la cuenta.`,
       },
       it: {
         title: 'Il connettore ha un proprio dialogo',
@@ -8771,9 +8474,7 @@ Se ogni indirizzo a cui vuole essere rimandato si trova su questa stessa macchin
 
 Una connessione con \`documents:read\` e senza \`documents:write\` viene respinta su qualsiasi cosa modifichi qualcosa — un 403, con un'intestazione \`insufficient_scope\` che dice cosa sarebbe servito. Il controllo si trova sulla credenziale e non sulle singole rotte, e lavora a partire da un elenco di metodi sicuri piuttosto che da un elenco di quelli rischiosi, così una rotta aggiunta più avanti è coperta di default. La prima versione aveva le cose al contrario.
 
-Un'approvazione, inoltre, non può essere avviata da un altro luogo. Una richiesta in sospeso viene registrata insieme alla sessione del browser a cui è stata mostrata e può essere approvata solo da quella; l'endpoint che approva controlla \`Origin\` e \`Sec-Fetch-Site\`; e una richiesta che nessuno approva scade dopo mezz'ora. Qualsiasi concessione può essere ritirata dal menu dell'account.
-
-Da leggere: [convertire documenti da un assistente](/blog/converting-documents-from-an-assistant), e [convertire documenti con un'API](/blog/converting-documents-with-an-api).`,
+Un'approvazione, inoltre, non può essere avviata da un altro luogo. Una richiesta in sospeso viene registrata insieme alla sessione del browser a cui è stata mostrata e può essere approvata solo da quella; l'endpoint che approva controlla \`Origin\` e \`Sec-Fetch-Site\`; e una richiesta che nessuno approva scade dopo mezz'ora. Qualsiasi concessione può essere ritirata dal menu dell'account.`,
       },
     },
     body:
@@ -8810,9 +8511,7 @@ The rule applies to the files the deployed function actually loads, and that set
 
 ### What it is not
 
-Not a test suite and not a linter. It knows four specific ways the platform differs from a laptop and nothing else; it will not notice a logic error, and it warns rather than fails if the library it parses patterns with is not installed, because the point is to catch the mistake on the machine where it is being made. Each rule was proved by putting its bug back and watching the check fail.
-
-Related: [documentation that lives in the repository](/blog/documentation-that-lives-in-the-repo), and [publishing Markdown from GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Not a test suite and not a linter. It knows four specific ways the platform differs from a laptop and nothing else; it will not notice a logic error, and it warns rather than fails if the library it parses patterns with is not installed, because the point is to catch the mistake on the machine where it is being made. Each rule was proved by putting its bug back and watching the check fail.`,
       },
       de: {
         title: 'Ein Schutz für die Fehler, die nur auf der Plattform auftreten',
@@ -8839,9 +8538,7 @@ Die Regel gilt für die Dateien, die die ausgelieferte Funktion wirklich lädt, 
 
 ### Was es nicht ist
 
-Keine Testsuite und kein Linter. Es kennt vier bestimmte Unterschiede zwischen der Plattform und einem Laptop und sonst nichts; einen Denkfehler bemerkt es nicht, und wenn die Bibliothek zum Lesen der Muster fehlt, warnt es statt zu scheitern — denn der Zweck ist, den Fehler auf der Maschine zu fangen, auf der er gemacht wird. Jede Regel wurde bewiesen, indem ihr Fehler wieder eingebaut wurde und die Prüfung fiel.
-
-Weiter: [Dokumentation, die im Repository lebt](/blog/documentation-that-lives-in-the-repo) und [Markdown aus GitHub Actions veröffentlichen](/blog/publish-markdown-from-github-actions).`,
+Keine Testsuite und kein Linter. Es kennt vier bestimmte Unterschiede zwischen der Plattform und einem Laptop und sonst nichts; einen Denkfehler bemerkt es nicht, und wenn die Bibliothek zum Lesen der Muster fehlt, warnt es statt zu scheitern — denn der Zweck ist, den Fehler auf der Maschine zu fangen, auf der er gemacht wird. Jede Regel wurde bewiesen, indem ihr Fehler wieder eingebaut wurde und die Prüfung fiel.`,
       },
       fr: {
         title: 'Un garde-fou pour les échecs qui n’arrivent que sur la plateforme',
@@ -8868,9 +8565,7 @@ La règle s’applique aux fichiers que la fonction déployée charge réellemen
 
 ### Ce qu’il n’est pas
 
-Ni une suite de tests, ni un linter. Il connaît quatre différences précises entre la plateforme et un ordinateur portable, et rien d’autre ; il ne remarquera pas une erreur de logique, et il avertit plutôt que d’échouer si la bibliothèque qui analyse les motifs n’est pas installée, car le but est d’attraper l’erreur sur la machine où elle est commise. Chaque règle a été prouvée en réintroduisant son bug et en observant la vérification échouer.
-
-Autres lectures : [la documentation qui vit dans le dépôt](/blog/documentation-that-lives-in-the-repo), et [publier du Markdown depuis GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Ni une suite de tests, ni un linter. Il connaît quatre différences précises entre la plateforme et un ordinateur portable, et rien d’autre ; il ne remarquera pas une erreur de logique, et il avertit plutôt que d’échouer si la bibliothèque qui analyse les motifs n’est pas installée, car le but est d’attraper l’erreur sur la machine où elle est commise. Chaque règle a été prouvée en réintroduisant son bug et en observant la vérification échouer.`,
       },
       es: {
         title: 'Un guardián para los fallos que solo ocurren en la plataforma',
@@ -8897,9 +8592,7 @@ La regla se aplica a los archivos que la función desplegada carga de verdad, y 
 
 ### Lo que no es
 
-No es una suite de pruebas ni un linter. Conoce cuatro diferencias concretas entre la plataforma y un portátil y nada más; no notará un error de lógica, y avisa en vez de fallar si la librería con la que interpreta los patrones no está instalada, porque el objetivo es atrapar el error en la máquina donde se está cometiendo. Cada regla se puso a prueba reintroduciendo su error y comprobando que la verificación fallaba.
-
-Relacionado: [documentación que vive en el repositorio](/blog/documentation-that-lives-in-the-repo), y [publicar Markdown desde GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+No es una suite de pruebas ni un linter. Conoce cuatro diferencias concretas entre la plataforma y un portátil y nada más; no notará un error de lógica, y avisa en vez de fallar si la librería con la que interpreta los patrones no está instalada, porque el objetivo es atrapar el error en la máquina donde se está cometiendo. Cada regla se puso a prueba reintroduciendo su error y comprobando que la verificación fallaba.`,
       },
       it: {
         title: 'Un controllo per gli errori che accadono solo sulla piattaforma',
@@ -8926,9 +8619,7 @@ La regola si applica ai file che la funzione distribuita carica davvero, e quest
 
 ### Cosa non è
 
-Non è una suite di test e non è un linter. Conosce quattro modi precisi in cui la piattaforma differisce da un portatile e nulla oltre; non nota un errore di logica, e avvisa invece di fallire se la libreria con cui legge i pattern non è installata, perché lo scopo è cogliere l'errore sulla macchina dove viene commesso. Ogni regola è stata provata reintroducendo il suo errore e osservando il controllo fallire.
-
-Da leggere: [la documentazione che vive nel repository](/blog/documentation-that-lives-in-the-repo), e [pubblicare Markdown da GitHub Actions](/blog/publish-markdown-from-github-actions).`,
+Non è una suite di test e non è un linter. Conosce quattro modi precisi in cui la piattaforma differisce da un portatile e nulla oltre; non nota un errore di logica, e avvisa invece di fallire se la libreria con cui legge i pattern non è installata, perché lo scopo è cogliere l'errore sulla macchina dove viene commesso. Ogni regola è stata provata reintroducendo il suo errore e osservando il controllo fallire.`,
       },
     },
     body:
@@ -8957,9 +8648,7 @@ The names are spelled out rather than drawn, for a duller reason. The icon set t
 
 ### What it does not do
 
-It is for the articles, not for your documents. Sharing something you converted is a different screen with different rules: private, a link anybody with it can open, or named addresses that each sign in. And nothing here publishes on your behalf — the link opens the network's own compose box, and the network asks you before anything is posted.
-
-Related: [sharing a Markdown document as a link](/blog/share-a-markdown-document-as-a-link), and [turning assistant output into a page somebody can open](/blog/ai-output-to-a-shareable-page).`,
+It is for the articles, not for your documents. Sharing something you converted is a different screen with different rules: private, a link anybody with it can open, or named addresses that each sign in. And nothing here publishes on your behalf — the link opens the network's own compose box, and the network asks you before anything is posted.`,
       },
       de: {
         title: 'Einen Artikel teilen',
@@ -8978,9 +8667,7 @@ Die Namen stehen als Wörter da, statt gezeichnet zu sein, und der Grund ist ban
 
 ### Was es nicht tut
 
-Es gilt für die Artikel, nicht für Ihre Dokumente. Etwas zu teilen, das Sie konvertiert haben, ist ein anderer Dialog mit anderen Regeln: privat, ein Link für alle, die ihn haben, oder benannte Adressen, die sich jeweils anmelden. Und hier wird nichts in Ihrem Namen veröffentlicht — der Link öffnet das Eingabefenster des Netzwerks, und das Netzwerk fragt Sie, bevor etwas erscheint.
-
-Weiter: [ein Markdown-Dokument als Link teilen](/blog/share-a-markdown-document-as-a-link) und [KI-Ausgabe als Seite, die jemand öffnen kann](/blog/ai-output-to-a-shareable-page).`,
+Es gilt für die Artikel, nicht für Ihre Dokumente. Etwas zu teilen, das Sie konvertiert haben, ist ein anderer Dialog mit anderen Regeln: privat, ein Link für alle, die ihn haben, oder benannte Adressen, die sich jeweils anmelden. Und hier wird nichts in Ihrem Namen veröffentlicht — der Link öffnet das Eingabefenster des Netzwerks, und das Netzwerk fragt Sie, bevor etwas erscheint.`,
       },
       fr: {
         title: 'Partager un article',
@@ -8999,9 +8686,7 @@ Les noms sont écrits en toutes lettres plutôt que dessinés, pour une raison p
 
 ### Ce qu’il ne fait pas
 
-C’est pour les articles, pas pour vos documents. Partager quelque chose que vous avez converti est un autre écran, avec d’autres règles : privé, un lien que quiconque le possède peut ouvrir, ou des adresses nommées qui se connectent chacune. Et rien ici ne publie en votre nom — le lien ouvre l’écran de composition du réseau, qui vous demande confirmation avant que quoi que ce soit ne soit publié.
-
-Autres lectures : [partager un document Markdown sous forme de lien](/blog/share-a-markdown-document-as-a-link), et [transformer une sortie d’assistant en page que quelqu’un peut ouvrir](/blog/ai-output-to-a-shareable-page).`,
+C’est pour les articles, pas pour vos documents. Partager quelque chose que vous avez converti est un autre écran, avec d’autres règles : privé, un lien que quiconque le possède peut ouvrir, ou des adresses nommées qui se connectent chacune. Et rien ici ne publie en votre nom — le lien ouvre l’écran de composition du réseau, qui vous demande confirmation avant que quoi que ce soit ne soit publié.`,
       },
       es: {
         title: 'Compartir un artículo',
@@ -9020,9 +8705,7 @@ Los nombres están escritos como palabras y no dibujados, por un motivo más abu
 
 ### Lo que no hace
 
-Es para los artículos, no para tus documentos. Compartir algo que has convertido es otra pantalla con otras reglas: privado, un enlace que puede abrir cualquiera que lo tenga, o direcciones concretas que inician sesión cada una. Y nada de esto publica en tu nombre — el enlace abre el cuadro de composición propio de la red, y la red te pregunta antes de publicar nada.
-
-Relacionado: [compartir un documento Markdown como enlace](/blog/share-a-markdown-document-as-a-link), y [convertir la salida de un asistente en una página que alguien pueda abrir](/blog/ai-output-to-a-shareable-page).`,
+Es para los artículos, no para tus documentos. Compartir algo que has convertido es otra pantalla con otras reglas: privado, un enlace que puede abrir cualquiera que lo tenga, o direcciones concretas que inician sesión cada una. Y nada de esto publica en tu nombre — el enlace abre el cuadro de composición propio de la red, y la red te pregunta antes de publicar nada.`,
       },
       it: {
         title: 'Condividere un articolo',
@@ -9041,9 +8724,7 @@ I nomi sono scritti per intero invece che disegnati, per un motivo più banale. 
 
 ### Cosa non fa
 
-Riguarda gli articoli, non i tuoi documenti. Condividere qualcosa che hai convertito è una schermata diversa con regole diverse: privata, un link che chiunque lo possieda può aprire, oppure indirizzi nominati che devono ciascuno accedere. E qui nulla pubblica in tuo nome — il link apre la finestra di composizione propria del social, che ti chiede conferma prima che qualcosa venga pubblicato.
-
-Da leggere: [condividere un documento Markdown come link](/blog/share-a-markdown-document-as-a-link), e [trasformare l'output di un assistente in una pagina che si possa aprire](/blog/ai-output-to-a-shareable-page).`,
+Riguarda gli articoli, non i tuoi documenti. Condividere qualcosa che hai convertito è una schermata diversa con regole diverse: privata, un link che chiunque lo possieda può aprire, oppure indirizzi nominati che devono ciascuno accedere. E qui nulla pubblica in tuo nome — il link apre la finestra di composizione propria del social, che ti chiede conferma prima che qualcosa venga pubblicato.`,
       },
     },
     body: 'X, LinkedIn and Reddit, under the prose rather than above it — somebody shares an ' +
@@ -9078,9 +8759,7 @@ An assistant can act on an account through a connector, with no API key pasted i
 
 ### Where it went next
 
-Ten conversions now, not five: plain text, Excel, a Notion or Confluence export and a zipped Obsidian vault followed. Conversion moved out of the account and into the browser entirely, an API endpoint lays a saved document out as a PDF, and the same converters run in a browser extension and in an installable app. This release was the turn, not the destination.
-
-Related: [JSON into a Markdown table](/blog/convert-json-to-markdown-table), and [converting documents from an assistant](/blog/converting-documents-from-an-assistant).`,
+Ten conversions now, not five: plain text, Excel, a Notion or Confluence export and a zipped Obsidian vault followed. Conversion moved out of the account and into the browser entirely, an API endpoint lays a saved document out as a PDF, and the same converters run in a browser extension and in an installable app. This release was the turn, not the destination.`,
       },
       de: {
         title: 'TransformPipe, und vier Konvertierungen',
@@ -9111,9 +8790,7 @@ Ein Assistent kann über einen Konnektor auf einem Konto arbeiten, ohne dass irg
 
 ### Wie es weiterging
 
-Heute sind es zehn Konvertierungen, nicht fünf: reiner Text, Excel, ein Notion- oder Confluence-Export und ein gezippter Obsidian-Tresor kamen dazu. Die Konvertierung zog ganz aus dem Konto in den Browser, ein API-Endpunkt setzt ein gespeichertes Dokument als PDF, und dieselben Konverter laufen in einer Browser-Erweiterung und in einer installierbaren App. Diese Version war die Wende, nicht das Ziel.
-
-Weiter: [JSON in eine Markdown-Tabelle](/blog/convert-json-to-markdown-table) und [Dokumente aus einem Assistenten heraus konvertieren](/blog/converting-documents-from-an-assistant).`,
+Heute sind es zehn Konvertierungen, nicht fünf: reiner Text, Excel, ein Notion- oder Confluence-Export und ein gezippter Obsidian-Tresor kamen dazu. Die Konvertierung zog ganz aus dem Konto in den Browser, ein API-Endpunkt setzt ein gespeichertes Dokument als PDF, und dieselben Konverter laufen in einer Browser-Erweiterung und in einer installierbaren App. Diese Version war die Wende, nicht das Ziel.`,
       },
       fr: {
         title: 'TransformPipe, et quatre conversions',
@@ -9144,9 +8821,7 @@ Un assistant peut agir sur un compte via un connecteur, sans qu’aucune clé AP
 
 ### Où cela a mené ensuite
 
-Dix conversions aujourd’hui, pas cinq : le texte brut, Excel, un export Notion ou Confluence et une archive Obsidian zippée sont venus s’ajouter. La conversion a quitté entièrement le compte pour le navigateur, un point d’entrée d’API met en page un document enregistré sous forme de PDF, et les mêmes convertisseurs tournent dans une extension de navigateur et dans une application installable. Cette version fut le virage, pas la destination.
-
-Autres lectures : [JSON dans un tableau Markdown](/blog/convert-json-to-markdown-table), et [convertir des documents depuis un assistant](/blog/converting-documents-from-an-assistant).`,
+Dix conversions aujourd’hui, pas cinq : le texte brut, Excel, un export Notion ou Confluence et une archive Obsidian zippée sont venus s’ajouter. La conversion a quitté entièrement le compte pour le navigateur, un point d’entrée d’API met en page un document enregistré sous forme de PDF, et les mêmes convertisseurs tournent dans une extension de navigateur et dans une application installable. Cette version fut le virage, pas la destination.`,
       },
       es: {
         title: 'TransformPipe, y cuatro conversiones',
@@ -9177,9 +8852,7 @@ Un asistente puede actuar sobre una cuenta a través de un connector, sin pegar 
 
 ### Hacia dónde fue después
 
-Ahora son diez conversiones, no cinco: texto sin formato, Excel, una exportación de Notion o Confluence y un vault de Obsidian comprimido llegaron después. La conversión salió por completo de la cuenta y se trasladó al navegador, un endpoint de la API compone un documento guardado como PDF, y los mismos conversores funcionan en una extensión de navegador y en una aplicación instalable. Esta versión fue el giro, no el destino.
-
-Relacionado: [JSON en una tabla Markdown](/blog/convert-json-to-markdown-table), y [convertir documentos desde un asistente](/blog/converting-documents-from-an-assistant).`,
+Ahora son diez conversiones, no cinco: texto sin formato, Excel, una exportación de Notion o Confluence y un vault de Obsidian comprimido llegaron después. La conversión salió por completo de la cuenta y se trasladó al navegador, un endpoint de la API compone un documento guardado como PDF, y los mismos conversores funcionan en una extensión de navegador y en una aplicación instalable. Esta versión fue el giro, no el destino.`,
       },
       it: {
         title: 'TransformPipe, e quattro conversioni',
@@ -9210,9 +8883,7 @@ Un assistente può agire su un account tramite un connettore, senza incollare al
 
 ### Come è andata dopo
 
-Oggi sono dieci conversioni, non cinque: testo semplice, Excel, un export di Notion o Confluence e un vault Obsidian compresso sono arrivati in seguito. La conversione è uscita del tutto dall'account per entrare nel browser, un endpoint API impagina un documento salvato come PDF, e gli stessi convertitori funzionano in un'estensione del browser e in un'app installabile. Questa versione è stata la svolta, non la destinazione.
-
-Da leggere: [JSON in una tabella Markdown](/blog/convert-json-to-markdown-table), e [convertire documenti da un assistente](/blog/converting-documents-from-an-assistant).`,
+Oggi sono dieci conversioni, non cinque: testo semplice, Excel, un export di Notion o Confluence e un vault Obsidian compresso sono arrivati in seguito. La conversione è uscita del tutto dall'account per entrare nel browser, un endpoint API impagina un documento salvato come PDF, e gli stessi convertitori funzionano in un'estensione del browser e in un'app installabile. Questa versione è stata la svolta, non la destinazione.`,
       },
     },
     body:
@@ -9259,7 +8930,7 @@ The \`.html\` a conversion hands back was meant to stand on its own and did not 
 
 The prerenderer writes every page in five languages, the blog stands at sixty-three articles in English, German and French, and the changelog you came from is prerendered off the same typed list — this page with it. The counts have grown; the rule has not changed.
 
-Related: [what self-contained HTML means](/blog/self-contained-html-explained), and [a static site generator or a converter](/blog/static-site-generator-or-converter).`,
+Related: [what self-contained HTML means](/blog/self-contained-html-explained).`,
       },
       de: {
         title: 'Ein Blog, und echtes HTML für jede Seite',
@@ -9290,7 +8961,7 @@ Die \`.html\`, die eine Konvertierung zurückgibt, sollte für sich stehen und t
 
 Der Prerenderer schreibt jede Seite in fünf Sprachen, das Blog steht bei dreiundsechzig Artikeln auf Englisch, Deutsch und Französisch, und das Changelog, aus dem Sie kommen, wird aus derselben getippten Liste vorgerendert — diese Seite mit ihm. Die Zahlen sind gewachsen; die Regel ist dieselbe.
 
-Weiter: [was eigenständiges HTML bedeutet](/blog/self-contained-html-explained) und [Static-Site-Generator oder Konverter](/blog/static-site-generator-or-converter).`,
+Weiter: [was eigenständiges HTML bedeutet](/blog/self-contained-html-explained).`,
       },
       fr: {
         title: 'Un blog, et du vrai HTML pour chaque page',
@@ -9321,7 +8992,7 @@ Le \`.html\` qu’une conversion renvoyait était censé tenir seul et n’y arr
 
 Le moteur de rendu préalable écrit chaque page en cinq langues, le blog compte soixante-trois articles en anglais, en allemand et en français, et le changelog dont vous venez est prégénéré à partir de cette même liste tapée — cette page avec lui. Les chiffres ont grandi ; la règle n’a pas changé.
 
-Autres lectures : [ce que signifie du HTML autonome](/blog/self-contained-html-explained), et [générateur de site statique ou convertisseur](/blog/static-site-generator-or-converter).`,
+Autres lectures : [ce que signifie du HTML autonome](/blog/self-contained-html-explained).`,
       },
       es: {
         title: 'Un blog, y HTML real para cada página',
@@ -9352,7 +9023,7 @@ El \`.html\` que devuelve una conversión debía sostenerse por sí solo y no lo
 
 El pregenerador escribe cada página en cinco idiomas, el blog está en sesenta y tres artículos en inglés, alemán y francés, y el changelog del que vienes se pregenera a partir de la misma lista escrita — esta página incluida. Las cifras han crecido; la regla no ha cambiado.
 
-Relacionado: [qué significa HTML autónomo](/blog/self-contained-html-explained), y [un generador de sitios estáticos o un conversor](/blog/static-site-generator-or-converter).`,
+Relacionado: [qué significa HTML autónomo](/blog/self-contained-html-explained).`,
       },
       it: {
         title: 'Un blog, e HTML vero per ogni pagina',
@@ -9383,7 +9054,7 @@ L'\`.html\` che restituisce una conversione doveva stare in piedi da solo e non 
 
 Il pre-renderer scrive ogni pagina in cinque lingue, il blog è arrivato a sessantatré articoli in inglese, tedesco e francese, e il changelog da cui sei arrivato qui è pre-renderizzato dalla stessa lista tipizzata — questa pagina compresa. I numeri sono cresciuti; la regola non è cambiata.
 
-Da leggere: [cosa significa HTML autonomo](/blog/self-contained-html-explained), e [un generatore di siti statici o un convertitore](/blog/static-site-generator-or-converter).`,
+Da leggere: [cosa significa HTML autonomo](/blog/self-contained-html-explained).`,
       },
     },
     body:
@@ -9423,9 +9094,7 @@ Anything but Markdown. No Word, no CSV, no JSON, no HTML back into Markdown, no 
 
 ### Where it went next
 
-1.1.0 brought the blog and real HTML for every page; 2.0.0 brought the name and four more formats in. Today it reads ten, converts entirely in the browser, and the same converters run in a browser extension, in an installable app, and behind a connector an assistant can use.
-
-Related: [what a Markdown to HTML converter is for](/blog/markdown-to-html-converter), and [converting documents with an API](/blog/converting-documents-with-an-api).`,
+1.1.0 brought the blog and real HTML for every page; 2.0.0 brought the name and four more formats in. Today it reads ten, converts entirely in the browser, and the same converters run in a browser extension, in an installable app, and behind a connector an assistant can use.`,
       },
       de: {
         title: 'Markdown rein, ein Dokument raus',
@@ -9454,9 +9123,7 @@ Alles außer Markdown. Kein Word, kein CSV, kein JSON, kein HTML zurück nach Ma
 
 ### Wie es weiterging
 
-1.1.0 brachte das Blog und echtes HTML für jede Seite, 2.0.0 den Namen und vier weitere Formate hinein. Heute liest es zehn, konvertiert vollständig im Browser, und dieselben Konverter laufen in einer Browser-Erweiterung, in einer installierbaren App und hinter einem Konnektor, den ein Assistent benutzen kann.
-
-Weiter: [wozu ein Markdown-nach-HTML-Konverter da ist](/blog/markdown-to-html-converter) und [Dokumente über eine API konvertieren](/blog/converting-documents-with-an-api).`,
+1.1.0 brachte das Blog und echtes HTML für jede Seite, 2.0.0 den Namen und vier weitere Formate hinein. Heute liest es zehn, konvertiert vollständig im Browser, und dieselben Konverter laufen in einer Browser-Erweiterung, in einer installierbaren App und hinter einem Konnektor, den ein Assistent benutzen kann.`,
       },
       fr: {
         title: 'Markdown en entrée, un document en sortie',
@@ -9485,9 +9152,7 @@ Tout, sauf Markdown. Pas de Word, pas de CSV, pas de JSON, pas de HTML remis en 
 
 ### Où cela a mené ensuite
 
-1.1.0 a apporté le blog et du vrai HTML pour chaque page ; 2.0.0 a apporté le nom et quatre formats supplémentaires en entrée. Aujourd’hui, il en lit dix, convertit entièrement dans le navigateur, et les mêmes convertisseurs tournent dans une extension de navigateur, dans une application installable, et derrière un connecteur qu’un assistant peut utiliser.
-
-Autres lectures : [à quoi sert un convertisseur Markdown vers HTML](/blog/markdown-to-html-converter), et [convertir des documents avec une API](/blog/converting-documents-with-an-api).`,
+1.1.0 a apporté le blog et du vrai HTML pour chaque page ; 2.0.0 a apporté le nom et quatre formats supplémentaires en entrée. Aujourd’hui, il en lit dix, convertit entièrement dans le navigateur, et les mêmes convertisseurs tournent dans une extension de navigateur, dans une application installable, et derrière un connecteur qu’un assistant peut utiliser.`,
       },
       es: {
         title: 'Markdown dentro, un documento fuera',
@@ -9516,9 +9181,7 @@ Nada que no fuera Markdown. Ni Word, ni CSV, ni JSON, ni HTML de vuelta a Markdo
 
 ### Hacia dónde fue después
 
-1.1.0 trajo el blog y HTML real para cada página; 2.0.0 trajo el nombre y cuatro formatos más de entrada. Hoy lee diez, convierte por completo en el navegador, y los mismos conversores funcionan en una extensión de navegador, en una aplicación instalable y detrás de un connector que puede usar un asistente.
-
-Relacionado: [para qué sirve un conversor de Markdown a HTML](/blog/markdown-to-html-converter), y [convertir documentos con una API](/blog/converting-documents-with-an-api).`,
+1.1.0 trajo el blog y HTML real para cada página; 2.0.0 trajo el nombre y cuatro formatos más de entrada. Hoy lee diez, convierte por completo en el navegador, y los mismos conversores funcionan en una extensión de navegador, en una aplicación instalable y detrás de un connector que puede usar un asistente.`,
       },
       it: {
         title: 'Markdown in ingresso, un documento in uscita',
@@ -9547,9 +9210,7 @@ Tutto tranne Markdown. Niente Word, niente CSV, niente JSON, niente HTML tornato
 
 ### Come è andata dopo
 
-La 1.1.0 ha portato il blog e HTML vero per ogni pagina; la 2.0.0 ha portato il nome e quattro formati in più in ingresso. Oggi ne legge dieci, converte interamente nel browser, e gli stessi convertitori funzionano in un'estensione del browser, in un'app installabile e dietro un connettore che un assistente può usare.
-
-Da leggere: [a cosa serve un convertitore da Markdown a HTML](/blog/markdown-to-html-converter), e [convertire documenti con un'API](/blog/converting-documents-with-an-api).`,
+La 1.1.0 ha portato il blog e HTML vero per ogni pagina; la 2.0.0 ha portato il nome e quattro formati in più in ingresso. Oggi ne legge dieci, converte interamente nel browser, e gli stessi convertitori funzionano in un'estensione del browser, in un'app installabile e dietro un connettore che un assistente può usare.`,
       },
     },
     body:

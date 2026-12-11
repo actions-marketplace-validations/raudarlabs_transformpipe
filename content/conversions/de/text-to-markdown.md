@@ -82,7 +82,7 @@ Nein. Er kann eine Überschrift nicht von einem kurzen Satz unterscheiden und ei
 
 ### Warum stehen überall Backslashes?
 
-Es sind Maskierungen, und ein Renderer blendet sie aus: `\*` erscheint als Sternchen, ein Backslash am Zeilenende als Zeilenumbruch. [Markdown-Escape-Zeichen](/blog/markdown-escaping) listet auf, was jedes davon schützt; [Zeilenumbrüche und Listen](/blog/markdown-line-breaks-and-lists) erklärt den Umbruch.
+Es sind Maskierungen, und ein Renderer blendet sie aus: `\*` erscheint als Sternchen, ein Backslash am Zeilenende als Zeilenumbruch. [Zeilenumbrüche und Listen](/blog/markdown-line-breaks-and-lists) erklärt den Umbruch.
 
 ### Kann ich Reintext per Skript in Markdown umwandeln?
 

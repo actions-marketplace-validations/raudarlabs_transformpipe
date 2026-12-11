@@ -82,7 +82,7 @@ Non. Il ne sait pas distinguer un titre d’une phrase courte, ni une puce d’u
 
 ### Pourquoi y a-t-il des barres obliques inverses partout ?
 
-Ce sont des caractères d’échappement, que l’affichage masque : `\*` apparaît comme un astérisque, et une barre oblique inverse en fin de ligne comme un saut de ligne. [Échapper les caractères en Markdown](/blog/markdown-escaping) détaille ce que chacune protège ; [Sauts de ligne et listes Markdown](/blog/markdown-line-breaks-and-lists) explique le saut de ligne.
+Ce sont des caractères d’échappement, que l’affichage masque : `\*` apparaît comme un astérisque, et une barre oblique inverse en fin de ligne comme un saut de ligne. [Sauts de ligne et listes Markdown](/blog/markdown-line-breaks-and-lists) explique le saut de ligne.
 
 ### Peut-on convertir du texte en Markdown depuis un script ?
 

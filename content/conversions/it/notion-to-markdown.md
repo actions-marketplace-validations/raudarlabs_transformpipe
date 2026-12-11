@@ -96,7 +96,7 @@ Sì, se servono le pagine sotto quella esportata: viene convertito solo ciò che
 
 ### I link tra le pagine funzionano ancora?
 
-No: le parole restano, gli indirizzi si perdono. Per ottenere file separati che continuino a collegarsi fra loro, [Convertire un export di Notion](/blog/convert-notion-export-to-markdown) descrive la riscrittura necessaria.
+No: le parole restano, gli indirizzi si perdono.
 
 ### È la stessa cosa di notion-to-md?
 

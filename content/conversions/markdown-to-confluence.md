@@ -81,7 +81,7 @@ No. The only Confluence output is storage format, the XHTML that `body.storage` 
 
 ### How do Markdown tables come out in Confluence?
 
-As Confluence tables: the first row as header cells, and the alignment from the separator row's colons kept on every cell. Markdown has no merged cells, so none are made; [Markdown tables that survive conversion](/blog/markdown-tables-that-survive-conversion) shows how to write one that parses.
+As Confluence tables: the first row as header cells, and the alignment from the separator row's colons kept on every cell. Markdown has no merged cells, so none are made.
 
 ### Is there an HTML to Confluence converter here?
 

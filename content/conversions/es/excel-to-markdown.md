@@ -63,7 +63,7 @@ La página solo acepta `.xlsx`: los archivos `.xls`, `.xlsm` y `.ods` se rechaza
 
 Un título o una fila vacía encima de los nombres de columna se convierte en el encabezado, y los datos que empiezan más abajo o más a la derecha conservan las filas y columnas vacías que tienen delante. Conviene borrarlas antes de convertir; las filas y columnas vacías posteriores a los datos se descartan.
 
-Con la sesión iniciada, un documento guardado puede ocupar hasta 4 MB de Markdown. Cómo abrir un `.xlsx` sin Excel se explica en [cómo abrir un archivo .xlsx](/how-to/open-xlsx), y lo que pierden la exportación a CSV o el copiar y pegar, en [Excel a tabla Markdown: todas las vías](/blog/convert-excel-to-markdown-table).
+Con la sesión iniciada, un documento guardado puede ocupar hasta 4 MB de Markdown. Cómo abrir un `.xlsx` sin Excel se explica en [cómo abrir un archivo .xlsx](/how-to/open-xlsx).
 
 ## Preguntas
 

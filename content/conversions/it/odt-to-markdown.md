@@ -71,7 +71,7 @@ Si rilascia l’`.odt` su questa pagina, si controlla l’anteprima e si preme S
 
 ### Le note a piè di pagina vengono mantenute?
 
-Sì, come note a piè di pagina Markdown, che qui l’anteprima mostra come note numerate. Non tutti gli strumenti Markdown le visualizzano: [le note a piè di pagina in Markdown](/blog/markdown-footnotes-support) indica quali lo fanno.
+Sì, come note a piè di pagina Markdown, che qui l’anteprima mostra come note numerate. Non tutti gli strumenti Markdown le visualizzano: [le note a piè di pagina in Markdown](/blog/commonmark-gfm-and-the-flavours) indica quali lo fanno.
 
 ### Perché in cima compare il nome del file come titolo?
 

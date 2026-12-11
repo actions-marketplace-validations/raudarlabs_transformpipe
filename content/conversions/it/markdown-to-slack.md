@@ -29,7 +29,7 @@ Ogni colonna di una tabella viene riempita fino alla cella più larga, con una r
 - **I link ai titoli del documento** conservano le parole e perdono l’indirizzo, perché un messaggio non ha titoli a cui saltare.
 - **Il linguaggio di un blocco di codice**, per cui i blocchi di codice di Slack non hanno posto.
 - **Pedici ed esponenti**: `H~2~O` arriva come H2O.
-- **Le immagini senza indirizzo web** diventano `_[description]_`, oppure `_[picture]_` se non hanno descrizione; maggiori dettagli in [immagini e link che funzionano ancora](/blog/images-and-links-that-still-work).
+- **Le immagini senza indirizzo web** diventano `_[description]_`, oppure `_[picture]_` se non hanno descrizione.
 - **Il front matter** viene rimosso, i **wikilink** conservano le parole e **l’HTML grezzo** conserva solo il testo.
 - **Diagrammi e formule** arrivano come sorgente, in carattere da codice.
 

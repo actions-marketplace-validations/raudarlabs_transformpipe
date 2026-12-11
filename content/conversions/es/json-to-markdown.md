@@ -53,7 +53,7 @@ Se convierte en un título `# users` y esta tabla:
 
 ### ¿Cómo se convierte JSON a una tabla Markdown?
 
-Un array de objetos cuyos valores sean todos cadenas, números, booleanos o `null` se convierte en una sola tabla. Aplane antes los registros anidados, por ejemplo con `jq`, o acepte secciones en su lugar. [JSON a tabla Markdown](/blog/convert-json-to-markdown-table) explica qué se convierte con limpieza y qué no.
+Un array de objetos cuyos valores sean todos cadenas, números, booleanos o `null` se convierte en una sola tabla. Aplane antes los registros anidados, por ejemplo con `jq`, o acepte secciones en su lugar.
 
 ### ¿Qué pasa con el JSON anidado?
 

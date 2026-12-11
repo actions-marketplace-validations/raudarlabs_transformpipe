@@ -79,7 +79,7 @@ El menú, el pie, la hoja de estilo y el título han desaparecido, y la línea p
 - Archivos `.html`, `.htm` o `.xhtml`, o código HTML pegado, hasta 10 MB de una vez. Varios archivos cuentan juntos y forman un solo documento, separados por `---`.
 - El archivo se convierte en su navegador y no se sube. Solo llega a su cuenta si ha iniciado sesión y pulsa Guardar, y un documento guardado puede ocupar como máximo 4 MB.
 - El archivo se lee como UTF-8, diga lo que diga su `<meta charset>`: una página guardada en Windows-1252 muestra caracteres de sustitución en lugar de sus letras acentuadas.
-- No hay detección del artículo: los avisos de cookies y las barras laterales también pasan. [Cómo convertir HTML a Markdown](/blog/convert-html-to-markdown) explica cómo quitarlos antes.
+- No hay detección del artículo: los avisos de cookies y las barras laterales también pasan.
 - Un bloque de código necesita un `<code>` solo dentro de su `<pre>`, sin ningún espacio en blanco alrededor, y su lenguaje solo sale de una clase `language-…`. Un `<pre>` sin `<code>` se convierte en texto sin nada escapado, cuyos saltos de línea desaparecen al mostrarse.
 - Las celdas combinadas no se reparten: una celda con `colspan` o `rowspan` ocupa un solo hueco y el resto de la fila se desplaza a la izquierda. Las tablas anidadas se aplanan, y un `<br>` dentro de una celda junta sus palabras.
 - Una lista dentro de un elemento numerado se sangra dos espacios, menos de los que exige CommonMark, así que deja de estar anidada.

@@ -23,6 +23,7 @@ Tables are tidied: columns empty in every row are dropped and cells are not padd
 - **`<nav>` and `<footer>`**, contents included, wherever they sit. `<header>` and `<aside>` are kept.
 - **Comments, and every `class`, `id` and `style`.** `<u>`, `<mark>`, `<sub>` and `<sup>` keep their words and lose the mark: `H<sub>2</sub>O` arrives as H2O.
 - **Pictures embedded as `data:` addresses**, alt text and all, so a self-contained page loses its pictures.
+- **Tags Markdown has no word for.** None is passed through as HTML: `<details>`, `<dl>` and `<figcaption>` arrive as plain paragraphs, and so does a warning box marked only by its class.
 
 ## An example
 
@@ -74,14 +75,26 @@ npm install app@2.4
 
 The menu, footer, stylesheet and title are gone, and the wrapped line is joined.
 
+## Clearing a saved page first
+
+A page saved from a browser is mostly not the article. Around it sit a masthead, menus, a cookie notice, a newsletter form, related links, comments and a footer. The converter cannot tell these from paragraphs: it removes elements by tag name and nothing else. A menu in a `<nav>` goes; the same menu built from `<div>` elements is converted in full, in document order, and the article ends up somewhere in the middle of a long file. A masthead in a `<header>` comes through too.
+
+Three ways to hand over only the article:
+
+- **Name the element yourself.** With the page open in Chrome or Edge, run `copy(document.querySelector('main').outerHTML)` in the developer console, then paste the clipboard into the converter. Swap `main` for whichever selector wraps the article: `article`, `[role="main"]` and `.post-content` are worth trying. This copies the page as the browser built it, which matters on a site that renders in JavaScript: the file `curl` or `wget` fetches from one is an empty `<div>` and some script tags, and converts to nothing.
+- **Let the extension find it.** The [browser extension](/extension) works on the open page. It picks out the article, or takes only what you have selected, and writes link and picture addresses in full. On a page with no article to find, such as a dashboard or a search result, it converts the whole page.
+- **Delete it afterwards.** Convert the whole page and cut the menus out of the Markdown. That is fine for one page, and the same edit again for every page after it.
+
 ## Limits
 
 - `.html`, `.htm` or `.xhtml` files, or pasted HTML source, up to 10 MB at a time. Several files count together and become one document, with a `---` between them.
 - The file is converted in your browser, not uploaded. It reaches your account only if you sign in and press Save, and a saved document can be at most 4 MB.
 - The file is read as UTF-8, whatever its `<meta charset>` says: a Windows-1252 page loses its accented letters to replacement marks.
-- There is no article detection: cookie notices and sidebars come through. [How to convert HTML to Markdown](/blog/convert-html-to-markdown) shows how to clear them out first.
-- A code block needs a `<code>` alone in its `<pre>`, with no whitespace around it, and takes its language only from a `language-…` class. A bare `<pre>` becomes unescaped text whose line breaks vanish when rendered.
-- Merged cells are not spread: a `colspan` or `rowspan` cell takes one place and the rest of the row moves left. Nested tables flatten, and a `<br>` in a cell runs its words together.
+- There is no article detection: cookie notices and sidebars come through unless you clear them out first, as above.
+- Addresses are copied, not resolved. A link or a picture at `/img/diagram.png` arrives with exactly that path, which now points from wherever the Markdown is kept instead of from the site it came from.
+- A code block needs a `<code>` alone in its `<pre>`, with no whitespace around it, and takes its language only from a `language-…` class on that `<code>`. The `<span>` elements a syntax highlighter wraps around each word do no harm: only the text inside them is kept. A bare `<pre>` becomes unescaped text whose line breaks vanish when rendered.
+- Merged cells are not spread: a `colspan` or `rowspan` cell takes one place and the rest of the row moves left. Nested tables flatten, and a `<br>`, a list or a second paragraph in a cell runs its words together.
+- Markup shown as text is decoded with the other entities, so `&lt;script&gt;` arrives as a real `<script>` tag. A renderer that allows raw HTML will treat it as one: Markdown made from a page you did not write should be sanitised where it is rendered.
 - A list inside a numbered item is indented two spaces, fewer than CommonMark needs, so it does not nest.
 
 ## Questions

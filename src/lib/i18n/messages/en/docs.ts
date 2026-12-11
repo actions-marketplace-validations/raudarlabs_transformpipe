@@ -30,7 +30,7 @@ export const docs: Content['docs'] = {
   history: {
     title: 'History',
     summary:
-      'Folders in a tree beside the list, with drag and drop and a right-click menu; search, sortable columns, and a chip per conversion. Rows can be merged, moved, downloaded in any format, or deleted in bulk.',
+      'Folders in a tree beside the list, with drag and drop and a right-click menu; search, sortable columns, and a menu of conversions. Rows can be merged, moved, downloaded in any format, or deleted in bulk.',
   },
   folders: {
     title: 'Folders',
@@ -40,17 +40,17 @@ export const docs: Content['docs'] = {
   sharing: {
     title: 'Sharing',
     summary:
-      'A link anyone can open, or named addresses that ask the reader to sign in — for a document or a whole folder, which its reader can save to their own account. Revoking drops the token, so a link already sent stops working. A link can end on a date or ask for a password, and the Views tab lists every open.',
+      'A link anyone can open, or named addresses that ask the reader to sign in — for a document or a whole folder, which its reader can save to their own account. Revoking drops the token, so a link already sent stops working. A link can end on a date or ask for a password, and the Views tab lists its recent opens.',
   },
   account: {
     title: 'Account',
     summary:
-      'Google sign-in, the theme, and API keys — shown once, stored as a hash, and unable to reach the account or the keys themselves.',
+      'Sign-in with Google or an email address, the theme, and API keys — shown once, stored as a hash, and unable to reach the account or the keys themselves.',
   },
   api: {
     title: 'API',
     summary:
-      'Every endpoint under /api/v1, what each returns, and what the error statuses mean.',
+      'The endpoints under /api/v1, what each returns, and what the error statuses mean.',
   },
   webhooks: {
     title: 'Webhooks',
@@ -65,7 +65,7 @@ export const docs: Content['docs'] = {
   action: {
     title: 'GitHub Action',
     summary:
-      'Publishes the Markdown a pull request changed and comments the links on it. Every input, and the two permissions it needs.',
+      'Publishes the Markdown a pull request changed and comments the links on it. Its inputs, and the two permissions it needs.',
   },
   assistant: {
     title: 'MCP',

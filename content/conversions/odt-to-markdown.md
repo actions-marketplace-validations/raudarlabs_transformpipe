@@ -71,7 +71,7 @@ Drop the `.odt` here, check the preview and press Download .md. `notes.odt` come
 
 ### Are footnotes kept?
 
-Yes, as Markdown footnotes, which the preview renders as numbered notes. Not every Markdown tool shows them: [Markdown footnotes](/blog/markdown-footnotes-support) lists which ones do.
+Yes, as Markdown footnotes, which the preview renders as numbered notes. Not every Markdown tool shows them: [Markdown footnotes](/blog/commonmark-gfm-and-the-flavours) lists which ones do.
 
 ### Why is my file name at the top as a heading?
 

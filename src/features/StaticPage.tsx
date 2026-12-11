@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { AppBreadcrumbs } from '@/components/AppBreadcrumbs';
 import { IssueForm } from '@/components/IssueForm';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { AUTHOR } from '@/lib/author';
 import { crumbsForStaticPage } from '@/lib/breadcrumbs';
 import { useConsent } from '@/lib/consent';
 import { formatDate } from '@/lib/format';
@@ -75,6 +77,16 @@ export function StaticPage({ page, onGoToConverter }: StaticPageProps) {
   const sections = page.alsoAfter
     ? [...words.sections, ...borrowed]
     : [...borrowed, ...words.sections];
+
+  /*
+   * An article's byline links to `/about#author`. The browser looks for the anchor before React
+   * has drawn the card, finds nothing and stays at the top, so the page goes there itself.
+   */
+  useEffect(() => {
+    if (page.id === 'about' && window.location.hash === `#${AUTHOR.anchor}`) {
+      document.getElementById(AUTHOR.anchor)?.scrollIntoView();
+    }
+  }, [page.id]);
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8">
@@ -223,6 +235,51 @@ export function StaticPage({ page, onGoToConverter }: StaticPageProps) {
           </section>
         ))}
       </div>
+
+      {/*
+        * Who writes the articles, under "Who builds it": the card an article's byline links to.
+        * The record is `src/lib/author.ts`; the prerenderer draws the same card from it.
+        */}
+      {page.id === 'about' && (
+        <section
+          id={AUTHOR.anchor}
+          className="flex scroll-mt-24 flex-col gap-4 rounded-xl border border-stroke bg-surface-card2 p-5"
+        >
+          <Typography variant="h2" weight="semibold" textColor="primary" className="text-base">
+            {t('author.heading')}
+          </Typography>
+
+          <div className="flex items-start gap-4">
+            <img
+              src={AUTHOR.image}
+              alt={AUTHOR.name}
+              width={72}
+              height={72}
+              className="size-[72px] shrink-0 rounded-full object-cover"
+            />
+
+            <div className="flex flex-col gap-1.5">
+              <Typography variant="span" weight="semibold" textColor="primary" className="text-sm">
+                {AUTHOR.name}
+              </Typography>
+              <Typography variant="span" textColor="light" className="text-xs">
+                {t('author.role')}
+              </Typography>
+              <Typography variant="p" textColor="secondary" className="text-sm leading-relaxed">
+                {t('author.bio')}
+              </Typography>
+              <a
+                href={AUTHOR.linkedin}
+                target="_blank"
+                rel="me noreferrer noopener"
+                className="w-fit text-brand-tertiary text-sm underline underline-offset-2"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/*
         * The questions, in the same accordion as the front page's.

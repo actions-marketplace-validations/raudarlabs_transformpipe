@@ -56,11 +56,11 @@ Als `orders.csv` gespeichert, wird daraus die Überschrift `# orders` und diese 
 
 ### Wie kann ich CSV in eine Markdown-Tabelle umwandeln?
 
-Laden Sie die Datei hoch oder fügen Sie ihren Text ein: Aus einer Tabellenkalkulation kopierte Zellen kommen durch Tabulatoren getrennt an, und die Tabulatoren werden erkannt. Die Hauptschaltfläche lädt eine `.md`-Datei herunter, das Menü daneben bietet HTML, Word und reinen Text. [CSV in eine Markdown-Tabelle umwandeln](/blog/convert-csv-to-markdown-table) geht die Dateien durch, bei denen meistens etwas schiefgeht.
+Laden Sie die Datei hoch oder fügen Sie ihren Text ein: Aus einer Tabellenkalkulation kopierte Zellen kommen durch Tabulatoren getrennt an, und die Tabulatoren werden erkannt. Die Hauptschaltfläche lädt eine `.md`-Datei herunter, das Menü daneben bietet HTML, Word und reinen Text.
 
 ### Wie sieht eine Markdown-Tabelle aus?
 
-Eine Kopfzeile, eine Trennzeile aus Bindestrichen und danach eine Zeile je Datensatz, mit Pipes zwischen den Zellen. Tabellen stammen aus GitHub Flavored Markdown, nicht aus dem Kern von CommonMark; ein streng an CommonMark gebundener Renderer zeigt die Pipes deshalb als Text. [Markdown-Tabellen, die eine Konvertierung überstehen](/blog/markdown-tables-that-survive-conversion) beschreibt jede Art, auf die eine Tabelle bricht.
+Eine Kopfzeile, eine Trennzeile aus Bindestrichen und danach eine Zeile je Datensatz, mit Pipes zwischen den Zellen. Tabellen stammen aus GitHub Flavored Markdown, nicht aus dem Kern von CommonMark; ein streng an CommonMark gebundener Renderer zeigt die Pipes deshalb als Text.
 
 ### Kommt der Konverter mit Semikolons, Tabulatoren und Kommas in Anführungszeichen zurecht?
 

@@ -79,7 +79,7 @@ Pour le lire, utilisez une application de lecture comme Apple Books ou Calibre ;
 
 ### Les chapitres seront-ils dans le bon ordre ?
 
-Oui. L’ordre vient de la spine, le seul endroit où un EPUB l’indique, et les noms de fichiers sont ignorés. [Convertir un EPUB en Markdown](/blog/convert-epub-to-markdown) explique pourquoi on ne peut pas se fier à ces noms.
+Oui. L’ordre vient de la spine, le seul endroit où un EPUB l’indique, et les noms de fichiers sont ignorés.
 
 ### Que deviennent les notes de bas de page ?
 

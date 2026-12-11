@@ -63,7 +63,30 @@ The page takes `.xlsx` only: `.xls`, `.xlsm` and `.ods` are refused, so save a c
 
 A title or blank row above the column names becomes the header, and data that starts lower down or further right keeps the empty rows and columns before it. Delete them before converting; empty rows and columns after the data are dropped.
 
-Signed in, a document you save can hold up to 4 MB of Markdown. Opening an `.xlsx` without Excel is covered in [how to open an .xlsx file](/how-to/open-xlsx), and what CSV and copy and paste lose instead in [Excel to Markdown table: every route](/blog/convert-excel-to-markdown-table).
+Signed in, a document you save can hold up to 4 MB of Markdown. Opening an `.xlsx` without Excel is covered in [how to open an .xlsx file](/how-to/open-xlsx).
+
+## Merged cells
+
+A Markdown table cannot span columns or rows: every row is one line, and the header row fixes the number of columns. So a `2026` header merged across the `Q1`, `Q2` and `Q3` columns comes out as `2026` and two empty cells, and the columns under those have no name. Mend it in a copy of the workbook before converting:
+
+- **Unmerge and fill.** Turn off Merge & Centre and repeat the label across or down.
+- **Move a title out of the table.** A cell merged across the whole width is nearly always a title. Delete that row and type it as a heading above the table afterwards.
+- **Split it in two.** Two merged groups of columns are usually two tables set side by side for printing. On separate sheets, each becomes its own table.
+
+## The same workbook saved as CSV
+
+Saving the sheet as CSV in Excel and dropping that file on the [CSV converter](/csv-to-markdown) gives a different table, because Excel writes what each cell shows and this page reads what it stores.
+
+| In the workbook | From the `.xlsx`, on this page | From a CSV saved by Excel |
+| --- | --- | --- |
+| `2.3456` shown to two decimals | `2.3456` | `2.35` |
+| A date | An ISO date | The cell's own format in the locale's order, so `03/09/2026` is September to one reader and March to another |
+| Several sheets | Every sheet with a filled row | The active sheet only |
+| Accented and non-Latin text | Kept | Kept by `CSV UTF-8`. Plain `CSV (Comma delimited)` writes the system's ANSI code page: a character outside it is replaced for good, usually with a question mark, and the CSV converter reads the file as UTF-8, so the accented letters that did fit are lost there too |
+
+Neither route brings back what Excel changed when the value was typed. `00417` entered in a General cell became the number 417, and the zeros were never in the file. Excel keeps 15 significant digits, so a 16-digit card or account number has a zero in place of its last digit. Format the column as Text before the values go in, or start each one with an apostrophe; that only helps values entered afterwards.
+
+For a range and not a whole sheet, copy the cells and paste them into the CSV converter: Excel puts them on the clipboard as tab-separated text, again as displayed.
 
 ## Questions
 

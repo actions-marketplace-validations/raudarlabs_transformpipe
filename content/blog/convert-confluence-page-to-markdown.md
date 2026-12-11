@@ -8,13 +8,9 @@ keywords: confluence to markdown, convert confluence page to markdown, confluenc
 
 Confluence has an Export button, several formats behind it, and none of them are Markdown. That is not an oversight: a Confluence page is not stored as Markdown, or as anything close to it. It is stored in Confluence's own storage format — XHTML-based markup with two custom namespaces layered on top for macros and resource references — and every export format Confluence offers is a rendering of that storage format into something else. Getting to Markdown means picking one of those renderings and converting it a second time.
 
-The practical consequence is that "convert Confluence to Markdown" is always a two-step job: export in a format that keeps enough structure to be worth converting, then run a real HTML-to-Markdown conversion over what came out. Skipping straight to Word or PDF throws away the structure before the second step has anything to work with.
+So "convert Confluence to Markdown" is always a two-step job: export in a format that keeps enough structure to be worth converting, then run a real HTML-to-Markdown conversion over what came out. The format to pick is the space's HTML export: the storage format is XHTML-based, so that export keeps headings, lists, tables and links as real markup a converter can read. A PDF has no structure left for the second step to work with, and a Word export recovers worse.
 
-### TL;DR
-
-**HTML is the only export worth converting.** Confluence's storage format is XHTML-based, so a space's HTML export keeps headings, lists, tables and links as real markup a converter can read — Word and PDF exports of the same content compress into styling that recovers worse. Space export needs space-admin permission and only exports what your own account can already see, unless a site admin runs it, which exports everything regardless of visibility (checked on support.atlassian.com, 14 September 2026). Whatever comes out, convert it with [an HTML to Markdown conversion](/html-to-markdown) rather than a script that strips tags with regular expressions — Confluence's HTML is dense with `mso`-style attributes and macro wrapper `div`s that a naive stripper leaves behind as visible noise. For a whole space merged into one readable document, [TransformPipe's Confluence → Markdown conversion](/confluence-to-markdown) takes the HTML export zip directly and produces one document with a table of contents, no directory walk required.
-
-What none of the routes below recover: a macro that ran a live query — a Jira issue macro, an included page — comes back as whatever it happened to show on export day, not a query. Page comments never make it into an HTML or PDF export. And in-page anchors change, because Confluence generates heading ids that include the page title, so a link written against the old id format stops resolving the moment a different renderer writes ids its own way.
+What none of the routes below recover: a macro that ran a live query — a Jira issue macro, an included page — comes back as whatever it happened to show on export day, not a query. Page comments are never included in a PDF export. And in-page anchors change, because Confluence generates heading ids that include the page title, so a link written against the old id format stops resolving the moment a different renderer writes ids its own way.
 
 ## Why there is no native Markdown export
 
@@ -22,7 +18,7 @@ A Confluence page's content lives in what Atlassian calls storage format: techni
 
 So Confluence's export menu offers renderings of the storage format instead: Word, PDF, HTML, XML, and CSV for a space. Every one of them is what the storage format looks like once rendered, at whatever fidelity that export format supports, and Markdown is reached by converting one of those renderings a second time.
 
-## Quick comparison: the export formats, and what survives each
+## The export formats, and what survives each
 
 | Export | Scope | Permission needed | What comes out | Worth converting to Markdown? |
 | --- | --- | --- | --- | --- |
@@ -33,27 +29,25 @@ So Confluence's export menu offers renderings of the storage format instead: Wor
 | Space export, CSV | Whole space | Space admin | Content as CSV rows, attachments and comments included by default | No — flattens structure a Markdown conversion needs |
 | A Marketplace app | Page, tree, or space, depending on the app | Whatever the app requires | Markdown directly, in the app's own shape | Sometimes — check the current listing; several free options exist |
 
-Every scope and permission claim in that table is from Atlassian's own documentation: HTML, XML and CSV exist only as space-level exports and need space-admin permission, and "only content that is visible to you will be exported" for a space admin's own export — a site admin running the same CSV or XML export gets everything, visibility restrictions included (checked on support.atlassian.com, 14 September 2026). Blog posts are left out of a space's PDF and HTML export, and comments are never included in a PDF export, both according to the same page.
+Every scope and permission claim in that table is from Atlassian's own documentation: HTML, XML and CSV exist only as space-level exports and need space-admin permission, and "only content that is visible to you will be exported" for a space admin's own export. Atlassian states one exception, and only for CSV and XML: a site admin running either of those gets everything, visibility restrictions included. It states none for the HTML export (checked on support.atlassian.com, 14 September 2026). Blog posts are left out of a space's PDF and HTML export, and comments are never included in a PDF export, both according to the same page.
 
 ## Space export to HTML — the route that keeps structure
 
 From the space sidebar, More actions, Space settings, General, Export space, choose HTML. What comes back is a zip: one HTML file per page, an attachments folder, and an index file listing the pages.
 
-| Pros | Cons |
-| --- | --- |
-| Real markup — headings, lists, tables and links survive as elements, not as rendered pixels | Requires space-admin permission; a page author without it cannot run this export themselves |
-| Attachments are packaged alongside the pages that use them | The page hierarchy lives only in the index file — filenames are flat, so folders have to be rebuilt from it if you want them |
-| Works offline once downloaded — no ongoing dependency on Confluence being reachable | Macros render to whatever HTML they produced on export day, not to anything Markdown understands |
+What it keeps is real markup: headings, lists, tables and links survive as elements, not as rendered pixels. Attachments are packaged alongside the pages that use them, and once the zip is downloaded nothing depends on Confluence being reachable. The export is part of Confluence itself, so it costs nothing extra.
 
-**Price:** free — the export is part of Confluence itself, and every converter worth running on the far side is free too.
+What it does not give you:
 
-**Technical details.** The exported filenames are machine-generated and not human-readable, so identifying which file is which page means reading the index rather than the directory listing. Heading anchors are Confluence's own generated ids, which include the page title as part of the id string — a link written against `#PageTitle-Heading` breaks the moment a different HTML-to-Markdown converter generates a plain `#heading` slug instead, because the two id schemes do not match.
+- It requires space-admin permission; a page author without it cannot run this export themselves.
+- The files sit flat in the zip under names the export generates, commonly with a numeric page id in them. The page hierarchy is in the index file and in the breadcrumbs each page carries, so folders have to be rebuilt from one of those if you want them.
+- Macros render to whatever HTML they produced on export day, not to anything Markdown understands.
 
-**Who is this for?** Anybody converting more than a couple of pages, and specifically anybody who needs the result to be more than a snapshot — HTML is the one export format dense enough that a real conversion can recover tables, links and lists rather than a paragraph of run-together text.
+This is the route for anybody converting more than a couple of pages, and for anybody who needs the result to be more than a snapshot — HTML is the one export format dense enough that a real conversion can recover tables, links and lists rather than a paragraph of run-together text.
 
 ## Converting the HTML: a real parser, not a regex
 
-Once the HTML is out, the second step is an ordinary HTML-to-Markdown conversion — [the same job](/html-to-markdown) as converting any saved web page — with one Confluence-specific wrinkle: the markup is dense with `mso-`-prefixed inline styles and macro wrapper `div`s that a naive tag-stripping script leaves behind as visible junk in the output. A real HTML parser that builds a tree and walks it, rather than a sequence of string replacements, is the difference between clean Markdown and a paragraph full of stray class names.
+Once the HTML is out, the second step is an ordinary HTML-to-Markdown conversion — the same job [an HTML to Markdown converter](/html-to-markdown) does on any saved web page — with one Confluence-specific wrinkle: the markup is dense with macro wrapper `div`s. A real HTML parser that builds a tree and walks it, rather than a sequence of string replacements, is what keeps those wrappers out of the output. For a script of your own, [Turndown and the other HTML-to-Markdown libraries](/blog/turndown-and-html-to-markdown-libraries) are compared separately.
 
 | What the macro rendered to | What a converter sees | After conversion |
 | --- | --- | --- |
@@ -68,7 +62,7 @@ Once the HTML is out, the second step is an ordinary HTML-to-Markdown conversion
 
 The attachments row is the one worth checking before publishing anything. Those links point at Confluence's own download endpoint, which expects you to be signed in — a page that looks complete while you are logged into Confluence has broken image boxes for anyone who is not, and a space export packages the actual files into the zip specifically so the converter can rewrite those links to point at the local copies instead of leaving them pointed at a session-gated URL.
 
-**What the raw HTML actually looks like.** A note panel is not a `<blockquote>` — it is closer to this, trimmed of the attributes a naive stripper leaves behind:
+A note panel in the export is not a `<blockquote>`. It is closer to this, with its other attributes trimmed:
 
 ```html
 <div class="confluence-information-macro confluence-information-macro-note">
@@ -85,79 +79,59 @@ A tag-stripping regex over that produces a paragraph plus a stray empty line whe
 
 Confluence generates a heading's id from the page title and the heading text combined, so two pages with an identically worded heading do not collide, and an in-page link is written against that full id. A converter that generates ids the ordinary way — lower-cased heading text, spaces turned to hyphens, nothing else — produces a different id for the same heading, so any link written as `#PageTitle-SectionName` stops resolving even though the section itself converted perfectly. The fix is mechanical once you know to look for it: after conversion, rewrite in-page links against the new heading's own generated id rather than assuming the old one survived.
 
-## Upload the export zip directly, merged into one document
+## Dropping the export zip on a converter: a folder of pages, or one document
 
-For a space where the destination was always one readable document rather than a directory of files with a working page-tree structure, [TransformPipe's Confluence → Markdown conversion](/confluence-to-markdown) takes the space's HTML export zip as it comes out of Confluence, converts each page's HTML with the same converter behind the HTML-to-Markdown page, and merges every page in order into one document with a generated table of contents.
+The second step can also be run on the zip as a whole. [TransformPipe's Confluence to Markdown conversion](/confluence-to-markdown) is this site's own tool, and it comes here in the order of the route, not as a ranking: it takes the space's HTML export zip as it comes out of Confluence, up to 250 MB, and converts each page with the same converter that is behind the HTML-to-Markdown page.
 
-| Pros | Cons |
-| --- | --- |
-| No directory walk, no index file to read by hand | Produces one document — not the shape you want if each page needs to stay its own file with its own URL |
-| Every page in order, with a table of contents built for you, and an attachment that is a picture carried into the document rather than left pointing at `/download/attachments/` | Does not reconstruct the page tree — nothing does that without deciding where files will live — and an attachment that is not a picture keeps the link it had |
-| Runs in the browser; the zip is not uploaded when signed out | Macro losses are identical to any other HTML-to-Markdown route, because the source HTML is the same either way |
+Since 15 October 2026 the result is a folder of pages by default: a Markdown document per page and a subfolder per section, with the section's own page first inside it. The folders are read from each page's breadcrumbs. Before that date an export became one merged document, and **One document** is still there as a choice: every page joined into one file under a contents list of titles.
 
-**Price:** free, runs locally.
+What it does with the things in the macro table above:
 
-**Who is this for?** A space being archived, a wiki handed off as a single document, or any case where a person reading the result cares about the content in order more than about each page keeping a URL of its own.
+- A link to a heading, including each entry a contents macro generated, is rewritten from Confluence's id to the heading's GitHub-style slug.
+- In a folder of pages, a link to another page of the space points at that page — its file, in the downloaded .zip. In one document those links keep the export's file names, which lead nowhere outside it.
+- A picture under `attachments/` is carried inside the page, within an allowance: nearly 4 MB of pictures for each page in a folder of pages, none over 1 MB encoded, and 2 MB shared across one document.
+- An attachment that is not a picture, a PDF for instance, is not carried. In a folder of pages its link becomes its name.
+- No macro has a rule of its own, so the losses are those of any other HTML-to-Markdown route: an info panel arrives as its paragraphs. Code becomes a fenced block only where the export has `<code>` inside `<pre>`; a bare `<pre>` arrives as plain lines.
+- Pages are ordered by file name, `index.html` first, not by Confluence's page tree, and some of the page frame comes across with the content, such as an author line or a "Document generated by Confluence" line.
+
+It is free and runs in the browser: nothing is uploaded until you sign in and save. A folder of pages downloads as a .zip of Markdown files; one document can also be downloaded as HTML, Word or plain text.
+
+A folder of pages suits a space that is moving somewhere each page keeps an address of its own. One document suits a space being archived or a wiki handed off, where a person reading the result cares about the content in order more than about each page keeping a URL.
 
 ## A Marketplace app, if Markdown export fits your workflow better
 
-Several apps on the Atlassian Marketplace export a page, a page tree, or a whole space directly to Markdown, with free options available alongside paid ones (checked on marketplace.atlassian.com, 14 September 2026) — the category exists and changes often enough that naming a specific app here would be stale within a year, which is exactly why the export-then-convert route above is worth knowing regardless: it depends on nothing but Confluence's own built-in export and a converter, neither of which is a subscription that can change its pricing or get pulled from a marketplace listing.
+Several apps on the Atlassian Marketplace export a page, a page tree, or a whole space directly to Markdown from inside Confluence, with no intermediate HTML export. The export-then-convert route above is worth knowing regardless: it depends on nothing but Confluence's own built-in export and a converter, neither of which is a subscription that can change its pricing or get pulled from a marketplace listing.
 
-| Pros | Cons |
-| --- | --- |
-| Direct Markdown, no separate HTML-conversion step | Adds a Marketplace app to the site, which someone has to approve and maintain |
-| Some preserve folder hierarchy in the output automatically | Free tiers and feature sets change; check the current listing rather than trusting an old review |
-| Can be faster for a one-off single-page export | A paid tier is often needed for a whole space rather than one page |
+Whether an app is free is said by the word above the button. A listing headed **Free app** is free; one headed **Try it free** is a trial with a price on the pricing tab. Both were present in this category when checked. Listed as free apps: "Markdown Exporter for Confluence (API, Bulk & Attachments)" from Yamuno Software US, and "Markdown | Source Editor | Markdown Exporter (FREE)" from Agilva Solutions. Listed as Try it free: "Easy Markdown Exporter for Confluence" from AppLiger, "Markdown Exporter for Confluence" from Narva Software, "Export to Markdown for Confluence Cloud" from Atly Apps, and "Instant Markdown Exporter for Confluence" from Philip Lindner, which states a 30-day free trial (all checked on marketplace.atlassian.com, 14 September 2026).
 
-**Who is this for?** A team that already installs Marketplace apps freely and wants Markdown in one step, rather than an export-and-convert pipeline they maintain themselves.
+Listings, vendors and pricing in this category change often, so read the current listing rather than the names above, and confirm the scope too: an app that exports one page free is a different product from one that exports a space.
+
+What an app gives you is Markdown directly, with no separate HTML-conversion step. Some preserve the folder hierarchy in the output automatically, and for a one-off single-page export an app can be faster. Against that, it adds a Marketplace app to the site, which an administrator has to install and someone has to maintain, and a paid tier is often needed for a whole space rather than one page.
+
+It fits a team that already installs Marketplace apps freely and wants Markdown in one step, rather than an export-and-convert pipeline they maintain themselves.
 
 ## The Confluence Server and Data Center difference
 
-Everything about the export dialog above describes Confluence Cloud. Server and Data Center instances have the same underlying storage format and the same category of HTML space export, but the exact menu path and the exact permission model differ by version, and — since there is no scripted API push equivalent to Jira's Automation on these instances by default — reaching for a Marketplace app (ScriptRunner is a common choice on Server/Data Center specifically) is more often the practical route to anything beyond the built-in export dialog. If your instance is Server or Data Center, check the export options under your own admin console rather than assuming the Cloud menu path applies unchanged.
+Everything about the export dialog above describes Confluence Cloud. Server and Data Center instances have the same underlying storage format and the same category of HTML space export, but the exact menu path and the exact permission model differ by version, and — since there is no scripted API push equivalent to Jira's Automation on these instances by default — reaching for a Marketplace app (ScriptRunner is a common choice on Server/Data Center specifically) is more often the route to anything beyond the built-in export dialog. If your instance is Server or Data Center, check the export options under your own admin console rather than assuming the Cloud menu path applies unchanged.
 
-## How to choose
+## Before converting a whole space
 
-1. **Confirm HTML export is available to you before planning around it.** It needs space-admin permission; if you do not have it, the practical first step is asking whoever does, not searching for a workaround.
-2. **Decide whether the destination is separate files or one document.** Separate files with their own URLs wants the export-then-convert pipeline, kept as one file per page. One document wants the merge route.
+1. **Confirm HTML export is available to you before planning around it.** It needs space-admin permission; if you do not have it, the first step is asking whoever does, not searching for a workaround.
+2. **Decide whether the destination is separate files or one document.** Links between pages and the room for pictures differ between the two, as the section on the export zip describes.
 3. **Check for macros that were live queries before converting anything.** A Jira issue macro or a page-tree macro renders to a snapshot; if the live version matters, note it separately before the export captures a frozen copy.
 4. **Read one converted page fully before trusting the rest.** Attachment links, heading anchors and macro-rendered `div`s are the three things that look fine in a diff and wrong when actually read.
 
-If the blocker turns out to be cost rather than mechanics — which Marketplace listings are actually free rather than free to try, and which routes need an administrator at all — [the free Confluence converters compared](/blog/free-confluence-to-markdown-converter) answers that separately.
+### What to check on a sample before a thousand pages
 
-## Conclusion
+At ten pages the repairs are made by hand. At a thousand they become a script, and what the script has to handle is found on a sample. Pick six pages, not one, and pick them deliberately: the longest page, the most-linked page, the one with the most images, one table-heavy page, one that leans on macros, and one written by whoever in the team uses Confluence most unusually. Take all six through the whole path and check each against this list:
 
-Confluence to Markdown is a two-step conversion wearing the name of a one-step export: pick the HTML output, because it is the only one dense enough to convert well, then run a real HTML-to-Markdown pass over it rather than a script of string replacements. What survives is everything the storage format expressed as static structure — headings, lists, tables, links; what does not is anything that was a macro's live behaviour rather than its rendered output on the day you exported. For a whole space meant to become one document, skip the directory walk and hand the export zip to a converter that merges it directly. [How Notion and Obsidian compare](/blog/markdown-from-notion-obsidian-and-confluence) on the same export-then-repair problem is worth reading if Confluence is not the only source in play.
+- **Links.** Internal ones first: they still point at the live Confluence site or at file names that are gone.
+- **Images.** Open the converted file from somewhere other than the export folder.
+- **Tables.** Merged cells and nested content have no Markdown form; they arrive flattened or missing.
+- **Panels.** Pick one replacement, a blockquote with a bold lead-in, and use it everywhere.
+- **Code blocks.** Check the language hints came through.
+- **Anchors.** Click every in-page link, including the ones a contents macro generated.
+- **Encoding.** Non-breaking spaces, soft hyphens and smart quotes travel invisibly and break searches and diffs.
+- **Collisions.** If a script renames the files, two pages that became one file name are a silent data loss, and the only symptom is a file with the wrong contents in it.
 
-## FAQ
-
-### Can I export a Confluence page directly to Markdown?
-
-Not with anything built into Confluence. Every native export — Word, PDF, HTML, XML, CSV — is a different rendering of the page's own storage format, and none of them is Markdown; getting there means converting one of those exports a second time, or installing a Marketplace app that does the two steps for you.
-
-### Which Confluence export format should I convert?
-
-HTML. It is the only export dense enough to keep headings, lists, tables and links as real markup rather than flattened text or rendered pixels, which is what an HTML-to-Markdown converter needs to do a good job.
-
-### Do I need to be a space admin to export a Confluence space?
-
-Yes, for HTML, XML and CSV space-level exports specifically — a single page's Word or PDF export only needs the access you already have to read that page. If you are not a space admin, exporting a whole space means asking someone who is.
-
-### What happens to Jira issue macros and other live content when I export?
-
-They freeze. A Jira issue macro, a page-tree display, an included excerpt — each one exports as whatever it happened to render on export day, a snapshot rather than a query, and nothing about the export format keeps it live.
-
-### Why do my converted images show as broken links?
-
-Because Confluence's inline attachment links point at `/download/attachments/...` URLs that expect an active, signed-in session. A space export packages the actual attachment files into its zip for this reason — the fix is rewriting the links to point at those local files, not to the original Confluence URLs.
-
-### Can I convert a Confluence page without uploading it anywhere?
-
-Yes, if the converter runs in your browser rather than sending the file to a server — worth confirming for anything that should not leave your machine, by watching the network panel while converting.
-
-### Why do in-page links break after I convert a Confluence page?
-
-Because Confluence generates heading ids from the page title and the heading text together, and a standard HTML-to-Markdown converter generates a plainer id from the heading text alone. The section still converted correctly — only the id changed — so the fix is rewriting the link against the new id, not re-converting the content.
-
-### Is Confluence Server or Data Center different from Cloud for this?
-
-The storage format and the HTML export are the same idea on both, but the exact menu path, permission model and available Marketplace apps differ by version and edition. Server and Data Center more often lean on a Marketplace app such as ScriptRunner for anything beyond the built-in export dialog, since there is no Cloud-style Automation rule to fall back on.
+Whatever fails on the sample is what the script has to handle; whatever the script cannot handle is what somebody fixes by hand, and you now know how many pages that is.

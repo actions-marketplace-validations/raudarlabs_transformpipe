@@ -1,110 +1,41 @@
 import type { Locale } from './i18n/locales';
+import { offeredToSearch } from './search-locales';
 
 /*
- * Which article pages are offered to search, decided from what search did with them.
+ * Which article pages are offered to search.
  *
- * On 4 November 2026 Search Console showed impressions down from about 160 a day to about 20, and
- * the articles that had carried the site marked "crawled, currently not indexed" without being
- * crawled again: a judgement of the whole site, not an error on a page (content/gsc/2026-11-04.md).
- * Some 350 articles in five languages had gone out within weeks on a site two months old, which is
- * the pattern Google is strictest about. So, from that day, a page has to have earned its place.
+ * The blog was reset on 10 December 2026. Some 350 articles in five languages had gone out within
+ * two weeks of the site's launch, to one template and with dates earlier than the site itself, and
+ * on 28 October Google stopped showing the site (content/gsc/2026-11-12.md, 2026-12-07.md). On
+ * 4 November the weakest pages were given `noindex` and kept; that changed nothing, because what
+ * was judged was the site.
  *
- * - An English article is indexed unless it is listed below: the sixteen that had fewer than 20
- *   impressions and no click in the three months before (2026-08-04 to 2026-11-03), six of them
- *   with none at all.
- * - A translation is indexed only when it is listed below: the 57 that had at least 10
- *   impressions or a click of their own in the same three months. The other 223 had almost none.
+ * So fourteen English articles stay, to be rewritten one at a time with real runs behind them, and
+ * the other fifty-six and all 280 translations were removed: content/blog-disposition.json says
+ * where each address went, and vercel.json carries the redirects made from it.
  *
- * Every page stays readable at its address, keeps its links and is linked from the blog: it is
- * served `noindex, follow`, left out of the sitemap and out of the `hreflang` sets. A page goes back
- * into search by being made better (merged, sourced, rewritten), and then by moving it here, not
- * on a timetable. The monthly snapshot in content/gsc/ is where the evidence for that comes from.
+ * Both sets below are empty and kept on purpose, because the rule they express still holds:
+ *
+ * - An English article is indexed unless it is listed in `QUIET_ARTICLES`.
+ * - A translation is indexed only when `INDEXED_TRANSLATIONS` lists it and its language is offered
+ *   to search at all (src/lib/search-locales.ts). A translation is written after its English page
+ *   earns clicks and Search Console shows queries in that language, and it starts out of the index.
+ *
+ * A page that is out is served `noindex, follow`, and left out of the sitemap and of the
+ * `hreflang` sets.
  */
 
 /** English articles kept out of search. */
-export const QUIET_ARTICLES = new Set([
-  // No impressions at all.
-  'convert-markdown-to-html-online',
-  'how-to-open-md-file',
-  'markdown-to-html-in-javascript',
-  'static-site-generator-or-converter',
-  'ten-markdown-converters-compared',
-  'what-a-document-costs-an-assistant',
-  // Fewer than 20 impressions and no click.
-  'choosing-a-markdown-to-html-converter',
-  'convert-csv-to-markdown-table',
-  'convert-epub-to-markdown',
-  'convert-json-to-markdown-table',
-  'free-ai-document-summarizer',
-  'is-an-online-converter-safe',
-  'markdown-to-pdf',
-  'pictures-in-a-document-export',
-  'typora-alternatives',
-  'what-not-to-keep-from-a-docx',
-]);
+export const QUIET_ARTICLES = new Set<string>([]);
 
 /** Translations offered to search, as `<locale>/<slug>`. Any other translation is not. */
-export const INDEXED_TRANSLATIONS = new Set([
-  'de/code-blocks-in-markdown',
-  'de/convert-confluence-page-to-markdown',
-  'de/convert-docx-to-markdown',
-  'de/convert-html-to-markdown',
-  'de/convert-notion-export-to-markdown',
-  'de/free-obsidian-to-markdown-converter',
-  'de/front-matter-and-what-converters-do-with-it',
-  'de/markdown-escaping',
-  'de/markdown-footnotes-support',
-  'de/markdown-line-breaks-and-lists',
-  'de/markdown-to-html-in-python',
-  'de/markdown-to-word',
-  'de/markdown-vs-docx-for-documentation',
-  'de/markdown-vs-html',
-  'de/pictures-in-a-document-export',
-  'de/what-is-pandoc',
-  'es/best-online-document-converters',
-  'es/convert-confluence-page-to-markdown',
-  'es/convert-google-docs-to-markdown',
-  'es/convert-html-to-markdown',
-  'es/convert-notion-export-to-markdown',
-  'es/convert-powerpoint-to-markdown',
-  'es/converting-documents-with-an-api',
-  'es/free-ai-document-summarizer',
-  'es/free-obsidian-to-markdown-converter',
-  'es/front-matter-and-what-converters-do-with-it',
-  'es/how-to-open-md-file',
-  'es/markdown-escaping',
-  'es/markdown-line-breaks-and-lists',
-  'es/markdown-to-html-in-vs-code',
-  'es/markdown-to-word',
-  'es/markdown-vs-docx-for-documentation',
-  'es/markitdown-alternatives',
-  'es/merging-many-markdown-files',
-  'es/save-a-web-page-as-markdown',
-  'es/self-contained-html-explained',
-  'es/what-is-pandoc',
-  'es/what-not-to-keep-from-a-docx',
-  'fr/best-markdown-editors',
-  'fr/code-blocks-in-markdown',
-  'fr/convert-docx-to-markdown',
-  'fr/convert-google-docs-to-markdown',
-  'fr/converting-documents-with-an-api',
-  'fr/front-matter-and-what-converters-do-with-it',
-  'fr/markdown-footnotes-support',
-  'fr/markdown-line-breaks-and-lists',
-  'fr/markdown-to-html-in-python',
-  'fr/markdown-vs-html',
-  'fr/merging-many-markdown-files',
-  'fr/save-a-web-page-as-markdown',
-  'fr/self-contained-html-explained',
-  'it/markdown-footnotes-support',
-  'it/markdown-line-breaks-and-lists',
-  'it/markitdown-alternatives',
-  'it/pandoc-alternatives-for-markdown-to-html',
-  'it/self-contained-html-explained',
-  'it/what-is-pandoc',
-]);
+export const INDEXED_TRANSLATIONS = new Set<string>([]);
 
 /** Whether one article's page in one language is listed and indexed. */
 export function articleIndexedIn(slug: string, locale: Locale): boolean {
+  if (!offeredToSearch(locale)) {
+    return false;
+  }
+
   return locale === 'en' ? !QUIET_ARTICLES.has(slug) : INDEXED_TRANSLATIONS.has(`${locale}/${slug}`);
 }

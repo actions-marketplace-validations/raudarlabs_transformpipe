@@ -71,7 +71,7 @@ Se suelta el `.odt` en esta página, se revisa la vista previa y se pulsa Descar
 
 ### ¿Se conservan las notas al pie?
 
-Sí, como notas al pie de Markdown, que la vista previa muestra como notas numeradas. No todas las herramientas de Markdown las muestran: [notas al pie en Markdown](/blog/markdown-footnotes-support) indica cuáles lo hacen.
+Sí, como notas al pie de Markdown, que la vista previa muestra como notas numeradas. No todas las herramientas de Markdown las muestran: [notas al pie en Markdown](/blog/commonmark-gfm-and-the-flavours) indica cuáles lo hacen.
 
 ### ¿Por qué aparece el nombre del archivo arriba como encabezado?
 

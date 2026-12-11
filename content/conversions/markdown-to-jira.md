@@ -17,12 +17,12 @@ Jira's wiki markup looks like Markdown and reads differently: one asterisk is bo
 
 Nested lists repeat the marker, so a bullet under a numbered item is `#*`. Lines wrapped inside a paragraph are joined, so Jira does not break them where your editor did. A link to a heading in the document still jumps, to an `{anchor}` at the start of that heading, and footnotes become raised numbers.
 
-Brackets, braces and pipes are always backslashed, since each opens a link, a macro or a cell. A mark such as `*` or `-` is escaped only at the edge of a word, where Jira would act on it: `e-mail` stays, `-flag` becomes `\-flag`. Emoticons such as `(i)` are escaped so they stay text, and bold inside a word uses the braced form, `{*}un{*}believable`. Markdown's own rules are in [the escaping reference](/blog/markdown-escaping).
+Brackets, braces and pipes are always backslashed, since each opens a link, a macro or a cell. A mark such as `*` or `-` is escaped only at the edge of a word, where Jira would act on it: `e-mail` stays, `-flag` becomes `\-flag`. Emoticons such as `(i)` are escaped so they stay text, and bold inside a word uses the braced form, `{*}un{*}believable`.
 
 ## What is left behind
 
 - **Front matter** at the top of a note is removed, and **wikilinks** keep only their words.
-- **Pictures without a web address**, a relative path or one embedded in the file, become their description in italics, `_\[diagram\]_`, or nothing without one, since Jira cannot load them; see [images and links that still work](/blog/images-and-links-that-still-work).
+- **Pictures without a web address**, a relative path or one embedded in the file, become their description in italics, `_\[diagram\]_`, or nothing without one, since Jira cannot load them.
 - **Raw HTML** keeps its text and loses its tags and comments.
 - **A quote inside a quote** joins the outer one, because `{quote}` does not nest.
 - **Column alignment** in tables.

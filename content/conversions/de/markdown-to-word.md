@@ -96,8 +96,8 @@ Wandeln Sie es zuerst hier um und holen Sie die .docx dann mit Einfügen › Obj
 
 ### Ist das dasselbe wie Markdown in Word mit Pandoc?
 
-Nein. Pandoc ist ein Programm, das Sie installieren, und übernimmt die Formatvorlagen aus einer Referenz-.docx. Hier gibt es keine Vorlage, doch Überschriften, Text, Listen, Zitate, Tabellen und Fußnoten tragen die eingebauten Namen der Word-Formatvorlagen, sodass eine in Word angewandte Hausvorlage sie alle auf einmal umgestaltet. [Markdown zu Word](/blog/markdown-to-word) vergleicht Pandoc mit Referenzdokument und die anderen Wege.
+Nein. Pandoc ist ein Programm, das Sie installieren, und übernimmt die Formatvorlagen aus einer Referenz-.docx. Hier gibt es keine Vorlage, doch Überschriften, Text, Listen, Zitate, Tabellen und Fußnoten tragen die eingebauten Namen der Word-Formatvorlagen, sodass eine in Word angewandte Hausvorlage sie alle auf einmal umgestaltet.
 
 ### Sollte die Quelle Markdown oder .docx sein?
 
-Behalten Sie das Markdown als Original, wenn es in einem Repository liegt oder sich oft ändert, und schicken Sie die .docx an Leser, die in Word arbeiten. Deren Änderungen kommen nur zurück, wenn die .docx wieder umgewandelt wird. [Markdown oder Word für Dokumentation](/blog/markdown-vs-docx-for-documentation) geht die Entscheidung durch.
+Behalten Sie das Markdown als Original, wenn es in einem Repository liegt oder sich oft ändert, und schicken Sie die .docx an Leser, die in Word arbeiten. Deren Änderungen kommen nur zurück, wenn die .docx wieder umgewandelt wird.

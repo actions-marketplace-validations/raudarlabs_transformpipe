@@ -27,7 +27,7 @@ export const faq: Content['faq'] = [
   {
     question: 'Cosa si ottiene esattamente scaricando?',
     answer:
-      'Prima di tutto quello che la conversione ha prodotto: un file .html se la conversione era verso HTML, un file .md se era verso Markdown. La freccia accanto al pulsante tiene gli altri — Markdown, HTML, testo semplice, o la finestra di stampa per un PDF. L’HTML è un file solo con gli stili in linea: nessuno script, nessun carattere da scaricare, nessuna richiesta di alcun tipo, così si apre allo stesso modo su una macchina senza rete. Sulla carta passa sempre alla tavolozza chiara, perché una pagina scura in stampa è un muro d’inchiostro.',
+      'Prima di tutto quello che la conversione ha prodotto: un file .html se la conversione era verso HTML, un file .md se era verso Markdown. La freccia accanto al pulsante tiene gli altri — Markdown, Markdown per Obsidian, HTML, testo semplice, Word, Confluence, Jira, Slack, EPUB, o la finestra di stampa per un PDF. L’HTML è un file solo con gli stili in linea: nessuno script e nessun carattere da scaricare, così si apre allo stesso modo su una macchina senza rete; un’immagine collegata con un indirizzo web è l’unica cosa che chiede ancora alla rete. Sulla carta passa sempre alla tavolozza chiara, perché una pagina scura in stampa è un muro d’inchiostro.',
   },
   {
     question: 'Posso inviare un documento convertito a qualcuno?',

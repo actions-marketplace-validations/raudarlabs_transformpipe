@@ -4,10 +4,16 @@
  * half-translated or pointing at nothing fails the build rather than the page.
  *
  * - every conversion in shared/conversions.ts has an English guide and all four translations
- * - no H1 (the page has one), and the English headings in the agreed order
- * - 4 to 6 questions under the last heading
- * - English 400 to 800 words outside code, and each translation at least two thirds of that
+ * - no H1 (the page has one), and "Questions" as the last heading, which is where the page and
+ *   its FAQ markup read them from (src/lib/guide-questions.ts)
+ * - 4 to 6 questions under it, and the same number in every translation
+ * - each translation at least half the English length
  * - at most 3 links, every one to a page that exists, and the product named at most twice
+ *
+ * Until 10 December 2026 every guide also had the same five headings in the same order and 400 to
+ * 800 words. A hundred guides went out to that skeleton in one commit, which is the shape the
+ * blog was removed for. A guide now has the sections its format needs: when the useful part of a
+ * removed article moved here, it came as a section of its own, in English first.
  *
  * See src/lib/conversion-guides.ts for why the guides exist.
  */
@@ -16,7 +22,7 @@ import { join } from 'node:path';
 
 const ROOT = 'content/conversions';
 const LOCALES = ['de', 'fr', 'es', 'it'];
-const HEADINGS = ['What comes across', 'What is left behind', 'An example', 'Limits', 'Questions'];
+const LAST_HEADING = 'Questions';
 
 const conversionsSource = readFileSync('shared/conversions.ts', 'utf8');
 const ids = [...conversionsSource.matchAll(/^\s*id: '([a-z-]+)',$/gm)].map((match) => match[1]);
@@ -101,11 +107,11 @@ for (const id of ids) {
 
   if (/^# /m.test(text)) problems.push(`${english}: has an H1`);
   if (/^---\r?\n/.test(raw)) problems.push(`${english}: has frontmatter`);
-  if (h2.join('|') !== HEADINGS.join('|')) {
-    problems.push(`${english}: headings are "${h2.join(' / ')}"`);
+  if (h2.at(-1) !== LAST_HEADING) {
+    problems.push(`${english}: the last heading is "${h2.at(-1)}", want "${LAST_HEADING}"`);
   }
+  if (h2.filter((one) => one === LAST_HEADING).length > 1) problems.push(`${english}: two "${LAST_HEADING}" headings`);
   if (asked < 4 || asked > 6) problems.push(`${english}: ${asked} questions, want 4 to 6`);
-  if (count < 400 || count > 800) problems.push(`${english}: ${count} words, want 400 to 800`);
   if ((text.match(/TransformPipe/g) ?? []).length > 2) problems.push(`${english}: names the product more than twice`);
   checkLinks(english, text);
 
@@ -118,14 +124,16 @@ for (const id of ids) {
     }
 
     const translated = withoutCode(readFileSync(file, 'utf8'));
-    const their = [...translated.matchAll(/^## (.+)$/gm)].length;
-    const theirAsked = [...translated.matchAll(/^### .+$/gm)].length;
+    /* The questions are the H3s under the last H2, as in English: an H3 elsewhere is not one. */
+    const theirLast = [...translated.matchAll(/^## .+$/gm)].at(-1);
+    const theirAsked = theirLast
+      ? [...translated.slice(theirLast.index).matchAll(/^### .+$/gm)].length
+      : 0;
 
     if (/^# /m.test(translated)) problems.push(`${file}: has an H1`);
-    if (their !== HEADINGS.length) problems.push(`${file}: ${their} H2 headings, want ${HEADINGS.length}`);
     if (theirAsked !== asked) problems.push(`${file}: ${theirAsked} questions, English has ${asked}`);
-    if (words(translated) < (count * 2) / 3) {
-      problems.push(`${file}: ${words(translated)} words, under two thirds of ${count}`);
+    if (words(translated) < count / 2) {
+      problems.push(`${file}: ${words(translated)} words, under half of ${count}`);
     }
     if ((translated.match(/TransformPipe/g) ?? []).length > 2) problems.push(`${file}: names the product more than twice`);
     checkLinks(file, translated);

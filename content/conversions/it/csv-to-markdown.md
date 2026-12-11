@@ -56,11 +56,11 @@ Salvata come `orders.csv`, diventa un titolo `# orders` seguito da questa tabell
 
 ### Come si converte un CSV in una tabella Markdown?
 
-Si carica il file oppure se ne incolla il testo: le celle copiate da un foglio di calcolo arrivano separate da tabulazioni, e le tabulazioni vengono riconosciute. Il pulsante principale scarica un file `.md`, mentre il menu accanto offre HTML, Word e testo semplice. [Come convertire un CSV in una tabella Markdown senza rovinare i dati](/blog/convert-csv-to-markdown-table) esamina i file che più spesso creano problemi.
+Si carica il file oppure se ne incolla il testo: le celle copiate da un foglio di calcolo arrivano separate da tabulazioni, e le tabulazioni vengono riconosciute. Il pulsante principale scarica un file `.md`, mentre il menu accanto offre HTML, Word e testo semplice.
 
 ### Com’è fatta una tabella Markdown?
 
-Una riga di intestazione, una riga di separazione fatta di trattini e poi una riga per ogni record, con barre verticali tra le celle. Le tabelle vengono da GitHub Flavored Markdown, non dal nucleo di CommonMark, quindi un renderer che segue CommonMark alla lettera mostra le barre come testo. [Tabelle Markdown che sopravvivono alla conversione](/blog/markdown-tables-that-survive-conversion) raccoglie tutti i modi in cui una tabella si rompe.
+Una riga di intestazione, una riga di separazione fatta di trattini e poi una riga per ogni record, con barre verticali tra le celle. Le tabelle vengono da GitHub Flavored Markdown, non dal nucleo di CommonMark, quindi un renderer che segue CommonMark alla lettera mostra le barre come testo.
 
 ### Gestisce punto e virgola, tabulazioni e virgole tra virgolette?
 

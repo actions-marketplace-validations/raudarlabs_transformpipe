@@ -79,7 +79,7 @@ Il menu, il piè di pagina, il foglio di stile e il titolo sono spariti, e la ri
 - File `.html`, `.htm` o `.xhtml`, oppure sorgente HTML incollato, fino a 10 MB alla volta. Più file contano insieme e diventano un unico documento, separati da `---`.
 - Il file viene convertito nel browser e non viene caricato. Arriva nell’account solo se si è effettuato l’accesso e si preme Salva, e un documento salvato può pesare al massimo 4 MB.
 - Il file viene letto come UTF-8, qualunque cosa dica il suo `<meta charset>`: una pagina salvata in Windows-1252 mostra caratteri sostitutivi al posto delle lettere accentate.
-- Non c’è riconoscimento dell’articolo: anche avvisi sui cookie e barre laterali passano. [Come convertire HTML in Markdown](/blog/convert-html-to-markdown) spiega come toglierli prima.
+- Non c’è riconoscimento dell’articolo: anche avvisi sui cookie e barre laterali passano.
 - Un blocco di codice richiede un `<code>` da solo nel suo `<pre>`, senza alcuno spazio bianco intorno, e il linguaggio viene preso solo da una classe `language-…`. Un `<pre>` senza `<code>` diventa testo senza nulla di escapato, i cui a capo spariscono quando viene visualizzato.
 - Le celle unite non vengono ridistribuite: una cella con `colspan` o `rowspan` occupa un solo posto e il resto della riga scorre a sinistra. Le tabelle annidate vengono appiattite, e un `<br>` dentro una cella fa unire le parole.
 - Un elenco dentro una voce numerata viene rientrato di due spazi, meno di quanti ne chieda CommonMark, e quindi non risulta più annidato.

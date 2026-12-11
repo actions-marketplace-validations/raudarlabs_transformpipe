@@ -1,6 +1,6 @@
 # Roadmap
 
-**Updated 21 October 2026.** Next up: **Comparing** — see Next, in order.
+**Updated 10 December 2026.** Next up: **Comparing** — see Next, in order.
 
 A shipping schedule, not a wish list. Every item is one week of work that somebody using
 TransformPipe would notice, which is the bar `src/lib/changelog.ts` sets — an item that cannot be
@@ -93,6 +93,20 @@ spreadsheets, HTML, CSV, JSON and more" and sat on the same store page. It reads
 
 Newest first. Dates are the changelog's; everything here is on `main` and on production unless it
 says otherwise.
+
+### 10 December
+
+- [x] **A smaller blog** — fourteen English articles kept out of seventy, their templated sections
+      removed and their claims about the product checked against the code; 56 articles and all 280
+      translated ones removed, 235 addresses redirected (301) to the article or page that answers
+      the same question. Only English pages are offered to search: translated pages stay readable
+      and serve `noindex`, the sitemap goes from 384 addresses to 71. The plan this belongs to is
+      `content/recovery-plan-2026-12-08.md`
+- [x] **A named author** — the fourteen articles carry a byline, `/about` has the founder's card
+      with photo and LinkedIn, and the structured data names a `Person` as author and as the
+      organization's founder (`src/lib/author.ts`)
+- [x] **The manual read against the code** — sixty-one stale passages on the documentation and
+      product pages corrected in five languages
 
 ### 21 October
 

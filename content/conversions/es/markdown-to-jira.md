@@ -17,12 +17,12 @@ El marcado wiki de Jira se parece a Markdown, pero se lee de otra manera: un sol
 
 Las listas anidadas repiten el marcador, de modo que una viñeta bajo un elemento numerado pasa a ser `#*`. Las líneas cortadas dentro de un párrafo se unen, para que Jira no las parta donde las partió el editor. Un enlace a un encabezado del propio documento sigue llevando a su sitio, a un `{anchor}` escrito al principio de ese encabezado, y las notas al pie se convierten en números en superíndice.
 
-Los corchetes, las llaves y las barras verticales se escapan siempre con una barra invertida, porque cada uno abre un enlace, una macro o una celda. Un signo como `*` o `-` solo se escapa en el borde de una palabra, que es donde Jira lo interpretaría: `e-mail` se queda igual y `-flag` pasa a ser `\-flag`. Los emoticonos como `(i)` se escapan para que sigan siendo texto, y la negrita en mitad de una palabra usa la forma entre llaves, `{*}un{*}believable`. Las reglas del propio Markdown están en [la referencia sobre el escape](/blog/markdown-escaping).
+Los corchetes, las llaves y las barras verticales se escapan siempre con una barra invertida, porque cada uno abre un enlace, una macro o una celda. Un signo como `*` o `-` solo se escapa en el borde de una palabra, que es donde Jira lo interpretaría: `e-mail` se queda igual y `-flag` pasa a ser `\-flag`. Los emoticonos como `(i)` se escapan para que sigan siendo texto, y la negrita en mitad de una palabra usa la forma entre llaves, `{*}un{*}believable`.
 
 ## Lo que se pierde
 
 - **El front matter** al principio de una nota se elimina, y los **wikienlaces** conservan solo sus palabras.
-- **Las imágenes sin dirección web**, con una ruta relativa o incrustadas en el archivo, se convierten en su descripción en cursiva, `_\[diagram\]_`, o desaparecen si no la tienen, porque Jira no puede cargarlas; más detalles en [imágenes y enlaces que siguen funcionando](/blog/images-and-links-that-still-work).
+- **Las imágenes sin dirección web**, con una ruta relativa o incrustadas en el archivo, se convierten en su descripción en cursiva, `_\[diagram\]_`, o desaparecen si no la tienen, porque Jira no puede cargarlas.
 - **El HTML en bruto** conserva su texto y pierde las etiquetas y los comentarios.
 - **Una cita dentro de otra** se integra en la exterior, porque `{quote}` no admite anidamiento.
 - **La alineación de las columnas** de las tablas.

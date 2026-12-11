@@ -53,7 +53,7 @@ export const conversions: Content['conversions'] = {
     short: 'CSV → MD',
     title: 'Da CSV a tabella Markdown',
     blurb:
-      'Carica un CSV o un TSV e ottieni una tabella Markdown, con la prima riga come intestazione e le colonne allineate.',
+      'Carica un CSV o un TSV e ottieni una tabella Markdown, con la prima riga come intestazione.',
     hint: 'Carica un .csv o un .tsv. Campi tra virgolette, virgole al loro interno e interruzioni di riga dentro le celle sono tutti gestiti.',
     seo: {
       title: 'Da CSV a tabella Markdown — TransformPipe',
@@ -80,11 +80,11 @@ export const conversions: Content['conversions'] = {
     title: 'Da export Notion a Markdown',
     blurb:
       'Carica lo .zip dell’"Export as Markdown & CSV" di Notion e ottieni ogni pagina come documento a sé, in cartelle annidate come in Notion — i database come tabelle. Oppure tutto in un solo documento.',
-    hint: 'Carica lo .zip che Notion esporta. Ogni pagina diventa una sezione con il proprio titolo, nell’ordine originale; un database diventa una tabella.',
+    hint: 'Carica lo .zip che Notion esporta. Ogni pagina diventa un documento a sé, in cartelle, oppure una sezione di un unico documento; un database diventa una tabella.',
     seo: {
       title: 'Da export Notion a Markdown — TransformPipe',
       description:
-        'Trasforma uno .zip "Export as Markdown & CSV" di Notion in un documento Markdown, pagine in ordine con indice. Converte nel browser, senza caricare nulla.',
+        'Trasforma uno .zip "Export as Markdown & CSV" di Notion in Markdown: un documento per pagina, in cartelle, oppure un unico documento. Converte nel browser, senza caricare nulla.',
     },
   },
   'confluence-to-markdown': {
@@ -93,11 +93,11 @@ export const conversions: Content['conversions'] = {
     title: 'Da export Confluence a Markdown',
     blurb:
       'Carica lo .zip dell’"Export → HTML" di uno spazio Confluence e ottieni ogni pagina come Markdown a sé, in cartelle che seguono l’albero delle pagine dello spazio, con i link tra le pagine funzionanti. Oppure tutto in un solo documento.',
-    hint: 'Carica lo .zip prodotto dall’export di uno spazio Confluence. Ogni pagina diventa una sezione con il proprio titolo, nell’ordine originale.',
+    hint: 'Carica lo .zip prodotto dall’export di uno spazio Confluence. Ogni pagina diventa un documento a sé, in cartelle, oppure una sezione di un unico documento.',
     seo: {
       title: 'Da export Confluence a Markdown — TransformPipe',
       description:
-        'Trasforma uno .zip di export HTML di uno spazio Confluence in un documento Markdown, pagine in ordine con indice. Converte nel browser, senza caricare nulla.',
+        'Trasforma uno .zip di export HTML di uno spazio Confluence in Markdown: un documento per pagina, in cartelle, oppure un unico documento. Converte nel browser, senza caricare nulla.',
     },
   },
   'obsidian-to-markdown': {
@@ -106,11 +106,11 @@ export const conversions: Content['conversions'] = {
     title: 'Da vault Obsidian a Markdown',
     blurb:
       'Carica un vault Obsidian compresso e ottieni ogni nota come documento a sé, nelle cartelle del vault, i wikilink conservati come testo. Oppure tutto in un solo documento.',
-    hint: 'Carica lo .zip della cartella di un vault Obsidian. Ogni nota diventa una sezione con il proprio titolo, nell’ordine originale.',
+    hint: 'Carica lo .zip della cartella di un vault Obsidian. Ogni nota diventa un documento a sé, nelle cartelle del vault, oppure una sezione di un unico documento.',
     seo: {
       title: 'Da vault Obsidian a Markdown — TransformPipe',
       description:
-        'Trasforma un vault Obsidian compresso in un documento Markdown, note in ordine con indice, wikilink conservati come testo. Converte nel browser, senza caricare nulla.',
+        'Trasforma un vault Obsidian compresso in Markdown: un documento per nota oppure un unico documento, wikilink conservati come testo. Converte nel browser, senza caricare nulla.',
     },
   },
   'text-to-markdown': {
@@ -132,7 +132,7 @@ export const conversions: Content['conversions'] = {
     title: 'Da PowerPoint a Markdown',
     blurb:
       'Carica un .pptx e ottieni una sezione per diapositiva, nell’ordine in cui vengono presentate — con le note del relatore, cioè la metà di una presentazione che fuori dalla sala nessuno legge.',
-    hint: 'Carica un .pptx. Ogni diapositiva diventa una sezione sotto il proprio titolo, gli elenchi restano elenchi e le tabelle restano tabelle; le note seguono ciascuna di esse.',
+    hint: 'Carica un .pptx. Ogni diapositiva diventa una sezione sotto il proprio titolo, gli elenchi impostati sulla diapositiva restano elenchi e le tabelle restano tabelle; le note seguono ciascuna di esse.',
     seo: {
       title: 'Da PowerPoint a Markdown — TransformPipe',
       description:
@@ -158,7 +158,7 @@ export const conversions: Content['conversions'] = {
     title: 'Da un file OpenDocument a Markdown',
     blurb:
       'Carica un .odt — il formato di LibreOffice, di OpenOffice e di un download da Google Docs — e ottieni Markdown con le sue intestazioni, elenchi, tabelle, note a piè di pagina e immagini.',
-    hint: 'Carica un .odt. Questo formato dichiara da solo i livelli delle intestazioni, quindi non si indovina nulla: gli elenchi mantengono l’annidamento, le tabelle restano tabelle e le note restano note.',
+    hint: 'Carica un .odt. Questo formato dichiara da solo i livelli delle intestazioni, quindi non si indovina nulla: gli elenchi puntati mantengono l’annidamento, le tabelle restano tabelle e le note restano note.',
     seo: {
       title: 'Da ODT a Markdown — TransformPipe',
       description:
